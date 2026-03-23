@@ -251,6 +251,5 @@ clean:
 	$U/usys.S \
 	$(UPROGS)
 
-all: build
-	cp kernel kernel-qemu
-	cp $(RUSTSBI) sbi-qemu
+
+all: run
