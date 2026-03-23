@@ -7,11 +7,11 @@
 #include "xv6-user/user.h"
 
 char *argv[] = { "sh", 0 };
+char *tests[] = {"getcwd", "shutdown", "getpid", "times", "uname", 0};
 
 int
 main(void)
 {
-  shutdown();
   int pid, wpid;
 
   // if(open("console", O_RDWR) < 0){
@@ -22,7 +22,7 @@ main(void)
   dup(0);  // stdout
   dup(0);  // stderr
 
-  for(;;){
+  for(int i = 0; tests[i]; i++){
     printf("init: starting sh\n");
     pid = fork();
     if(pid < 0){
@@ -30,8 +30,8 @@ main(void)
       exit(1);
     }
     if(pid == 0){
-      exec("sh", argv);
-      printf("init: exec sh failed\n");
+      exec(tests[i], argv);
+      printf("init: exec %s failed\n", tests[i]);
       exit(1);
     }
 
