@@ -251,5 +251,11 @@ clean:
 	$U/usys.S \
 	$(UPROGS)
 
+local:
+	@make build platform=qemu
+	@make fs
+	@$(QEMU) $(QEMUOPTS)
 
-all: run
+all: build
+	@cp $(T)/kernel ./kernel-qemu
+	@cp ./bootloader/SBI/sbi-qemu ./sbi-qemu
