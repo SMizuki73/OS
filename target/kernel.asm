@@ -8,7 +8,7 @@ Disassembly of section .text:
     80200000:	00150293          	addi	t0,a0,1
     80200004:	02ba                	slli	t0,t0,0xe
     80200006:	0000e117          	auipc	sp,0xe
-    8020000a:	b9a13103          	ld	sp,-1126(sp) # 8020dba0 <_GLOBAL_OFFSET_TABLE_+0x50>
+    8020000a:	dfa13103          	ld	sp,-518(sp) # 8020de00 <_GLOBAL_OFFSET_TABLE_+0x50>
     8020000e:	9116                	add	sp,sp,t0
     80200010:	1f5000ef          	jal	80200a04 <main>
 
@@ -546,8 +546,8 @@ kfree(void *pa)
     80200474:	03451793          	slli	a5,a0,0x34
     80200478:	e3ad                	bnez	a5,802004da <kfree+0x72>
     8020047a:	84aa                	mv	s1,a0
-    8020047c:	0000d797          	auipc	a5,0xd
-    80200480:	6fc7b783          	ld	a5,1788(a5) # 8020db78 <_GLOBAL_OFFSET_TABLE_+0x28>
+    8020047c:	0000e797          	auipc	a5,0xe
+    80200480:	95c7b783          	ld	a5,-1700(a5) # 8020ddd8 <_GLOBAL_OFFSET_TABLE_+0x28>
     80200484:	04f56b63          	bltu	a0,a5,802004da <kfree+0x72>
     80200488:	40300793          	li	a5,1027
     8020048c:	07d6                	slli	a5,a5,0x15
@@ -658,8 +658,8 @@ kfree(void *pa)
   freerange(kernel_end, (void*)PHYSTOP);
     80200562:	40300593          	li	a1,1027
     80200566:	05d6                	slli	a1,a1,0x15
-    80200568:	0000d517          	auipc	a0,0xd
-    8020056c:	61053503          	ld	a0,1552(a0) # 8020db78 <_GLOBAL_OFFSET_TABLE_+0x28>
+    80200568:	0000e517          	auipc	a0,0xe
+    8020056c:	87053503          	ld	a0,-1936(a0) # 8020ddd8 <_GLOBAL_OFFSET_TABLE_+0x28>
     80200570:	00000097          	auipc	ra,0x0
     80200574:	f7a080e7          	jalr	-134(ra) # 802004ea <freerange>
 }
@@ -1971,7 +1971,7 @@ mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
     80200de0:	f3a080e7          	jalr	-198(ra) # 80200d16 <kvmmap>
   kvmmap(KERNBASE, KERNBASE, (uint64)etext - KERNBASE, PTE_R | PTE_X);
     80200de4:	0000d497          	auipc	s1,0xd
-    80200de8:	d8c4b483          	ld	s1,-628(s1) # 8020db70 <_GLOBAL_OFFSET_TABLE_+0x20>
+    80200de8:	fec4b483          	ld	s1,-20(s1) # 8020ddd0 <_GLOBAL_OFFSET_TABLE_+0x20>
     80200dec:	bff00613          	li	a2,-1025
     80200df0:	0656                	slli	a2,a2,0x15
     80200df2:	46a9                	li	a3,10
@@ -1994,7 +1994,7 @@ mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
     80200e1c:	46a9                	li	a3,10
     80200e1e:	6605                	lui	a2,0x1
     80200e20:	0000d597          	auipc	a1,0xd
-    80200e24:	d385b583          	ld	a1,-712(a1) # 8020db58 <_GLOBAL_OFFSET_TABLE_+0x8>
+    80200e24:	f985b583          	ld	a1,-104(a1) # 8020ddb8 <_GLOBAL_OFFSET_TABLE_+0x8>
     80200e28:	04000537          	lui	a0,0x4000
     80200e2c:	157d                	addi	a0,a0,-1 # 3ffffff <_entry-0x7c200001>
     80200e2e:	0532                	slli	a0,a0,0xc
@@ -3893,7 +3893,7 @@ allocpid() {
   if(mappages(pagetable, TRAMPOLINE, PGSIZE,
     80201b8c:	4729                	li	a4,10
     80201b8e:	0000c697          	auipc	a3,0xc
-    80201b92:	fca6b683          	ld	a3,-54(a3) # 8020db58 <_GLOBAL_OFFSET_TABLE_+0x8>
+    80201b92:	22a6b683          	ld	a3,554(a3) # 8020ddb8 <_GLOBAL_OFFSET_TABLE_+0x8>
     80201b96:	6605                	lui	a2,0x1
     80201b98:	040005b7          	lui	a1,0x4000
     80201b9c:	15fd                	addi	a1,a1,-1 # 3ffffff <_entry-0x7c200001>
@@ -4461,7 +4461,7 @@ allocpid() {
     80202052:	1a7e                	slli	s4,s4,0x3f
         w_satp(MAKE_SATP(kernel_pagetable));
     80202054:	0000cb97          	auipc	s7,0xc
-    80202058:	b44bbb83          	ld	s7,-1212(s7) # 8020db98 <_GLOBAL_OFFSET_TABLE_+0x48>
+    80202058:	da4bbb83          	ld	s7,-604(s7) # 8020ddf8 <_GLOBAL_OFFSET_TABLE_+0x48>
     8020205c:	a8a5                	j	802020d4 <scheduler+0xc8>
       release(&p->lock);
     8020205e:	8526                	mv	a0,s1
@@ -5324,7 +5324,7 @@ trapinithart(void)
     8020271c:	0800                	addi	s0,sp,16
   asm volatile("csrw stvec, %0" : : "r" (x));
     8020271e:	0000b797          	auipc	a5,0xb
-    80202722:	44a7b783          	ld	a5,1098(a5) # 8020db68 <_GLOBAL_OFFSET_TABLE_+0x18>
+    80202722:	6aa7b783          	ld	a5,1706(a5) # 8020ddc8 <_GLOBAL_OFFSET_TABLE_+0x18>
     80202726:	10579073          	csrw	stvec,a5
   asm volatile("csrr %0, sstatus" : "=r" (x) );
     8020272a:	100027f3          	csrr	a5,sstatus
@@ -5379,9 +5379,9 @@ usertrapret(void)
   // send syscalls, interrupts, and exceptions to trampoline.S
   w_stvec(TRAMPOLINE + (uservec - trampoline));
     8020276c:	0000b697          	auipc	a3,0xb
-    80202770:	3ec6b683          	ld	a3,1004(a3) # 8020db58 <_GLOBAL_OFFSET_TABLE_+0x8>
+    80202770:	64c6b683          	ld	a3,1612(a3) # 8020ddb8 <_GLOBAL_OFFSET_TABLE_+0x8>
     80202774:	0000b717          	auipc	a4,0xb
-    80202778:	41473703          	ld	a4,1044(a4) # 8020db88 <_GLOBAL_OFFSET_TABLE_+0x38>
+    80202778:	67473703          	ld	a4,1652(a4) # 8020dde8 <_GLOBAL_OFFSET_TABLE_+0x38>
     8020277c:	8f15                	sub	a4,a4,a3
     8020277e:	040007b7          	lui	a5,0x4000
     80202782:	17fd                	addi	a5,a5,-1 # 3ffffff <_entry-0x7c200001>
@@ -5446,7 +5446,7 @@ usertrapret(void)
   // and switches to user mode with sret.
   uint64 fn = TRAMPOLINE + (userret - trampoline);
     802027cc:	0000b717          	auipc	a4,0xb
-    802027d0:	39473703          	ld	a4,916(a4) # 8020db60 <_GLOBAL_OFFSET_TABLE_+0x10>
+    802027d0:	5f473703          	ld	a4,1524(a4) # 8020ddc0 <_GLOBAL_OFFSET_TABLE_+0x10>
     802027d4:	8f15                	sub	a4,a4,a3
     802027d6:	97ba                	add	a5,a5,a4
   ((void (*)(uint64,uint64))fn)(TRAPFRAME, satp);
@@ -5574,7 +5574,7 @@ int devintr(void) {
     802028b0:	e3ad                	bnez	a5,80202912 <usertrap+0x76>
   asm volatile("csrw stvec, %0" : : "r" (x));
     802028b2:	0000b797          	auipc	a5,0xb
-    802028b6:	2b67b783          	ld	a5,694(a5) # 8020db68 <_GLOBAL_OFFSET_TABLE_+0x18>
+    802028b6:	5167b783          	ld	a5,1302(a5) # 8020ddc8 <_GLOBAL_OFFSET_TABLE_+0x18>
     802028ba:	10579073          	csrw	stvec,a5
   struct proc *p = myproc();
     802028be:	fffff097          	auipc	ra,0xfffff
@@ -6279,7 +6279,7 @@ sys_test_proc(void) {
     80202ee6:	0007899b          	sext.w	s3,a5
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     80202eea:	37fd                	addiw	a5,a5,-1
-    80202eec:	0ab00713          	li	a4,171
+    80202eec:	0d100713          	li	a4,209
     80202ef0:	04f76763          	bltu	a4,a5,80202f3e <syscall+0x78>
     80202ef4:	00399713          	slli	a4,s3,0x3
     80202ef8:	0000a797          	auipc	a5,0xa
@@ -6299,7 +6299,7 @@ sys_test_proc(void) {
     80202f18:	70b8                	ld	a4,96(s1)
     80202f1a:	098e                	slli	s3,s3,0x3
     80202f1c:	0000a797          	auipc	a5,0xa
-    80202f20:	6b478793          	addi	a5,a5,1716 # 8020d5d0 <sysnames>
+    80202f20:	7e478793          	addi	a5,a5,2020 # 8020d700 <sysnames>
     80202f24:	97ce                	add	a5,a5,s3
     80202f26:	7b34                	ld	a3,112(a4)
     80202f28:	6390                	ld	a2,0(a5)
@@ -6662,12 +6662,12 @@ sys_sleep(void)
     802031e0:	f04a                	sd	s2,32(sp)
   acquire(&tickslock);
     802031e2:	0000b517          	auipc	a0,0xb
-    802031e6:	99e53503          	ld	a0,-1634(a0) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    802031e6:	bfe53503          	ld	a0,-1026(a0) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     802031ea:	ffffd097          	auipc	ra,0xffffd
     802031ee:	504080e7          	jalr	1284(ra) # 802006ee <acquire>
   ticks0 = ticks;
     802031f2:	0000b797          	auipc	a5,0xb
-    802031f6:	99e7b783          	ld	a5,-1634(a5) # 8020db90 <_GLOBAL_OFFSET_TABLE_+0x40>
+    802031f6:	bfe7b783          	ld	a5,-1026(a5) # 8020ddf0 <_GLOBAL_OFFSET_TABLE_+0x40>
     802031fa:	0007a903          	lw	s2,0(a5)
   while(ticks - ticks0 < n){
     802031fe:	fcc42783          	lw	a5,-52(s0)
@@ -6680,9 +6680,9 @@ sys_sleep(void)
     }
     sleep(&ticks, &tickslock);
     80203208:	0000b997          	auipc	s3,0xb
-    8020320c:	9789b983          	ld	s3,-1672(s3) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    8020320c:	bd89b983          	ld	s3,-1064(s3) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203210:	0000b497          	auipc	s1,0xb
-    80203214:	9804b483          	ld	s1,-1664(s1) # 8020db90 <_GLOBAL_OFFSET_TABLE_+0x40>
+    80203214:	be04b483          	ld	s1,-1056(s1) # 8020ddf0 <_GLOBAL_OFFSET_TABLE_+0x40>
     if(myproc()->killed){
     80203218:	fffff097          	auipc	ra,0xfffff
     8020321c:	876080e7          	jalr	-1930(ra) # 80201a8e <myproc>
@@ -6703,7 +6703,7 @@ sys_sleep(void)
   }
   release(&tickslock);
     80203242:	0000b517          	auipc	a0,0xb
-    80203246:	93e53503          	ld	a0,-1730(a0) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    80203246:	b9e53503          	ld	a0,-1122(a0) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     8020324a:	ffffd097          	auipc	ra,0xffffd
     8020324e:	4f8080e7          	jalr	1272(ra) # 80200742 <release>
   return 0;
@@ -6717,7 +6717,7 @@ sys_sleep(void)
     8020325e:	8082                	ret
       release(&tickslock);
     80203260:	0000b517          	auipc	a0,0xb
-    80203264:	92053503          	ld	a0,-1760(a0) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    80203264:	b8053503          	ld	a0,-1152(a0) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203268:	ffffd097          	auipc	ra,0xffffd
     8020326c:	4da080e7          	jalr	1242(ra) # 80200742 <release>
       return -1;
@@ -6774,16 +6774,16 @@ sys_uptime(void)
 
   acquire(&tickslock);
     802032b6:	0000b517          	auipc	a0,0xb
-    802032ba:	8ca53503          	ld	a0,-1846(a0) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    802032ba:	b2a53503          	ld	a0,-1238(a0) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     802032be:	ffffd097          	auipc	ra,0xffffd
     802032c2:	430080e7          	jalr	1072(ra) # 802006ee <acquire>
   xticks = ticks;
     802032c6:	0000b797          	auipc	a5,0xb
-    802032ca:	8ca7b783          	ld	a5,-1846(a5) # 8020db90 <_GLOBAL_OFFSET_TABLE_+0x40>
+    802032ca:	b2a7b783          	ld	a5,-1238(a5) # 8020ddf0 <_GLOBAL_OFFSET_TABLE_+0x40>
     802032ce:	4384                	lw	s1,0(a5)
   release(&tickslock);
     802032d0:	0000b517          	auipc	a0,0xb
-    802032d4:	8b053503          	ld	a0,-1872(a0) # 8020db80 <_GLOBAL_OFFSET_TABLE_+0x30>
+    802032d4:	b1053503          	ld	a0,-1264(a0) # 8020dde0 <_GLOBAL_OFFSET_TABLE_+0x30>
     802032d8:	ffffd097          	auipc	ra,0xffffd
     802032dc:	46a080e7          	jalr	1130(ra) # 80200742 <release>
   return xticks;
@@ -6857,7 +6857,7 @@ sys_times(void)
 
   t.tms_utime = ticks;
     80203344:	0000b797          	auipc	a5,0xb
-    80203348:	84c7b783          	ld	a5,-1972(a5) # 8020db90 <_GLOBAL_OFFSET_TABLE_+0x40>
+    80203348:	aac7b783          	ld	a5,-1364(a5) # 8020ddf0 <_GLOBAL_OFFSET_TABLE_+0x40>
     8020334c:	0007e783          	lwu	a5,0(a5)
     80203350:	fcf43423          	sd	a5,-56(s0)
   t.tms_stime = ticks;
@@ -6879,7 +6879,7 @@ sys_times(void)
   }
   return ticks; // times 成功时通常返回经过的时钟滴答数
     80203378:	0000b797          	auipc	a5,0xb
-    8020337c:	8187b783          	ld	a5,-2024(a5) # 8020db90 <_GLOBAL_OFFSET_TABLE_+0x40>
+    8020337c:	a787b783          	ld	a5,-1416(a5) # 8020ddf0 <_GLOBAL_OFFSET_TABLE_+0x40>
     80203380:	0007e783          	lwu	a5,0(a5)
 }
     80203384:	853e                	mv	a0,a5
@@ -12241,7 +12241,7 @@ static void read_entry_name(char *buffer, union dentry *d)
         if (c < 0x20 || strchr(illegal, c)) {
     80205d56:	49fd                	li	s3,31
     80205d58:	00008a17          	auipc	s4,0x8
-    80205d5c:	de0a0a13          	addi	s4,s4,-544 # 8020db38 <illegal.1>
+    80205d5c:	040a0a13          	addi	s4,s4,64 # 8020dd98 <illegal.1>
     80205d60:	04b9f063          	bgeu	s3,a1,80205da0 <formatname+0x78>
     80205d64:	8552                	mv	a0,s4
     80205d66:	ffffb097          	auipc	ra,0xffffb
@@ -12567,7 +12567,7 @@ static void read_entry_name(char *buffer, union dentry *d)
             if (strchr(illegal, c) != NULL) {
     8020603c:	85a6                	mv	a1,s1
     8020603e:	00008517          	auipc	a0,0x8
-    80206042:	b0a50513          	addi	a0,a0,-1270 # 8020db48 <illegal.0>
+    80206042:	d6a50513          	addi	a0,a0,-662 # 8020dda8 <illegal.0>
     80206046:	ffffb097          	auipc	ra,0xffffb
     8020604a:	99a080e7          	jalr	-1638(ra) # 802009e0 <strchr>
     8020604e:	c119                	beqz	a0,80206054 <emake+0x26c>
@@ -14607,7 +14607,7 @@ consoleinit(void)
   // to consoleread and consolewrite.
   devsw[CONSOLE].read = consoleread;
     80207110:	00007797          	auipc	a5,0x7
-    80207114:	a987b783          	ld	a5,-1384(a5) # 8020dba8 <_GLOBAL_OFFSET_TABLE_+0x58>
+    80207114:	cf87b783          	ld	a5,-776(a5) # 8020de08 <_GLOBAL_OFFSET_TABLE_+0x58>
     80207118:	00000717          	auipc	a4,0x0
     8020711c:	cd070713          	addi	a4,a4,-816 # 80206de8 <consoleread>
     80207120:	eb98                	sd	a4,16(a5)

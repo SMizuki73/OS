@@ -7,7 +7,15 @@
 #include "xv6-user/user.h"
 
 char *argv[] = { "sh", 0 };
-char *tests[] = {"getcwd", "getpid", "times", "uname", 0};
+char* tests[] = {
+  "getcwd",
+  "write",
+  "getpid",
+  "times",
+  "uname",
+};
+
+int counts = sizeof(tests) / sizeof((tests)[0]);
 
 int
 main(void)
@@ -22,7 +30,7 @@ main(void)
   dup(0);  // stdout
   dup(0);  // stderr
 
-  for(int i = 0; tests[i]; i++){
+  for(int i = 0; i < counts; i++){
     printf("init: starting sh\n");
     pid = fork();
     if(pid < 0){

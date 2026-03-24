@@ -98,6 +98,20 @@ ifeq ($(platform), qemu)
 linker = ./linker/qemu.ld
 endif
 
+HARD_CODE_INIT = 0
+
+ifeq ($(HARD_CODE_INIT), 1)
+dump: userprogs
+	@echo "HARD_CODE_INIT is 1, compile the entire init.c program into initcode.h directly."
+	@$(TOOLPREFIX)objcopy -S -O binary $U/_init tmp_initcode
+	@od -v -t x1 -An tmp_initcode | sed -E 's/ (.{2})/0x\1,/g' > kernel/include/initcode.h 
+	@rm tmp_initcode
+else
+dump: $U/initcode
+	@echo "HARD_CODE_INIT is 0, compile the bootstrap fragment initcode.S normally."
+	@od -v -t x1 -An $U/initcode | sed -E 's/ (.{2})/0x\1,/g' > kernel/include/initcode.h
+endif
+
 # Compile Kernel
 $T/kernel: $(OBJS) $(linker) $U/initcode
 	@if [ ! -d "./target" ]; then mkdir target; fi
@@ -257,6 +271,10 @@ local:
 	@make fs
 	@$(QEMU) $(QEMUOPTS)
 
-all: build
+all:
+	@$(MAKE) clean
+	@$(MAKE) dump HARD_CODE_INIT=1
+	@$(MAKE) build
 	@cp $(T)/kernel ./kernel-qemu
 	@cp ./bootloader/SBI/sbi-qemu ./sbi-qemu
+
