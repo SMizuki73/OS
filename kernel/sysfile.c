@@ -331,40 +331,57 @@ sys_readdir(void)
 
 // get absolute cwd string
 uint64
-sys_getcwd(void)
-{
+sys_getcwd(void) {
   uint64 addr;
   int size;
+  
+  // 1. 参数获取，失败返回 0 (即 NULL)
   if (argaddr(0, &addr) < 0 || argint(1, &size) < 0)
-    return 0; // getcwd 失败时返回 NULL (0)
+    return 0;
 
-  char buf[MAXPATH];
-
-  struct dirent *de = myproc()->cwd;
+  struct dirent* de = myproc()->cwd;
   char path[FAT32_MAX_PATH];
-  char *s;
-  int len;
+
+  // 2. 从缓冲区末尾开始构造
+  char* s = path + sizeof(path) - 1;
+  *s = '\0';
 
   if (de->parent == NULL) {
-    s = "/";
-  } else {
-    s = path + FAT32_MAX_PATH - 1;
-    *s = '\0';
+    s--;
+    *s = '/';
+  }
+  else {
     while (de->parent) {
-      len = strlen(de->filename);
+      int len = strlen(de->filename);
       s -= len;
-      if (s <= path + 1)
+      if (s < path)
         return 0;
-      strncpy(s, de->filename, len);
-      *--s = '/';
+      memmove(s, de->filename, len); // 拷贝当前目录名
+
+      s--;
+      if (s < path)
+        return 0;
+      *s = '/'; // 加上分隔符
+
       de = de->parent;
     }
   }
 
-  if (copyout2(addr, buf, strlen(buf) + 1) < 0) {
+  // 3. 核心改动：将路径平移到 path 数组的起始位置
+  // 原本 s 指向 path 后半部分的某个位置，现在统一挪到 path[0]
+  int actual_len = strlen(s) + 1;
+  memmove(path, s, actual_len); 
+
+  // 4. 检查用户缓冲区是否够大
+  if (actual_len > size) {
     return 0;
   }
-  return addr; // 重点：返回入参的地址，而不是长度
+
+  // 5. 统一从 path 地址开始拷贝，不再纠结指针偏移
+  if (copyout2(addr, path, actual_len) < 0)
+    return 0;
+
+  return addr;
 }
 
 // Is the directory dp empty except for "." and ".." ?
