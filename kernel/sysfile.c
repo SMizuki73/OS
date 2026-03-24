@@ -353,8 +353,8 @@ sys_getcwd(void)
     while (de->parent) {
       len = strlen(de->filename);
       s -= len;
-      if (s <= path)          // can't reach root "/"
-        return -1;
+      if (s <= path + 1)
+        return 0;
       strncpy(s, de->filename, len);
       *--s = '/';
       de = de->parent;
