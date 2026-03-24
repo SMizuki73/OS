@@ -28,7 +28,7 @@
 #define SYS_readdir     24
 #define SYS_getcwd      17
 #define SYS_rename      26
-#define SYS_shutdown    27
+#define SYS_shutdown   210
 #define SYS_times      153
 #define SYS_uname      160
 
