@@ -8220,7 +8220,7 @@ pipealloc(struct file **f0, struct file **f1)
     80203d28:	20052c23          	sw	zero,536(a0)
   initlock(&pi->lock, "pipe");
     80203d2c:	00006597          	auipc	a1,0x6
-    80203d30:	c9c58593          	addi	a1,a1,-868 # 802099c8 <etext+0x9c8>
+    80203d30:	c9458593          	addi	a1,a1,-876 # 802099c0 <etext+0x9c0>
     80203d34:	ffffd097          	auipc	ra,0xffffd
     80203d38:	976080e7          	jalr	-1674(ra) # 802006aa <initlock>
   (*f0)->type = FD_PIPE;

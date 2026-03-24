@@ -40,9 +40,6 @@ main(void)
       // or if a parentless process exits.
       wpid = wait((int *) 0);
       if(wpid == pid){
-        printf("init: shell exited, shutting down...\n");
-        shutdown();
-        // the shell exited; restart it.
         break;
       } else if(wpid < 0){
         printf("init: wait returned an error\n");

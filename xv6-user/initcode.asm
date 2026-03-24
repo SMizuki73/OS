@@ -26,7 +26,7 @@ start:
 # for(;;) exit();
 exit:
         li a7, SYS_exit
-  18:	00200893          	li	a7,2
+  18:	05d00893          	li	a7,93
         ecall
   1c:	00000073          	ecall
         jal exit
