@@ -7,7 +7,7 @@
 #include "xv6-user/user.h"
 
 char *argv[] = { "sh", 0 };
-char *tests[] = {"getcwd", "shutdown", "getpid", "times", "uname", 0};
+char *tests[] = {"getcwd", "getpid", "times", "uname", 0};
 
 int
 main(void)
@@ -52,4 +52,7 @@ main(void)
       }
     }
   }
+  printf("init: all tests done, shutting down...\n");
+  shutdown();
+  return 0;
 }
