@@ -331,21 +331,19 @@ growproc(int n)
   return 0;
 }
 
-// Create a new process, copying the parent.
-// Sets up child kernel stack to return as if from fork() system call.
 int
-fork(void)
+clone(uint64 flags, uint64 stack)
 {
-  int i, pid;
+  int pid;
   struct proc *np;
   struct proc *p = myproc();
 
-  // Allocate process.
-  if((np = allocproc()) == NULL){
+  // 1. 分配进程结构
+  if((np = allocproc()) == 0){
     return -1;
   }
 
-  // Copy user memory from parent to child.
+  // 2. 拷贝内存空间
   if(uvmcopy(p->pagetable, np->pagetable, np->kpagetable, p->sz) < 0){
     freeproc(np);
     release(&np->lock);
@@ -353,19 +351,19 @@ fork(void)
   }
   np->sz = p->sz;
 
-  np->parent = p;
-
-  // copy tracing mask from parent.
-  np->tmask = p->tmask;
-
-  // copy saved user registers.
+  // 3. 拷贝用户寄存器状态
   *(np->trapframe) = *(p->trapframe);
 
-  // Cause fork to return 0 in the child.
+  // 4. fork/clone 的核心：让子进程的返回值为 0
   np->trapframe->a0 = 0;
 
-  // increment reference counts on open file descriptors.
-  for(i = 0; i < NOFILE; i++)
+  // 5. 【新增逻辑】如果提供了新的栈地址，更新子进程的栈指针
+  if(stack != 0){
+    np->trapframe->sp = stack;
+  }
+
+  // 6. 复制文件描述符和当前工作目录
+  for(int i = 0; i < NOFILE; i++)
     if(p->ofile[i])
       np->ofile[i] = filedup(p->ofile[i]);
   np->cwd = edup(p->cwd);
@@ -374,8 +372,13 @@ fork(void)
 
   pid = np->pid;
 
-  np->state = RUNNABLE;
+  release(&np->lock);
 
+  // 7. 设置父子关系并唤醒
+  np->parent = p;
+
+  acquire(&np->lock);
+  np->state = RUNNABLE;
   release(&np->lock);
 
   return pid;
@@ -797,3 +800,57 @@ procnum(void)
   return num;
 }
 
+// kernel/proc.c
+
+// pid: -1 表示等待任意子进程，>0 表示等待指定 pid 的子进程
+// status_addr: 用户态的地址，用来把 xstate 拷回去
+// options: 暂不处理，直接写 0 即可
+int
+wait4(int pid, uint64 status_addr, int options)
+{
+  struct proc *np;
+  int havekids, child_pid;
+  struct proc *p = myproc();
+
+  // 1. 使用当前进程的锁，而不是不存在的 wait_lock
+  acquire(&p->lock);
+
+  for(;;){
+    havekids = 0;
+    for(np = proc; np < &proc[NPROC]; np++){
+      if(np->parent == p){
+        if(pid != -1 && np->pid != pid)
+          continue;
+
+        havekids = 1;
+        acquire(&np->lock);
+        if(np->state == ZOMBIE){
+          child_pid = np->pid;
+          if(status_addr != 0){
+            int status = np->xstate;
+            // 如果测试用例要求 Linux 标准，尝试 (status << 8)
+            if(copyout2(status_addr, (char *)&status, sizeof(status)) < 0) {
+              release(&np->lock);
+              release(&p->lock);
+              return -1;
+            }
+          }
+
+          freeproc(np);
+          release(&np->lock);
+          release(&p->lock); // 释放当前进程锁
+          return child_pid;
+        }
+        release(&np->lock);
+      }
+    }
+
+    if(!havekids || p->killed){
+      release(&p->lock);
+      return -1;
+    }
+    
+    // 2. 在当前进程的锁上睡眠，等待子进程 exit 时的唤醒
+    sleep(p, &p->lock);  
+  }
+}

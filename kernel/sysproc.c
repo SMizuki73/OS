@@ -1,6 +1,6 @@
-
 #include "include/types.h"
 #include "include/riscv.h"
+#include "include/defs.h"
 #include "include/param.h"
 #include "include/memlayout.h"
 #include "include/spinlock.h"
@@ -75,16 +75,31 @@ sys_getpid(void)
 uint64
 sys_fork(void)
 {
-  return fork();
+  return clone(17, 0);
 }
 
 uint64
+sys_wait4(void)
+{
+  int pid, options;
+  uint64 status_addr;
+  
+  // wait4 有 4 个参数，但我们实际上只用到前 3 个 (rusage 用不到)
+  if(argint(0, &pid) < 0 || argaddr(1, &status_addr) < 0 || argint(2, &options) < 0)
+    return -1;
+    
+  return wait4(pid, status_addr, options);
+}
+
+// 为了兼容单纯的 wait 系统调用 (SYS_wait 3)
+uint64
 sys_wait(void)
 {
-  uint64 p;
-  if(argaddr(0, &p) < 0)
+  uint64 status_addr;
+  if(argaddr(0, &status_addr) < 0)
     return -1;
-  return wait(p);
+  // wait 相当于 wait4(-1, status_addr, 0)
+  return wait4(-1, status_addr, 0);
 }
 
 uint64
@@ -213,3 +228,38 @@ sys_uname(void)
   }
   return 0; // 成功返回 0
 } 
+
+uint64
+sys_getppid(void)
+{
+  struct proc *p = myproc();
+  uint64 ppid;
+
+  acquire(&p->lock);
+  if(p->parent){
+    ppid = p->parent->pid;
+  } else {
+    ppid = 0; // 如果没有父进程（比如 init 进程本身），按规矩返回 0
+  }
+  release(&p->lock);
+
+  return ppid;
+}
+
+uint64
+sys_sched_yield(void)
+{
+  yield();
+  return 0; // 成功让出后返回 0
+}
+
+uint64
+sys_clone(void)
+{
+  uint64 flags, stack;
+  // 获取参数
+  if(argint(0, (int*)&flags) < 0 || argaddr(1, &stack) < 0)
+    return -1;
+  
+  return clone(flags, stack);
+}

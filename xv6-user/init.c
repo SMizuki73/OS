@@ -8,11 +8,14 @@
 
 char *argv[] = { "sh", 0 };
 char* tests[] = {
-  "getcwd",
-  "write",
-  "getpid",
-  "times",
-  "uname",
+  "getppid",
+  "yield",
+  "clone",
+  "fork",
+  "exit",
+  "wait", 
+  "waitpid",
+  0
 };
 
 int counts = sizeof(tests) / sizeof((tests)[0]);
