@@ -18,7 +18,7 @@
 #define SYS_uptime      14
 #define SYS_open        15
 #define SYS_write       64
-#define SYS_remove      17
+#define SYS_remove      35
 #define SYS_trace       18
 #define SYS_sysinfo     19
 #define SYS_mkdir       20
@@ -31,5 +31,9 @@
 #define SYS_shutdown   210
 #define SYS_times      153
 #define SYS_uname      160
+#define SYS_getppid     173
+#define SYS_clone       220
+#define SYS_wait4       260
+#define SYS_sched_yield 124
 
 #endif

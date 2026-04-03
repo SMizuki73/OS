@@ -8,7 +8,7 @@ Disassembly of section .text:
     80200000:	00150293          	addi	t0,a0,1
     80200004:	02ba                	slli	t0,t0,0xe
     80200006:	0000f117          	auipc	sp,0xf
-    8020000a:	c7213103          	ld	sp,-910(sp) # 8020ec78 <_GLOBAL_OFFSET_TABLE_+0x50>
+    8020000a:	e2a13103          	ld	sp,-470(sp) # 8020ee30 <_GLOBAL_OFFSET_TABLE_+0x50>
     8020000e:	9116                	add	sp,sp,t0
     80200010:	1f5000ef          	jal	80200a04 <main>
 
@@ -50,7 +50,7 @@ printint(int xx, int base, int sign)
     buf[i++] = digits[x % base];
     80200032:	2581                	sext.w	a1,a1
     80200034:	0000a617          	auipc	a2,0xa
-    80200038:	d4c60613          	addi	a2,a2,-692 # 80209d80 <digits>
+    80200038:	d5460613          	addi	a2,a2,-684 # 80209d88 <digits>
     8020003c:	883a                	mv	a6,a4
     8020003e:	2705                	addiw	a4,a4,1
     80200040:	02b577bb          	remuw	a5,a0,a1
@@ -269,7 +269,7 @@ r_fp()
     802001ea:	4cc1                	li	s9,16
     consputc(digits[x >> (sizeof(uint64) * 8 - 4)]);
     802001ec:	0000aa97          	auipc	s5,0xa
-    802001f0:	b94a8a93          	addi	s5,s5,-1132 # 80209d80 <digits>
+    802001f0:	b9ca8a93          	addi	s5,s5,-1124 # 80209d88 <digits>
     switch(c){
     802001f4:	07300c13          	li	s8,115
     802001f8:	06400d93          	li	s11,100
@@ -546,8 +546,8 @@ kfree(void *pa)
     80200474:	03451793          	slli	a5,a0,0x34
     80200478:	e3ad                	bnez	a5,802004da <kfree+0x72>
     8020047a:	84aa                	mv	s1,a0
-    8020047c:	0000e797          	auipc	a5,0xe
-    80200480:	7d47b783          	ld	a5,2004(a5) # 8020ec50 <_GLOBAL_OFFSET_TABLE_+0x28>
+    8020047c:	0000f797          	auipc	a5,0xf
+    80200480:	98c7b783          	ld	a5,-1652(a5) # 8020ee08 <_GLOBAL_OFFSET_TABLE_+0x28>
     80200484:	04f56b63          	bltu	a0,a5,802004da <kfree+0x72>
     80200488:	40300793          	li	a5,1027
     8020048c:	07d6                	slli	a5,a5,0x15
@@ -658,8 +658,8 @@ kfree(void *pa)
   freerange(kernel_end, (void*)PHYSTOP);
     80200562:	40300593          	li	a1,1027
     80200566:	05d6                	slli	a1,a1,0x15
-    80200568:	0000e517          	auipc	a0,0xe
-    8020056c:	6e853503          	ld	a0,1768(a0) # 8020ec50 <_GLOBAL_OFFSET_TABLE_+0x28>
+    80200568:	0000f517          	auipc	a0,0xf
+    8020056c:	8a053503          	ld	a0,-1888(a0) # 8020ee08 <_GLOBAL_OFFSET_TABLE_+0x28>
     80200570:	00000097          	auipc	ra,0x0
     80200574:	f7a080e7          	jalr	-134(ra) # 802004ea <freerange>
 }
@@ -1971,7 +1971,7 @@ mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
     80200de0:	f3a080e7          	jalr	-198(ra) # 80200d16 <kvmmap>
   kvmmap(KERNBASE, KERNBASE, (uint64)etext - KERNBASE, PTE_R | PTE_X);
     80200de4:	0000e497          	auipc	s1,0xe
-    80200de8:	e644b483          	ld	s1,-412(s1) # 8020ec48 <_GLOBAL_OFFSET_TABLE_+0x20>
+    80200de8:	01c4b483          	ld	s1,28(s1) # 8020ee00 <_GLOBAL_OFFSET_TABLE_+0x20>
     80200dec:	bff00613          	li	a2,-1025
     80200df0:	0656                	slli	a2,a2,0x15
     80200df2:	46a9                	li	a3,10
@@ -1994,7 +1994,7 @@ mappages(pagetable_t pagetable, uint64 va, uint64 size, uint64 pa, int perm)
     80200e1c:	46a9                	li	a3,10
     80200e1e:	6605                	lui	a2,0x1
     80200e20:	0000e597          	auipc	a1,0xe
-    80200e24:	e105b583          	ld	a1,-496(a1) # 8020ec30 <_GLOBAL_OFFSET_TABLE_+0x8>
+    80200e24:	fc85b583          	ld	a1,-56(a1) # 8020ede8 <_GLOBAL_OFFSET_TABLE_+0x8>
     80200e28:	04000537          	lui	a0,0x4000
     80200e2c:	157d                	addi	a0,a0,-1 # 3ffffff <_entry-0x7c200001>
     80200e2e:	0532                	slli	a0,a0,0xc
@@ -3893,7 +3893,7 @@ allocpid() {
   if(mappages(pagetable, TRAMPOLINE, PGSIZE,
     80201b8c:	4729                	li	a4,10
     80201b8e:	0000d697          	auipc	a3,0xd
-    80201b92:	0a26b683          	ld	a3,162(a3) # 8020ec30 <_GLOBAL_OFFSET_TABLE_+0x8>
+    80201b92:	25a6b683          	ld	a3,602(a3) # 8020ede8 <_GLOBAL_OFFSET_TABLE_+0x8>
     80201b96:	6605                	lui	a2,0x1
     80201b98:	040005b7          	lui	a1,0x4000
     80201b9c:	15fd                	addi	a1,a1,-1 # 3ffffff <_entry-0x7c200001>
@@ -4159,7 +4159,7 @@ allocpid() {
   uvminit(p->pagetable , p->kpagetable, initcode, sizeof(initcode));
     80201dba:	6905                	lui	s2,0x1
     80201dbc:	6685                	lui	a3,0x1
-    80201dbe:	eb068693          	addi	a3,a3,-336 # eb0 <_entry-0x801ff150>
+    80201dbe:	ed868693          	addi	a3,a3,-296 # ed8 <_entry-0x801ff128>
     80201dc2:	0000b617          	auipc	a2,0xb
     80201dc6:	24660613          	addi	a2,a2,582 # 8020d008 <initcode>
     80201dca:	6d2c                	ld	a1,88(a0)
@@ -4475,7 +4475,7 @@ allocpid() {
     80202078:	1a7e                	slli	s4,s4,0x3f
         w_satp(MAKE_SATP(kernel_pagetable));
     8020207a:	0000db97          	auipc	s7,0xd
-    8020207e:	bf6bbb83          	ld	s7,-1034(s7) # 8020ec70 <_GLOBAL_OFFSET_TABLE_+0x48>
+    8020207e:	daebbb83          	ld	s7,-594(s7) # 8020ee28 <_GLOBAL_OFFSET_TABLE_+0x48>
     80202082:	a8a5                	j	802020fa <scheduler+0xc8>
       release(&p->lock);
     80202084:	8526                	mv	a0,s1
@@ -5212,7 +5212,7 @@ procdump(void)
     8020263a:	9eaa0a13          	addi	s4,s4,-1558 # 80209020 <etext+0x20>
     if(p->state >= 0 && p->state < NELEM(states) && states[p->state])
     8020263e:	0000cb97          	auipc	s7,0xc
-    80202642:	87ab8b93          	addi	s7,s7,-1926 # 8020deb8 <states.0>
+    80202642:	8a2b8b93          	addi	s7,s7,-1886 # 8020dee0 <states.0>
     80202646:	a01d                	j	8020266c <procdump+0x7e>
     printf("%d\t%s\t%s\t%d", p->pid, state, p->name, p->sz);
     80202648:	ee86b703          	ld	a4,-280(a3)
@@ -5499,7 +5499,7 @@ trapinithart(void)
     8020285c:	0800                	addi	s0,sp,16
   asm volatile("csrw stvec, %0" : : "r" (x));
     8020285e:	0000c797          	auipc	a5,0xc
-    80202862:	3e27b783          	ld	a5,994(a5) # 8020ec40 <_GLOBAL_OFFSET_TABLE_+0x18>
+    80202862:	59a7b783          	ld	a5,1434(a5) # 8020edf8 <_GLOBAL_OFFSET_TABLE_+0x18>
     80202866:	10579073          	csrw	stvec,a5
   asm volatile("csrr %0, sstatus" : "=r" (x) );
     8020286a:	100027f3          	csrr	a5,sstatus
@@ -5554,9 +5554,9 @@ usertrapret(void)
   // send syscalls, interrupts, and exceptions to trampoline.S
   w_stvec(TRAMPOLINE + (uservec - trampoline));
     802028ac:	0000c697          	auipc	a3,0xc
-    802028b0:	3846b683          	ld	a3,900(a3) # 8020ec30 <_GLOBAL_OFFSET_TABLE_+0x8>
+    802028b0:	53c6b683          	ld	a3,1340(a3) # 8020ede8 <_GLOBAL_OFFSET_TABLE_+0x8>
     802028b4:	0000c717          	auipc	a4,0xc
-    802028b8:	3ac73703          	ld	a4,940(a4) # 8020ec60 <_GLOBAL_OFFSET_TABLE_+0x38>
+    802028b8:	56473703          	ld	a4,1380(a4) # 8020ee18 <_GLOBAL_OFFSET_TABLE_+0x38>
     802028bc:	8f15                	sub	a4,a4,a3
     802028be:	040007b7          	lui	a5,0x4000
     802028c2:	17fd                	addi	a5,a5,-1 # 3ffffff <_entry-0x7c200001>
@@ -5621,7 +5621,7 @@ usertrapret(void)
   // and switches to user mode with sret.
   uint64 fn = TRAMPOLINE + (userret - trampoline);
     8020290c:	0000c717          	auipc	a4,0xc
-    80202910:	32c73703          	ld	a4,812(a4) # 8020ec38 <_GLOBAL_OFFSET_TABLE_+0x10>
+    80202910:	4e473703          	ld	a4,1252(a4) # 8020edf0 <_GLOBAL_OFFSET_TABLE_+0x10>
     80202914:	8f15                	sub	a4,a4,a3
     80202916:	97ba                	add	a5,a5,a4
   ((void (*)(uint64,uint64))fn)(TRAPFRAME, satp);
@@ -5749,7 +5749,7 @@ int devintr(void) {
     802029f0:	e3ad                	bnez	a5,80202a52 <usertrap+0x76>
   asm volatile("csrw stvec, %0" : : "r" (x));
     802029f2:	0000c797          	auipc	a5,0xc
-    802029f6:	24e7b783          	ld	a5,590(a5) # 8020ec40 <_GLOBAL_OFFSET_TABLE_+0x18>
+    802029f6:	4067b783          	ld	a5,1030(a5) # 8020edf8 <_GLOBAL_OFFSET_TABLE_+0x18>
     802029fa:	10579073          	csrw	stvec,a5
   struct proc *p = myproc();
     802029fe:	fffff097          	auipc	ra,0xfffff
@@ -6181,7 +6181,7 @@ argraw(int n)
     80202e36:	0497e163          	bltu	a5,s1,80202e78 <argraw+0x58>
     80202e3a:	048a                	slli	s1,s1,0x2
     80202e3c:	00007717          	auipc	a4,0x7
-    80202e40:	f5870713          	addi	a4,a4,-168 # 80209d94 <digits+0x14>
+    80202e40:	f6070713          	addi	a4,a4,-160 # 80209d9c <digits+0x14>
     80202e44:	94ba                	add	s1,s1,a4
     80202e46:	409c                	lw	a5,0(s1)
     80202e48:	97ba                	add	a5,a5,a4
@@ -6454,11 +6454,11 @@ sys_test_proc(void) {
     80203026:	0007899b          	sext.w	s3,a5
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     8020302a:	37fd                	addiw	a5,a5,-1
-    8020302c:	0d100713          	li	a4,209
+    8020302c:	10300713          	li	a4,259
     80203030:	04f76763          	bltu	a4,a5,8020307e <syscall+0x78>
     80203034:	00399713          	slli	a4,s3,0x3
     80203038:	0000b797          	auipc	a5,0xb
-    8020303c:	ea878793          	addi	a5,a5,-344 # 8020dee0 <syscalls>
+    8020303c:	ed078793          	addi	a5,a5,-304 # 8020df08 <syscalls>
     80203040:	97ba                	add	a5,a5,a4
     80203042:	639c                	ld	a5,0(a5)
     80203044:	cf8d                	beqz	a5,8020307e <syscall+0x78>
@@ -6474,7 +6474,7 @@ sys_test_proc(void) {
     80203058:	70b8                	ld	a4,96(s1)
     8020305a:	098e                	slli	s3,s3,0x3
     8020305c:	0000b797          	auipc	a5,0xb
-    80203060:	51c78793          	addi	a5,a5,1308 # 8020e578 <sysnames>
+    80203060:	6d478793          	addi	a5,a5,1748 # 8020e730 <sysnames>
     80203064:	97ce                	add	a5,a5,s3
     80203066:	7b34                	ld	a3,112(a4)
     80203068:	6390                	ld	a2,0(a5)
@@ -6895,12 +6895,12 @@ sys_sleep(void)
     8020338a:	f04a                	sd	s2,32(sp)
   acquire(&tickslock);
     8020338c:	0000c517          	auipc	a0,0xc
-    80203390:	8cc53503          	ld	a0,-1844(a0) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    80203390:	a8453503          	ld	a0,-1404(a0) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203394:	ffffd097          	auipc	ra,0xffffd
     80203398:	35a080e7          	jalr	858(ra) # 802006ee <acquire>
   ticks0 = ticks;
     8020339c:	0000c797          	auipc	a5,0xc
-    802033a0:	8cc7b783          	ld	a5,-1844(a5) # 8020ec68 <_GLOBAL_OFFSET_TABLE_+0x40>
+    802033a0:	a847b783          	ld	a5,-1404(a5) # 8020ee20 <_GLOBAL_OFFSET_TABLE_+0x40>
     802033a4:	0007a903          	lw	s2,0(a5)
   while(ticks - ticks0 < n){
     802033a8:	fcc42783          	lw	a5,-52(s0)
@@ -6913,9 +6913,9 @@ sys_sleep(void)
     }
     sleep(&ticks, &tickslock);
     802033b2:	0000c997          	auipc	s3,0xc
-    802033b6:	8a69b983          	ld	s3,-1882(s3) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    802033b6:	a5e9b983          	ld	s3,-1442(s3) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     802033ba:	0000c497          	auipc	s1,0xc
-    802033be:	8ae4b483          	ld	s1,-1874(s1) # 8020ec68 <_GLOBAL_OFFSET_TABLE_+0x40>
+    802033be:	a664b483          	ld	s1,-1434(s1) # 8020ee20 <_GLOBAL_OFFSET_TABLE_+0x40>
     if(myproc()->killed){
     802033c2:	ffffe097          	auipc	ra,0xffffe
     802033c6:	6cc080e7          	jalr	1740(ra) # 80201a8e <myproc>
@@ -6936,7 +6936,7 @@ sys_sleep(void)
   }
   release(&tickslock);
     802033ec:	0000c517          	auipc	a0,0xc
-    802033f0:	86c53503          	ld	a0,-1940(a0) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    802033f0:	a2453503          	ld	a0,-1500(a0) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     802033f4:	ffffd097          	auipc	ra,0xffffd
     802033f8:	34e080e7          	jalr	846(ra) # 80200742 <release>
   return 0;
@@ -6950,7 +6950,7 @@ sys_sleep(void)
     80203408:	8082                	ret
       release(&tickslock);
     8020340a:	0000c517          	auipc	a0,0xc
-    8020340e:	84e53503          	ld	a0,-1970(a0) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    8020340e:	a0653503          	ld	a0,-1530(a0) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203412:	ffffd097          	auipc	ra,0xffffd
     80203416:	330080e7          	jalr	816(ra) # 80200742 <release>
       return -1;
@@ -7006,17 +7006,17 @@ sys_uptime(void)
   uint xticks;
 
   acquire(&tickslock);
-    80203460:	0000b517          	auipc	a0,0xb
-    80203464:	7f853503          	ld	a0,2040(a0) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    80203460:	0000c517          	auipc	a0,0xc
+    80203464:	9b053503          	ld	a0,-1616(a0) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203468:	ffffd097          	auipc	ra,0xffffd
     8020346c:	286080e7          	jalr	646(ra) # 802006ee <acquire>
   xticks = ticks;
-    80203470:	0000b797          	auipc	a5,0xb
-    80203474:	7f87b783          	ld	a5,2040(a5) # 8020ec68 <_GLOBAL_OFFSET_TABLE_+0x40>
+    80203470:	0000c797          	auipc	a5,0xc
+    80203474:	9b07b783          	ld	a5,-1616(a5) # 8020ee20 <_GLOBAL_OFFSET_TABLE_+0x40>
     80203478:	4384                	lw	s1,0(a5)
   release(&tickslock);
-    8020347a:	0000b517          	auipc	a0,0xb
-    8020347e:	7de53503          	ld	a0,2014(a0) # 8020ec58 <_GLOBAL_OFFSET_TABLE_+0x30>
+    8020347a:	0000c517          	auipc	a0,0xc
+    8020347e:	99653503          	ld	a0,-1642(a0) # 8020ee10 <_GLOBAL_OFFSET_TABLE_+0x30>
     80203482:	ffffd097          	auipc	ra,0xffffd
     80203486:	2c0080e7          	jalr	704(ra) # 80200742 <release>
   return xticks;
@@ -7089,8 +7089,8 @@ sys_times(void)
   extern uint ticks; // 使用内核的全局时钟计数器
 
   t.tms_utime = ticks;
-    802034ee:	0000b797          	auipc	a5,0xb
-    802034f2:	77a7b783          	ld	a5,1914(a5) # 8020ec68 <_GLOBAL_OFFSET_TABLE_+0x40>
+    802034ee:	0000c797          	auipc	a5,0xc
+    802034f2:	9327b783          	ld	a5,-1742(a5) # 8020ee20 <_GLOBAL_OFFSET_TABLE_+0x40>
     802034f6:	0007e783          	lwu	a5,0(a5)
     802034fa:	fcf43423          	sd	a5,-56(s0)
   t.tms_stime = ticks;
@@ -7111,8 +7111,8 @@ sys_times(void)
     return -1;
   }
   return ticks; // times 成功时通常返回经过的时钟滴答数
-    80203522:	0000b797          	auipc	a5,0xb
-    80203526:	7467b783          	ld	a5,1862(a5) # 8020ec68 <_GLOBAL_OFFSET_TABLE_+0x40>
+    80203522:	0000c797          	auipc	a5,0xc
+    80203526:	8fe7b783          	ld	a5,-1794(a5) # 8020ee20 <_GLOBAL_OFFSET_TABLE_+0x40>
     8020352a:	0007e783          	lwu	a5,0(a5)
 }
     8020352e:	853e                	mv	a0,a5
@@ -7148,10 +7148,10 @@ sys_uname(void)
 
   struct utsname un = {
     8020355a:	00007797          	auipc	a5,0x7
-    8020355e:	85678793          	addi	a5,a5,-1962 # 80209db0 <digits+0x30>
+    8020355e:	85e78793          	addi	a5,a5,-1954 # 80209db8 <digits+0x30>
     80203562:	e6040713          	addi	a4,s0,-416
     80203566:	00007817          	auipc	a6,0x7
-    8020356a:	9ca80813          	addi	a6,a6,-1590 # 80209f30 <digits+0x1b0>
+    8020356a:	9d280813          	addi	a6,a6,-1582 # 80209f38 <digits+0x1b0>
     8020356e:	6388                	ld	a0,0(a5)
     80203570:	678c                	ld	a1,8(a5)
     80203572:	6b90                	ld	a2,16(a5)
@@ -7313,7 +7313,7 @@ binit(void)
 
   initlock(&bcache.lock, "bcache");
     8020366c:	00006597          	auipc	a1,0x6
-    80203670:	43458593          	addi	a1,a1,1076 # 80209aa0 <etext+0xaa0>
+    80203670:	43c58593          	addi	a1,a1,1084 # 80209aa8 <etext+0xaa8>
     80203674:	00018517          	auipc	a0,0x18
     80203678:	47c50513          	addi	a0,a0,1148 # 8021baf0 <bcache>
     8020367c:	ffffd097          	auipc	ra,0xffffd
@@ -7341,7 +7341,7 @@ binit(void)
     802036a8:	89ba                	mv	s3,a4
     initsleeplock(&b->lock, "buffer");
     802036aa:	00006a97          	auipc	s5,0x6
-    802036ae:	3fea8a93          	addi	s5,s5,1022 # 80209aa8 <etext+0xaa8>
+    802036ae:	406a8a93          	addi	s5,s5,1030 # 80209ab0 <etext+0xab0>
     b->refcnt = 0;
     802036b2:	0404a023          	sw	zero,64(s1)
     b->sectorno = ~0;
@@ -7447,7 +7447,7 @@ bread(uint dev, uint sectorno) {
     80203786:	fee49de3          	bne	s1,a4,80203780 <bread+0x86>
   panic("bget: no buffers");
     8020378a:	00006517          	auipc	a0,0x6
-    8020378e:	32650513          	addi	a0,a0,806 # 80209ab0 <etext+0xab0>
+    8020378e:	32e50513          	addi	a0,a0,814 # 80209ab8 <etext+0xab8>
     80203792:	ffffd097          	auipc	ra,0xffffd
     80203796:	9b2080e7          	jalr	-1614(ra) # 80200144 <panic>
       b->dev = dev;
@@ -7527,7 +7527,7 @@ bwrite(struct buf *b) {
     80203814:	8082                	ret
     panic("bwrite");
     80203816:	00006517          	auipc	a0,0x6
-    8020381a:	2b250513          	addi	a0,a0,690 # 80209ac8 <etext+0xac8>
+    8020381a:	2ba50513          	addi	a0,a0,698 # 80209ad0 <etext+0xad0>
     8020381e:	ffffd097          	auipc	ra,0xffffd
     80203822:	926080e7          	jalr	-1754(ra) # 80200144 <panic>
 
@@ -7608,7 +7608,7 @@ brelse(struct buf *b)
     802038b0:	8082                	ret
     panic("brelse");
     802038b2:	00006517          	auipc	a0,0x6
-    802038b6:	21e50513          	addi	a0,a0,542 # 80209ad0 <etext+0xad0>
+    802038b6:	22650513          	addi	a0,a0,550 # 80209ad8 <etext+0xad8>
     802038ba:	ffffd097          	auipc	ra,0xffffd
     802038be:	88a080e7          	jalr	-1910(ra) # 80200144 <panic>
 
@@ -7691,7 +7691,7 @@ initsleeplock(struct sleeplock *lk, char *name)
     80203948:	892e                	mv	s2,a1
   initlock(&lk->lk, "sleep lock");
     8020394a:	00006597          	auipc	a1,0x6
-    8020394e:	18e58593          	addi	a1,a1,398 # 80209ad8 <etext+0xad8>
+    8020394e:	19658593          	addi	a1,a1,406 # 80209ae0 <etext+0xae0>
     80203952:	0521                	addi	a0,a0,8
     80203954:	ffffd097          	auipc	ra,0xffffd
     80203958:	d56080e7          	jalr	-682(ra) # 802006aa <initlock>
@@ -7857,7 +7857,7 @@ fileinit(void)
     80203a6e:	1000                	addi	s0,sp,32
   initlock(&ftable.lock, "ftable");
     80203a70:	00006597          	auipc	a1,0x6
-    80203a74:	07858593          	addi	a1,a1,120 # 80209ae8 <etext+0xae8>
+    80203a74:	08058593          	addi	a1,a1,128 # 80209af0 <etext+0xaf0>
     80203a78:	0001d517          	auipc	a0,0x1d
     80203a7c:	9d850513          	addi	a0,a0,-1576 # 80220450 <ftable>
     80203a80:	ffffd097          	auipc	ra,0xffffd
@@ -7986,7 +7986,7 @@ filedup(struct file *f)
     80203b66:	8082                	ret
     panic("filedup");
     80203b68:	00006517          	auipc	a0,0x6
-    80203b6c:	f8850513          	addi	a0,a0,-120 # 80209af0 <etext+0xaf0>
+    80203b6c:	f9050513          	addi	a0,a0,-112 # 80209af8 <etext+0xaf8>
     80203b70:	ffffc097          	auipc	ra,0xffffc
     80203b74:	5d4080e7          	jalr	1492(ra) # 80200144 <panic>
 
@@ -8058,7 +8058,7 @@ fileclose(struct file *f)
     80203bf2:	e456                	sd	s5,8(sp)
     panic("fileclose");
     80203bf4:	00006517          	auipc	a0,0x6
-    80203bf8:	f0450513          	addi	a0,a0,-252 # 80209af8 <etext+0xaf8>
+    80203bf8:	f0c50513          	addi	a0,a0,-244 # 80209b00 <etext+0xb00>
     80203bfc:	ffffc097          	auipc	ra,0xffffc
     80203c00:	548080e7          	jalr	1352(ra) # 80200144 <panic>
     release(&ftable.lock);
@@ -8256,7 +8256,7 @@ fileread(struct file *f, uint64 addr, int n)
     80203d58:	bf49                	j	80203cea <fileread+0x3e>
       panic("fileread");
     80203d5a:	00006517          	auipc	a0,0x6
-    80203d5e:	dae50513          	addi	a0,a0,-594 # 80209b08 <etext+0xb08>
+    80203d5e:	db650513          	addi	a0,a0,-586 # 80209b10 <etext+0xb10>
     80203d62:	ffffc097          	auipc	ra,0xffffc
     80203d66:	3e2080e7          	jalr	994(ra) # 80200144 <panic>
     return -1;
@@ -8387,7 +8387,7 @@ filewrite(struct file *f, uint64 addr, int n)
     80203e38:	bf71                	j	80203dd4 <filewrite+0x56>
     panic("filewrite");
     80203e3a:	00006517          	auipc	a0,0x6
-    80203e3e:	cde50513          	addi	a0,a0,-802 # 80209b18 <etext+0xb18>
+    80203e3e:	ce650513          	addi	a0,a0,-794 # 80209b20 <etext+0xb20>
     80203e42:	ffffc097          	auipc	ra,0xffffc
     80203e46:	302080e7          	jalr	770(ra) # 80200144 <panic>
     return -1;
@@ -9066,7 +9066,7 @@ int exec(char *path, char **argv)
     80204342:	a885                	j	802043b2 <exec+0x156>
       panic("loadseg: address should exist");
     80204344:	00005517          	auipc	a0,0x5
-    80204348:	7e450513          	addi	a0,a0,2020 # 80209b28 <etext+0xb28>
+    80204348:	7ec50513          	addi	a0,a0,2028 # 80209b30 <etext+0xb30>
     8020434c:	ffffc097          	auipc	ra,0xffffc
     80204350:	df8080e7          	jalr	-520(ra) # 80200144 <panic>
     if(sz - i < PGSIZE)
@@ -10395,7 +10395,7 @@ sys_dev(void)
     80204dc4:	ec26                	sd	s1,24(sp)
     panic("dev file on FAT");
     80204dc6:	00005517          	auipc	a0,0x5
-    80204dca:	d8250513          	addi	a0,a0,-638 # 80209b48 <etext+0xb48>
+    80204dca:	d8a50513          	addi	a0,a0,-630 # 80209b50 <etext+0xb50>
     80204dce:	ffffb097          	auipc	ra,0xffffb
     80204dd2:	376080e7          	jalr	886(ra) # 80200144 <panic>
       fileclose(f);
@@ -11165,7 +11165,7 @@ void timerinit() {
     802053d4:	0800                	addi	s0,sp,16
     initlock(&tickslock, "time");
     802053d6:	00004597          	auipc	a1,0x4
-    802053da:	78258593          	addi	a1,a1,1922 # 80209b58 <etext+0xb58>
+    802053da:	78a58593          	addi	a1,a1,1930 # 80209b60 <etext+0xb60>
     802053de:	0001c517          	auipc	a0,0x1c
     802053e2:	02a50513          	addi	a0,a0,42 # 80221408 <tickslock>
     802053e6:	ffffb097          	auipc	ra,0xffffb
@@ -11547,7 +11547,7 @@ static uint32 alloc_clus(uint8 dev)
     80205672:	b7d9                	j	80205638 <alloc_clus+0xf4>
     panic("no clusters");
     80205674:	00004517          	auipc	a0,0x4
-    80205678:	4ec50513          	addi	a0,a0,1260 # 80209b60 <etext+0xb60>
+    80205678:	4f450513          	addi	a0,a0,1268 # 80209b68 <etext+0xb68>
     8020567c:	ffffb097          	auipc	ra,0xffffb
     80205680:	ac8080e7          	jalr	-1336(ra) # 80200144 <panic>
 
@@ -11741,7 +11741,7 @@ static int reloc_clus(struct dirent *entry, uint off, int alloc)
     80205802:	e85a                	sd	s6,16(sp)
                 panic("reloc_clus");
     80205804:	00004517          	auipc	a0,0x4
-    80205808:	36c50513          	addi	a0,a0,876 # 80209b70 <etext+0xb70>
+    80205808:	37450513          	addi	a0,a0,884 # 80209b78 <etext+0xb78>
     8020580c:	ffffb097          	auipc	ra,0xffffb
     80205810:	938080e7          	jalr	-1736(ra) # 80200144 <panic>
 
@@ -11806,7 +11806,7 @@ static int reloc_clus(struct dirent *entry, uint off, int alloc)
     80205898:	ec6e                	sd	s11,24(sp)
         panic("offset out of range");
     8020589a:	00004517          	auipc	a0,0x4
-    8020589e:	2e650513          	addi	a0,a0,742 # 80209b80 <etext+0xb80>
+    8020589e:	2ee50513          	addi	a0,a0,750 # 80209b88 <etext+0xb88>
     802058a2:	ffffb097          	auipc	ra,0xffffb
     802058a6:	8a2080e7          	jalr	-1886(ra) # 80200144 <panic>
                 bwrite(bp);
@@ -12010,7 +12010,7 @@ static struct dirent *eget(struct dirent *parent, char *name)
     }
     panic("eget: insufficient ecache");
     80205a5a:	00004517          	auipc	a0,0x4
-    80205a5e:	13e50513          	addi	a0,a0,318 # 80209b98 <etext+0xb98>
+    80205a5e:	14650513          	addi	a0,a0,326 # 80209ba0 <etext+0xba0>
     80205a62:	ffffa097          	auipc	ra,0xffffa
     80205a66:	6e2080e7          	jalr	1762(ra) # 80200144 <panic>
             ep->ref = 1;
@@ -12174,7 +12174,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     if (strncmp((char const*)(b->data + 82), "FAT32", 5))
     80205bb0:	4615                	li	a2,5
     80205bb2:	00004597          	auipc	a1,0x4
-    80205bb6:	00658593          	addi	a1,a1,6 # 80209bb8 <etext+0xbb8>
+    80205bb6:	00e58593          	addi	a1,a1,14 # 80209bc0 <etext+0xbc0>
     80205bba:	0aa50513          	addi	a0,a0,170
     80205bbe:	ffffb097          	auipc	ra,0xffffb
     80205bc2:	ca4080e7          	jalr	-860(ra) # 80200862 <strncmp>
@@ -12233,7 +12233,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     80205c46:	10f71063          	bne	a4,a5,80205d46 <fat32_init+0x1b6>
     initlock(&ecache.lock, "ecache");
     80205c4a:	00004597          	auipc	a1,0x4
-    80205c4e:	fa658593          	addi	a1,a1,-90 # 80209bf0 <etext+0xbf0>
+    80205c4e:	fae58593          	addi	a1,a1,-82 # 80209bf8 <etext+0xbf8>
     80205c52:	0001c517          	auipc	a0,0x1c
     80205c56:	96650513          	addi	a0,a0,-1690 # 802215b8 <ecache>
     80205c5a:	ffffb097          	auipc	ra,0xffffb
@@ -12250,7 +12250,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     80205c7e:	b10080e7          	jalr	-1264(ra) # 8020078a <memset>
     initsleeplock(&root.lock, "entry");
     80205c82:	00004597          	auipc	a1,0x4
-    80205c86:	f7658593          	addi	a1,a1,-138 # 80209bf8 <etext+0xbf8>
+    80205c86:	f7e58593          	addi	a1,a1,-130 # 80209c00 <etext+0xc00>
     80205c8a:	0001c517          	auipc	a0,0x1c
     80205c8e:	8fe50513          	addi	a0,a0,-1794 # 80221588 <root+0x138>
     80205c92:	ffffe097          	auipc	ra,0xffffe
@@ -12280,7 +12280,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     80205ccc:	788a8a93          	addi	s5,s5,1928 # 80221450 <root>
         initsleeplock(&de->lock, "entry");
     80205cd0:	00004a17          	auipc	s4,0x4
-    80205cd4:	f28a0a13          	addi	s4,s4,-216 # 80209bf8 <etext+0xbf8>
+    80205cd4:	f30a0a13          	addi	s4,s4,-208 # 80209c00 <etext+0xc00>
     for(struct dirent *de = ecache.entries; de < ecache.entries + ENTRY_CACHE_NUM; de++) {
     80205cd8:	00020997          	auipc	s3,0x20
     80205cdc:	f4898993          	addi	s3,s3,-184 # 80225c20 <cons>
@@ -12325,12 +12325,12 @@ static void read_entry_name(char *buffer, union dentry *d)
     80205d34:	8082                	ret
         panic("not FAT32 volume");
     80205d36:	00004517          	auipc	a0,0x4
-    80205d3a:	e8a50513          	addi	a0,a0,-374 # 80209bc0 <etext+0xbc0>
+    80205d3a:	e9250513          	addi	a0,a0,-366 # 80209bc8 <etext+0xbc8>
     80205d3e:	ffffa097          	auipc	ra,0xffffa
     80205d42:	406080e7          	jalr	1030(ra) # 80200144 <panic>
         panic("byts_per_sec != BSIZE");
     80205d46:	00004517          	auipc	a0,0x4
-    80205d4a:	e9250513          	addi	a0,a0,-366 # 80209bd8 <etext+0xbd8>
+    80205d4a:	e9a50513          	addi	a0,a0,-358 # 80209be0 <etext+0xbe0>
     80205d4e:	ffffa097          	auipc	ra,0xffffa
     80205d52:	3f6080e7          	jalr	1014(ra) # 80200144 <panic>
 
@@ -12632,7 +12632,7 @@ static void read_entry_name(char *buffer, union dentry *d)
         if (c < 0x20 || strchr(illegal, c)) {
     80205fc6:	49fd                	li	s3,31
     80205fc8:	00009a17          	auipc	s4,0x9
-    80205fcc:	c48a0a13          	addi	s4,s4,-952 # 8020ec10 <illegal.1>
+    80205fcc:	e00a0a13          	addi	s4,s4,-512 # 8020edc8 <illegal.1>
     80205fd0:	04b9f063          	bgeu	s3,a1,80206010 <formatname+0x78>
     80205fd4:	8552                	mv	a0,s4
     80205fd6:	ffffb097          	auipc	ra,0xffffb
@@ -12740,7 +12740,7 @@ static void read_entry_name(char *buffer, union dentry *d)
             strncpy(de.sne.name, ".          ", sizeof(de.sne.name));
     80206098:	462d                	li	a2,11
     8020609a:	00004597          	auipc	a1,0x4
-    8020609e:	b8e58593          	addi	a1,a1,-1138 # 80209c28 <etext+0xc28>
+    8020609e:	b9658593          	addi	a1,a1,-1130 # 80209c30 <etext+0xc30>
     802060a2:	f7040513          	addi	a0,s0,-144
     802060a6:	ffffa097          	auipc	ra,0xffffa
     802060aa:	7f2080e7          	jalr	2034(ra) # 80200898 <strncpy>
@@ -12791,7 +12791,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     80206114:	ecee                	sd	s11,88(sp)
         panic("emake: not dir");
     80206116:	00004517          	auipc	a0,0x4
-    8020611a:	aea50513          	addi	a0,a0,-1302 # 80209c00 <etext+0xc00>
+    8020611a:	af250513          	addi	a0,a0,-1294 # 80209c08 <etext+0xc08>
     8020611e:	ffffa097          	auipc	ra,0xffffa
     80206122:	026080e7          	jalr	38(ra) # 80200144 <panic>
     80206126:	f526                	sd	s1,168(sp)
@@ -12804,13 +12804,13 @@ static void read_entry_name(char *buffer, union dentry *d)
     80206134:	ecee                	sd	s11,88(sp)
         panic("emake: not aligned");
     80206136:	00004517          	auipc	a0,0x4
-    8020613a:	ada50513          	addi	a0,a0,-1318 # 80209c10 <etext+0xc10>
+    8020613a:	ae250513          	addi	a0,a0,-1310 # 80209c18 <etext+0xc18>
     8020613e:	ffffa097          	auipc	ra,0xffffa
     80206142:	006080e7          	jalr	6(ra) # 80200144 <panic>
             strncpy(de.sne.name, "..         ", sizeof(de.sne.name));
     80206146:	462d                	li	a2,11
     80206148:	00004597          	auipc	a1,0x4
-    8020614c:	af058593          	addi	a1,a1,-1296 # 80209c38 <etext+0xc38>
+    8020614c:	af858593          	addi	a1,a1,-1288 # 80209c40 <etext+0xc40>
     80206150:	f7040513          	addi	a0,s0,-144
     80206154:	ffffa097          	auipc	ra,0xffffa
     80206158:	744080e7          	jalr	1860(ra) # 80200898 <strncpy>
@@ -12958,7 +12958,7 @@ static void read_entry_name(char *buffer, union dentry *d)
             if (strchr(illegal, c) != NULL) {
     802062ac:	85a6                	mv	a1,s1
     802062ae:	00009517          	auipc	a0,0x9
-    802062b2:	97250513          	addi	a0,a0,-1678 # 8020ec20 <illegal.0>
+    802062b2:	b2a50513          	addi	a0,a0,-1238 # 8020edd8 <illegal.0>
     802062b6:	ffffa097          	auipc	ra,0xffffa
     802062ba:	72a080e7          	jalr	1834(ra) # 802009e0 <strchr>
     802062be:	c119                	beqz	a0,802062c4 <emake+0x26c>
@@ -13405,7 +13405,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     802066b4:	8082                	ret
         panic("elock");
     802066b6:	00003517          	auipc	a0,0x3
-    802066ba:	59250513          	addi	a0,a0,1426 # 80209c48 <etext+0xc48>
+    802066ba:	59a50513          	addi	a0,a0,1434 # 80209c50 <etext+0xc50>
     802066be:	ffffa097          	auipc	ra,0xffffa
     802066c2:	a86080e7          	jalr	-1402(ra) # 80200144 <panic>
 
@@ -13440,7 +13440,7 @@ static void read_entry_name(char *buffer, union dentry *d)
     80206702:	8082                	ret
         panic("eunlock");
     80206704:	00003517          	auipc	a0,0x3
-    80206708:	54c50513          	addi	a0,a0,1356 # 80209c50 <etext+0xc50>
+    80206708:	55450513          	addi	a0,a0,1364 # 80209c58 <etext+0xc58>
     8020670c:	ffffa097          	auipc	ra,0xffffa
     80206710:	a38080e7          	jalr	-1480(ra) # 80200144 <panic>
 
@@ -13663,7 +13663,7 @@ int enext(struct dirent *dp, struct dirent *ep, uint off, int *count)
     802068f0:	f466                	sd	s9,40(sp)
         panic("enext not dir");
     802068f2:	00003517          	auipc	a0,0x3
-    802068f6:	36650513          	addi	a0,a0,870 # 80209c58 <etext+0xc58>
+    802068f6:	36e50513          	addi	a0,a0,878 # 80209c60 <etext+0xc60>
     802068fa:	ffffa097          	auipc	ra,0xffffa
     802068fe:	84a080e7          	jalr	-1974(ra) # 80200144 <panic>
     80206902:	e8d2                	sd	s4,80(sp)
@@ -13673,7 +13673,7 @@ int enext(struct dirent *dp, struct dirent *ep, uint off, int *count)
     8020690a:	f466                	sd	s9,40(sp)
         panic("enext ep valid");
     8020690c:	00003517          	auipc	a0,0x3
-    80206910:	35c50513          	addi	a0,a0,860 # 80209c68 <etext+0xc68>
+    80206910:	36450513          	addi	a0,a0,868 # 80209c70 <etext+0xc70>
     80206914:	ffffa097          	auipc	ra,0xffffa
     80206918:	830080e7          	jalr	-2000(ra) # 80200144 <panic>
     8020691c:	e8d2                	sd	s4,80(sp)
@@ -13683,7 +13683,7 @@ int enext(struct dirent *dp, struct dirent *ep, uint off, int *count)
     80206924:	f466                	sd	s9,40(sp)
         panic("enext not align");
     80206926:	00003517          	auipc	a0,0x3
-    8020692a:	35250513          	addi	a0,a0,850 # 80209c78 <etext+0xc78>
+    8020692a:	35a50513          	addi	a0,a0,858 # 80209c80 <etext+0xc80>
     8020692e:	ffffa097          	auipc	ra,0xffffa
     80206932:	816080e7          	jalr	-2026(ra) # 80200144 <panic>
     80206936:	e8d2                	sd	s4,80(sp)
@@ -13857,7 +13857,7 @@ struct dirent *dirlookup(struct dirent *dp, char *filename, uint *poff)
     if (strncmp(filename, ".", FAT32_MAX_FILENAME) == 0) {
     80206a90:	0ff00613          	li	a2,255
     80206a94:	00003597          	auipc	a1,0x3
-    80206a98:	20c58593          	addi	a1,a1,524 # 80209ca0 <etext+0xca0>
+    80206a98:	21458593          	addi	a1,a1,532 # 80209ca8 <etext+0xca8>
     80206a9c:	854e                	mv	a0,s3
     80206a9e:	ffffa097          	auipc	ra,0xffffa
     80206aa2:	dc4080e7          	jalr	-572(ra) # 80200862 <strncmp>
@@ -13866,7 +13866,7 @@ struct dirent *dirlookup(struct dirent *dp, char *filename, uint *poff)
     } else if (strncmp(filename, "..", FAT32_MAX_FILENAME) == 0) {
     80206aa8:	0ff00613          	li	a2,255
     80206aac:	00003597          	auipc	a1,0x3
-    80206ab0:	1fc58593          	addi	a1,a1,508 # 80209ca8 <etext+0xca8>
+    80206ab0:	20458593          	addi	a1,a1,516 # 80209cb0 <etext+0xcb0>
     80206ab4:	854e                	mv	a0,s3
     80206ab6:	ffffa097          	auipc	ra,0xffffa
     80206aba:	dac080e7          	jalr	-596(ra) # 80200862 <strncmp>
@@ -13888,7 +13888,7 @@ struct dirent *dirlookup(struct dirent *dp, char *filename, uint *poff)
     80206ae0:	ec5e                	sd	s7,24(sp)
         panic("dirlookup not DIR");
     80206ae2:	00003517          	auipc	a0,0x3
-    80206ae6:	1a650513          	addi	a0,a0,422 # 80209c88 <etext+0xc88>
+    80206ae6:	1ae50513          	addi	a0,a0,430 # 80209c90 <etext+0xc90>
     80206aea:	ffff9097          	auipc	ra,0xffff9
     80206aee:	65a080e7          	jalr	1626(ra) # 80200144 <panic>
         return edup(dp);
@@ -14057,7 +14057,7 @@ struct dirent *dirlookup(struct dirent *dp, char *filename, uint *poff)
     80206c44:	ec56                	sd	s5,24(sp)
         panic("ealloc not dir");
     80206c46:	00003517          	auipc	a0,0x3
-    80206c4a:	06a50513          	addi	a0,a0,106 # 80209cb0 <etext+0xcb0>
+    80206c4a:	07250513          	addi	a0,a0,114 # 80209cb8 <etext+0xcb8>
     80206c4e:	ffff9097          	auipc	ra,0xffff9
     80206c52:	4f6080e7          	jalr	1270(ra) # 80200144 <panic>
     80206c56:	ec56                	sd	s5,24(sp)
@@ -14984,7 +14984,7 @@ consoleinit(void)
     8020735a:	0001f497          	auipc	s1,0x1f
     8020735e:	8c648493          	addi	s1,s1,-1850 # 80225c20 <cons>
     80207362:	00003597          	auipc	a1,0x3
-    80207366:	95e58593          	addi	a1,a1,-1698 # 80209cc0 <etext+0xcc0>
+    80207366:	96658593          	addi	a1,a1,-1690 # 80209cc8 <etext+0xcc8>
     8020736a:	8526                	mv	a0,s1
     8020736c:	ffff9097          	auipc	ra,0xffff9
     80207370:	33e080e7          	jalr	830(ra) # 802006aa <initlock>
@@ -14998,7 +14998,7 @@ consoleinit(void)
   // to consoleread and consolewrite.
   devsw[CONSOLE].read = consoleread;
     80207380:	00008797          	auipc	a5,0x8
-    80207384:	9007b783          	ld	a5,-1792(a5) # 8020ec80 <_GLOBAL_OFFSET_TABLE_+0x58>
+    80207384:	ab87b783          	ld	a5,-1352(a5) # 8020ee38 <_GLOBAL_OFFSET_TABLE_+0x58>
     80207388:	00000717          	auipc	a4,0x0
     8020738c:	cd070713          	addi	a4,a4,-816 # 80207058 <consoleread>
     80207390:	eb98                	sd	a4,16(a5)
@@ -15063,12 +15063,12 @@ free_desc(int i)
     80207404:	8082                	ret
     panic("virtio_disk_intr 1");
     80207406:	00003517          	auipc	a0,0x3
-    8020740a:	8c250513          	addi	a0,a0,-1854 # 80209cc8 <etext+0xcc8>
+    8020740a:	8ca50513          	addi	a0,a0,-1846 # 80209cd0 <etext+0xcd0>
     8020740e:	ffff9097          	auipc	ra,0xffff9
     80207412:	d36080e7          	jalr	-714(ra) # 80200144 <panic>
     panic("virtio_disk_intr 2");
     80207416:	00003517          	auipc	a0,0x3
-    8020741a:	8ca50513          	addi	a0,a0,-1846 # 80209ce0 <etext+0xce0>
+    8020741a:	8d250513          	addi	a0,a0,-1838 # 80209ce8 <etext+0xce8>
     8020741e:	ffff9097          	auipc	ra,0xffff9
     80207422:	d26080e7          	jalr	-730(ra) # 80200144 <panic>
 
@@ -15080,7 +15080,7 @@ free_desc(int i)
     8020742c:	0800                	addi	s0,sp,16
   initlock(&disk.vdisk_lock, "virtio_disk");
     8020742e:	00003597          	auipc	a1,0x3
-    80207432:	8ca58593          	addi	a1,a1,-1846 # 80209cf8 <etext+0xcf8>
+    80207432:	8d258593          	addi	a1,a1,-1838 # 80209d00 <etext+0xd00>
     80207436:	00021517          	auipc	a0,0x21
     8020743a:	c7250513          	addi	a0,a0,-910 # 802280a8 <disk+0x20a8>
     8020743e:	ffff9097          	auipc	ra,0xffff9
@@ -15227,17 +15227,17 @@ free_desc(int i)
     80207582:	8082                	ret
     panic("could not find virtio disk");
     80207584:	00002517          	auipc	a0,0x2
-    80207588:	78450513          	addi	a0,a0,1924 # 80209d08 <etext+0xd08>
+    80207588:	78c50513          	addi	a0,a0,1932 # 80209d10 <etext+0xd10>
     8020758c:	ffff9097          	auipc	ra,0xffff9
     80207590:	bb8080e7          	jalr	-1096(ra) # 80200144 <panic>
     panic("virtio disk has no queue 0");
     80207594:	00002517          	auipc	a0,0x2
-    80207598:	79450513          	addi	a0,a0,1940 # 80209d28 <etext+0xd28>
+    80207598:	79c50513          	addi	a0,a0,1948 # 80209d30 <etext+0xd30>
     8020759c:	ffff9097          	auipc	ra,0xffff9
     802075a0:	ba8080e7          	jalr	-1112(ra) # 80200144 <panic>
     panic("virtio disk max queue too short");
     802075a4:	00002517          	auipc	a0,0x2
-    802075a8:	7a450513          	addi	a0,a0,1956 # 80209d48 <etext+0xd48>
+    802075a8:	7ac50513          	addi	a0,a0,1964 # 80209d50 <etext+0xd50>
     802075ac:	ffff9097          	auipc	ra,0xffff9
     802075b0:	b98080e7          	jalr	-1128(ra) # 80200144 <panic>
 
@@ -15645,7 +15645,7 @@ virtio_disk_intr()
     802078f6:	8082                	ret
       panic("virtio_disk_intr status");
     802078f8:	00002517          	auipc	a0,0x2
-    802078fc:	47050513          	addi	a0,a0,1136 # 80209d68 <etext+0xd68>
+    802078fc:	47850513          	addi	a0,a0,1144 # 80209d70 <etext+0xd70>
     80207900:	ffff9097          	auipc	ra,0xffff9
     80207904:	844080e7          	jalr	-1980(ra) # 80200144 <panic>
 	...
