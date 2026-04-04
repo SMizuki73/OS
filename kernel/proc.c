@@ -800,57 +800,63 @@ procnum(void)
   return num;
 }
 
-// kernel/proc.c
-
-// pid: -1 表示等待任意子进程，>0 表示等待指定 pid 的子进程
-// status_addr: 用户态的地址，用来把 xstate 拷回去
-// options: 暂不处理，直接写 0 即可
 int
-wait4(int pid, uint64 status_addr, int options)
+wait4(int pid, uint64 addr, int options)
 {
   struct proc *np;
-  int havekids, child_pid;
+  int havekids, kidpid;
   struct proc *p = myproc();
 
-  // 1. 使用当前进程的锁，而不是不存在的 wait_lock
+  // 必须使用 p->lock，确保与 exit() 中的唤醒逻辑同步
   acquire(&p->lock);
 
   for(;;){
     havekids = 0;
     for(np = proc; np < &proc[NPROC]; np++){
       if(np->parent == p){
-        if(pid != -1 && np->pid != pid)
+        // PID 过滤逻辑
+        if(pid > 0 && np->pid != pid)
           continue;
 
-        havekids = 1;
         acquire(&np->lock);
+        havekids = 1;
+
         if(np->state == ZOMBIE){
-          child_pid = np->pid;
-          if(status_addr != 0){
-            int status = np->xstate;
-            // 如果测试用例要求 Linux 标准，尝试 (status << 8)
-            if(copyout2(status_addr, (char *)&status, sizeof(status)) < 0) {
-              release(&np->lock);
-              release(&p->lock);
-              return -1;
-            }
+          kidpid = np->pid;
+          
+          // 【核心修复】：将退出码左移 8 位，对齐 Linux 标准位图
+          // 只有这样，测试程序的 WEXITSTATUS(status) 才能拿到正确的值
+          int status = (np->xstate << 8);
+
+          // 将处理后的状态码拷贝回用户空间
+          if(addr != 0 && copyout2(addr, (char *)&status, sizeof(status)) < 0) {
+            release(&np->lock);
+            release(&p->lock);
+            return -1;
           }
 
           freeproc(np);
           release(&np->lock);
-          release(&p->lock); // 释放当前进程锁
-          return child_pid;
+          release(&p->lock);
+          return kidpid; // 成功：返回子进程 PID
         }
         release(&np->lock);
       }
     }
 
+    // 如果没有任何符合条件的子进程，返回 -1
     if(!havekids || p->killed){
       release(&p->lock);
       return -1;
     }
     
-    // 2. 在当前进程的锁上睡眠，等待子进程 exit 时的唤醒
-    sleep(p, &p->lock);  
+    // 如果 options 是 1 (WNOHANG)，且子进程还在运行，不阻塞直接返回 0
+    if(options & 1){
+        release(&p->lock);
+        return 0;
+    }
+
+    // 阻塞等待子进程退出
+    sleep(p, &p->lock);
   }
 }

@@ -15,7 +15,6 @@ char* tests[] = {
   "exit",
   "wait", 
   "waitpid",
-  0
 };
 
 int counts = sizeof(tests) / sizeof((tests)[0]);

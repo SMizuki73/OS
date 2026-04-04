@@ -1335,7 +1335,7 @@ free(void *ap)
  7c2:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  7c6:	00000797          	auipc	a5,0x0
- 7ca:	7127b783          	ld	a5,1810(a5) # ed8 <freep>
+ 7ca:	70a7b783          	ld	a5,1802(a5) # ed0 <freep>
  7ce:	a02d                	j	7f8 <free+0x3c>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1391,7 +1391,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  830:	00000717          	auipc	a4,0x0
- 834:	6af73423          	sd	a5,1704(a4) # ed8 <freep>
+ 834:	6af73023          	sd	a5,1696(a4) # ed0 <freep>
 }
  838:	6422                	ld	s0,8(sp)
  83a:	0141                	addi	sp,sp,16
@@ -1422,7 +1422,7 @@ malloc(uint nbytes)
  858:	0485                	addi	s1,s1,1
   if((prevp = freep) == 0){
  85a:	00000517          	auipc	a0,0x0
- 85e:	67e53503          	ld	a0,1662(a0) # ed8 <freep>
+ 85e:	67653503          	ld	a0,1654(a0) # ed0 <freep>
  862:	c915                	beqz	a0,896 <malloc+0x58>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1452,7 +1452,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
  88a:	00000917          	auipc	s2,0x0
- 88e:	64e90913          	addi	s2,s2,1614 # ed8 <freep>
+ 88e:	64690913          	addi	s2,s2,1606 # ed0 <freep>
   if(p == (char*)-1)
  892:	5afd                	li	s5,-1
  894:	a099                	j	8da <malloc+0x9c>
@@ -1462,9 +1462,9 @@ malloc(uint nbytes)
  89c:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
  89e:	00000717          	auipc	a4,0x0
- 8a2:	63a70713          	addi	a4,a4,1594 # ed8 <freep>
+ 8a2:	63270713          	addi	a4,a4,1586 # ed0 <freep>
  8a6:	00000797          	auipc	a5,0x0
- 8aa:	63a78793          	addi	a5,a5,1594 # ee0 <base>
+ 8aa:	63278793          	addi	a5,a5,1586 # ed8 <base>
  8ae:	e31c                	sd	a5,0(a4)
  8b0:	e71c                	sd	a5,8(a4)
     base.s.size = 0;
@@ -1524,7 +1524,7 @@ malloc(uint nbytes)
  91a:	0137a423          	sw	s3,8(a5)
       freep = prevp;
  91e:	00000717          	auipc	a4,0x0
- 922:	5aa73d23          	sd	a0,1466(a4) # ed8 <freep>
+ 922:	5aa73923          	sd	a0,1458(a4) # ed0 <freep>
       return (void*)(p + 1);
  926:	01078513          	addi	a0,a5,16
   }
