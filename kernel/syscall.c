@@ -191,10 +191,11 @@ static char *sysnames[] = {
   [SYS_shutdown]    "shutdown",
   [SYS_times]       "times",
   [SYS_uname]       "uname",
+  [SYS_brk]         "brk",
 };
 
 void
-syscall(void)
+syscall(void) 
 {
   int num;
   struct proc *p = myproc();

@@ -263,3 +263,37 @@ sys_clone(void)
   
   return clone(flags, stack);
 }
+
+uint64
+sys_brk(void)
+{
+  uint64 target_addr;
+  struct proc *p = myproc();
+  uint64 current_sz = p->sz; // 获取当前堆顶位置
+
+  // 获取参数 addr
+  if(argaddr(0, &target_addr) < 0)
+    return current_sz; // 获取参数失败，返回当前大小
+
+  //brk(0) 直接返回当前堆位置
+  if(target_addr == 0)
+    return current_sz;
+
+  // xv6 的 growproc 是按“增量”分配的 (正数扩容，负数缩容)
+  // 而 brk 传入的是“目标绝对地址”，需要做个减法转换
+  if(target_addr > current_sz) {
+    // 扩大内存
+    if(growproc(target_addr - current_sz) < 0) {
+      return current_sz; // 分配失败，返回原来的堆位置
+    }
+  } else if (target_addr < current_sz) {
+    // 缩小内存
+    // xv6-k210 的 growproc 支持传入负数来缩减内存
+    if(growproc(target_addr - current_sz) < 0) {
+      return current_sz; 
+    }
+  }
+
+  // 成功后，返回全新的堆顶位置
+  return p->sz; 
+}

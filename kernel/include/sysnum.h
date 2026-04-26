@@ -28,12 +28,13 @@
 #define SYS_readdir     24
 #define SYS_getcwd      17
 #define SYS_rename      26
-#define SYS_shutdown   210
-#define SYS_times      153
-#define SYS_uname      160
+#define SYS_shutdown    210
+#define SYS_times       153
+#define SYS_uname       160
 #define SYS_getppid     173
 #define SYS_clone       220
 #define SYS_wait4       260
 #define SYS_sched_yield 124
+#define SYS_brk         214
 
 #endif

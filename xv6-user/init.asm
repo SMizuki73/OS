@@ -37,7 +37,7 @@ main(void)
 
   for(int i = 0; i < counts; i++){
   2a:	00001797          	auipc	a5,0x1
-  2e:	e567a783          	lw	a5,-426(a5) # e80 <counts>
+  2e:	ebe7a783          	lw	a5,-322(a5) # ee8 <counts>
   32:	0cf05363          	blez	a5,f8 <main+0xf8>
   36:	ec26                	sd	s1,24(sp)
   38:	e84a                	sd	s2,16(sp)
@@ -49,7 +49,7 @@ main(void)
   44:	900a0a13          	addi	s4,s4,-1792 # 940 <malloc+0x102>
   for(int i = 0; i < counts; i++){
   48:	00001997          	auipc	s3,0x1
-  4c:	e3898993          	addi	s3,s3,-456 # e80 <counts>
+  4c:	ea098993          	addi	s3,s3,-352 # ee8 <counts>
   50:	a8a9                	j	aa <main+0xaa>
     pid = fork();
     if(pid < 0){
@@ -66,7 +66,7 @@ main(void)
     if(pid == 0){
       exec(tests[i], argv);
   6c:	00001597          	auipc	a1,0x1
-  70:	e1c58593          	addi	a1,a1,-484 # e88 <argv>
+  70:	e8458593          	addi	a1,a1,-380 # ef0 <argv>
   74:	00391493          	slli	s1,s2,0x3
   78:	94ae                	add	s1,s1,a1
   7a:	6888                	ld	a0,16(s1)
@@ -974,7 +974,7 @@ printint(int fd, int xx, int base, int sgn)
     buf[i++] = digits[x % base];
  502:	2601                	sext.w	a2,a2
  504:	00000517          	auipc	a0,0x0
- 508:	56c50513          	addi	a0,a0,1388 # a70 <digits>
+ 508:	5d450513          	addi	a0,a0,1492 # ad8 <digits>
  50c:	883a                	mv	a6,a4
  50e:	2705                	addiw	a4,a4,1
  510:	02c5f7bb          	remuw	a5,a1,a2
@@ -1099,7 +1099,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  5fc:	12eb6163          	bltu	s6,a4,71e <vprintf+0x192>
  600:	00271793          	slli	a5,a4,0x2
  604:	00000717          	auipc	a4,0x0
- 608:	41470713          	addi	a4,a4,1044 # a18 <malloc+0x1da>
+ 608:	47c70713          	addi	a4,a4,1148 # a80 <malloc+0x242>
  60c:	97ba                	add	a5,a5,a4
  60e:	439c                	lw	a5,0(a5)
  610:	97ba                	add	a5,a5,a4
@@ -1162,7 +1162,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  68e:	4941                	li	s2,16
     putc(fd, digits[x >> (sizeof(uint64) * 8 - 4)]);
  690:	00000b97          	auipc	s7,0x0
- 694:	3e0b8b93          	addi	s7,s7,992 # a70 <digits>
+ 694:	448b8b93          	addi	s7,s7,1096 # ad8 <digits>
  698:	03c9d793          	srli	a5,s3,0x3c
  69c:	97de                	add	a5,a5,s7
  69e:	0007c583          	lbu	a1,0(a5)
@@ -1203,7 +1203,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  6e4:	b5ed                	j	5ce <vprintf+0x42>
           s = "(null)";
  6e6:	00000917          	auipc	s2,0x0
- 6ea:	32a90913          	addi	s2,s2,810 # a10 <malloc+0x1d2>
+ 6ea:	39290913          	addi	s2,s2,914 # a78 <malloc+0x23a>
         while(*s != 0){
  6ee:	02800593          	li	a1,40
  6f2:	bff1                	j	6ce <vprintf+0x142>
@@ -1335,7 +1335,7 @@ free(void *ap)
  7c2:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  7c6:	00000797          	auipc	a5,0x0
- 7ca:	70a7b783          	ld	a5,1802(a5) # ed0 <freep>
+ 7ca:	78a7b783          	ld	a5,1930(a5) # f50 <freep>
  7ce:	a02d                	j	7f8 <free+0x3c>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1391,7 +1391,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  830:	00000717          	auipc	a4,0x0
- 834:	6af73023          	sd	a5,1696(a4) # ed0 <freep>
+ 834:	72f73023          	sd	a5,1824(a4) # f50 <freep>
 }
  838:	6422                	ld	s0,8(sp)
  83a:	0141                	addi	sp,sp,16
@@ -1422,7 +1422,7 @@ malloc(uint nbytes)
  858:	0485                	addi	s1,s1,1
   if((prevp = freep) == 0){
  85a:	00000517          	auipc	a0,0x0
- 85e:	67653503          	ld	a0,1654(a0) # ed0 <freep>
+ 85e:	6f653503          	ld	a0,1782(a0) # f50 <freep>
  862:	c915                	beqz	a0,896 <malloc+0x58>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1452,7 +1452,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
  88a:	00000917          	auipc	s2,0x0
- 88e:	64690913          	addi	s2,s2,1606 # ed0 <freep>
+ 88e:	6c690913          	addi	s2,s2,1734 # f50 <freep>
   if(p == (char*)-1)
  892:	5afd                	li	s5,-1
  894:	a099                	j	8da <malloc+0x9c>
@@ -1462,9 +1462,9 @@ malloc(uint nbytes)
  89c:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
  89e:	00000717          	auipc	a4,0x0
- 8a2:	63270713          	addi	a4,a4,1586 # ed0 <freep>
+ 8a2:	6b270713          	addi	a4,a4,1714 # f50 <freep>
  8a6:	00000797          	auipc	a5,0x0
- 8aa:	63278793          	addi	a5,a5,1586 # ed8 <base>
+ 8aa:	6b278793          	addi	a5,a5,1714 # f58 <base>
  8ae:	e31c                	sd	a5,0(a4)
  8b0:	e71c                	sd	a5,8(a4)
     base.s.size = 0;
@@ -1524,7 +1524,7 @@ malloc(uint nbytes)
  91a:	0137a423          	sw	s3,8(a5)
       freep = prevp;
  91e:	00000717          	auipc	a4,0x0
- 922:	5aa73923          	sd	a0,1458(a4) # ed0 <freep>
+ 922:	62a73923          	sd	a0,1586(a4) # f50 <freep>
       return (void*)(p + 1);
  926:	01078513          	addi	a0,a5,16
   }
