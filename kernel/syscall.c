@@ -120,9 +120,10 @@ extern uint64 sys_shutdown(void);
 extern uint64 sys_times(void);  
 extern uint64 sys_uname(void);
 extern uint64 sys_getppid(void);
-extern uint64 sys_sched_yield(void); // 对应你的 yield
+extern uint64 sys_sched_yield(void);
 extern uint64 sys_clone(void);
 extern uint64 sys_wait4(void);
+extern uint64 sys_brk(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -158,7 +159,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_clone]       sys_clone,
   [SYS_wait4]       sys_wait4,
   [SYS_sched_yield] sys_sched_yield,
-  
+  [SYS_brk]         sys_brk,
 };
 
 static char *sysnames[] = {

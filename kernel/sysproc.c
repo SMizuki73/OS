@@ -264,36 +264,28 @@ sys_clone(void)
   return clone(flags, stack);
 }
 
+// kernel/sysproc.c
+
 uint64
 sys_brk(void)
 {
-  uint64 target_addr;
+  uint64 n_addr;
   struct proc *p = myproc();
-  uint64 current_sz = p->sz; // 获取当前堆顶位置
+  uint64 old_sz = p->sz;
 
-  // 获取参数 addr
-  if(argaddr(0, &target_addr) < 0)
-    return current_sz; // 获取参数失败，返回当前大小
+  // 1. 提取用户传来的目标绝对地址
+  if(argaddr(0, &n_addr) < 0)
+    return old_sz;
 
-  //brk(0) 直接返回当前堆位置
-  if(target_addr == 0)
-    return current_sz;
+  // 2. 如果目标地址为 0，按照手册要求返回当前堆顶
+  if(n_addr == 0)
+    return old_sz;
 
-  // xv6 的 growproc 是按“增量”分配的 (正数扩容，负数缩容)
-  // 而 brk 传入的是“目标绝对地址”，需要做个减法转换
-  if(target_addr > current_sz) {
-    // 扩大内存
-    if(growproc(target_addr - current_sz) < 0) {
-      return current_sz; // 分配失败，返回原来的堆位置
-    }
-  } else if (target_addr < current_sz) {
-    // 缩小内存
-    // xv6-k210 的 growproc 支持传入负数来缩减内存
-    if(growproc(target_addr - current_sz) < 0) {
-      return current_sz; 
-    }
-  }
+  // 3. 如果目标地址小于当前的 sz，说明是缩容；大于则是扩容
+  // growproc 内部会处理正负增量，并完成页面分配或释放
+  if(growproc(n_addr - old_sz) < 0)
+    return old_sz; // 失败则返回原地址
 
-  // 成功后，返回全新的堆顶位置
-  return p->sz; 
+  // 4. 成功后，p->sz 已经被 growproc 更新，返回新的堆顶
+  return p->sz;
 }
