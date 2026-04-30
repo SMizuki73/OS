@@ -447,11 +447,12 @@ copyout(pagetable_t pagetable, uint64 dstva, char *src, uint64 len)
 int
 copyout2(uint64 dstva, char *src, uint64 len)
 {
-  uint64 sz = myproc()->sz;
-  if (dstva + len > sz || dstva >= sz) {
+  struct proc *p = myproc();
+  
+  if (copyout(p->pagetable, dstva, src, len) < 0) {
     return -1;
   }
-  memmove((void *)dstva, src, len);
+  
   return 0;
 }
 
