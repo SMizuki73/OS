@@ -158,6 +158,10 @@ found:
 
   p->kstack = VKSTACK;
 
+  for (int i = 0; i < NVMA; i++) {
+    p->vmas[i].valid = 0;
+  }
+
   // Set up new context to start executing at forkret,
   // which returns to user space.
   memset(&p->context, 0, sizeof(p->context));
@@ -370,6 +374,18 @@ clone(uint64 flags, uint64 stack)
 
   safestrcpy(np->name, p->name, sizeof(p->name));
 
+    // 子进程继承父进程的所有有效内存映射区域
+  for (int i = 0; i < NVMA; i++) {
+    if (p->vmas[i].valid) {
+      // 直接复制整个 vma 结构
+      np->vmas[i] = p->vmas[i];
+      // 如果映射了文件，需要增加文件结构的引用计数
+      if (np->vmas[i].vm_file) {
+        filedup(np->vmas[i].vm_file);
+      }
+    }
+  }
+
   pid = np->pid;
 
   release(&np->lock);
@@ -432,6 +448,7 @@ exit(int status)
 
   eput(p->cwd);
   p->cwd = 0;
+  vma_free(p);
 
   // we might re-parent a child to init. we can't be precise about
   // waking up init, since we can't acquire its lock once we've
@@ -619,22 +636,15 @@ yield(void)
 void
 forkret(void)
 {
-  // printf("run in forkret\n");
   static int first = 1;
 
-  // Still holding p->lock from scheduler.
   release(&myproc()->lock);
 
   if (first) {
-    // File system initialization must be run in the context of a
-    // regular process (e.g., because it calls sleep), and thus cannot
-    // be run from main().
-    // printf("[forkret]first scheduling\n");
     first = 0;
     fat32_init();
     myproc()->cwd = ename("/");
   }
-
   usertrapret();
 }
 

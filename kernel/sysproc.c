@@ -289,3 +289,97 @@ sys_brk(void)
   // 4. 成功后，p->sz 已经被 growproc 更新，返回新的堆顶
   return p->sz;
 }
+
+uint64
+sys_mmap(void)
+{
+  uint64 addr, len;
+  int prot, flags, fd, offset;
+  struct proc *p = myproc();
+
+  if (argaddr(0, &addr) < 0 || argaddr(1, &len) < 0 ||
+      argint(2, &prot) < 0 || argint(3, &flags) < 0 ||
+      argint(4, &fd) < 0 || argint(5, &offset) < 0)
+    return -1;
+
+  printf("DEBUG: mmap fd=%d, len=%d, prot=%x, flags=%x\n", fd, len, prot, flags);
+  
+  if (len == 0 || offset % PGSIZE != 0)
+    return -1;
+  if (addr != 0 || (flags & MAP_FIXED))
+    return -1;               // 我们不支持指定地址或固定映射
+
+  len = PGROUNDUP(len);      // 向上取整到页大小
+
+  // 找一个空闲的 VMA 槽
+  struct vma *v = 0;
+  for (int i = 0; i < NVMA; i++) {
+    if (!p->vmas[i].valid) {
+      v = &p->vmas[i];
+      break;
+    }
+  }
+  if (v == 0)
+    return -1;               // VMA 槽已满
+
+  // 从 MMAPBASE 向下分配虚拟地址
+  uint64 va = mmap_find_addr(p, len);
+  if (va == 0)
+    return -1;
+
+  struct file *f = 0;
+  if (!(flags & MAP_ANONYMOUS)) {
+    if (fd < 0 || fd >= NOFILE || (f = p->ofile[fd]) == 0)
+      return -1;
+  }
+
+  v->start = va;
+  v->end   = va + len;
+  v->prot  = prot;
+  v->flags = flags;
+  v->offset = offset;
+  if (f) {
+    v->vm_file = filedup(f);   // 增加文件引用计数
+  } else {
+    v->vm_file = 0;
+  }
+  v->valid = 1;
+
+  return va;                   // 返回映射的起始地址
+}
+
+uint64
+sys_munmap(void)
+{
+  uint64 addr;
+  int len;
+  struct proc *p = myproc();
+
+  if (argaddr(0, &addr) < 0 || argint(1, &len) < 0)
+    return -1;
+
+  if (addr % PGSIZE != 0)
+    return -1;
+  len = PGROUNDUP(len);
+  if (len == 0)
+    return 0;                 // 0 长度视为成功
+
+  // 查找完全匹配的 VMA（简化版，不支持分裂）
+  for (int i = 0; i < NVMA; i++) {
+    struct vma *v = &p->vmas[i];
+    if (v->valid && v->start == addr && (v->end - v->start) == len) {
+      vma_writeback(p, v);    // 写回共享映射
+
+      int do_free = (v->flags & MAP_SHARED) ? 0 : 1;
+      vmunmap(p->pagetable, addr, len / PGSIZE, do_free);
+
+      if (v->vm_file) {
+        fileclose(v->vm_file);
+        v->vm_file = 0;
+      }
+      v->valid = 0;
+      return 0;
+    }
+  }
+  return -1;                  // 未找到匹配的映射
+}

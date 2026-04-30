@@ -124,6 +124,9 @@ extern uint64 sys_sched_yield(void);
 extern uint64 sys_clone(void);
 extern uint64 sys_wait4(void);
 extern uint64 sys_brk(void);
+extern uint64 sys_mmap(void);
+extern uint64 sys_munmap(void);
+extern uint64 sys_openat(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -160,6 +163,9 @@ static uint64 (*syscalls[])(void) = {
   [SYS_wait4]       sys_wait4,
   [SYS_sched_yield] sys_sched_yield,
   [SYS_brk]         sys_brk,
+  [SYS_mmap]      sys_mmap,
+  [SYS_munmap]    sys_munmap,
+  [SYS_openat]    sys_openat,
 };
 
 static char *sysnames[] = {
@@ -193,6 +199,9 @@ static char *sysnames[] = {
   [SYS_times]       "times",
   [SYS_uname]       "uname",
   [SYS_brk]         "brk",
+  [SYS_mmap]      "mmap",
+  [SYS_munmap]    "munmap",
+  [SYS_openat]    "openat",
 };
 
 void

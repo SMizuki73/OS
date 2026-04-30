@@ -1,6 +1,7 @@
 #include "kernel/include/types.h"
 #include "kernel/include/stat.h"
 #include "kernel/include/fcntl.h"
+#include "kernel/include/fat32.h"
 
 struct stat;
 struct rtcdate;
@@ -27,7 +28,7 @@ int sleep(int ticks);
 int uptime(void);
 int test_proc(int);
 int dev(int, short, short);
-int readdir(int fd, struct stat*);
+int readdir(int fd, struct dirent *de);
 int remove(char *filename);
 int trace(int mask);
 int sysinfo(struct sysinfo *);

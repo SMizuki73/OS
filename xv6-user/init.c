@@ -16,6 +16,8 @@ char* tests[] = {
   "wait", 
   "waitpid",
   "brk",
+  "mmap",
+  "munmap",
 };
 
 int counts = sizeof(tests) / sizeof((tests)[0]);

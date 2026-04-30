@@ -8,18 +8,25 @@
 #define STAT_MAX_NAME 32
 
 struct stat {
-  char name[STAT_MAX_NAME + 1];
-  int dev;     // File system's disk device
-  short type;  // Type of file
-  uint64 size; // Size of file in bytes
+  unsigned long dev;          // 8 bytes
+  unsigned long ino;          // 8 bytes
+  unsigned int type;          // 4 bytes
+  unsigned int nlink;         // 4 bytes
+  unsigned int st_uid;           // 4 bytes
+  unsigned int st_gid;           // 4 bytes
+  unsigned long st_rdev;         // 8 bytes
+  unsigned long __pad1;          // 8 bytes
+  long size;                  // 8 bytes
+  int st_blksize;                // 4 bytes
+  int __pad2;                    // 4 bytes
+  long st_blocks;                // 8 bytes
+  long st_atime_sec;             // 8 bytes
+  long st_atime_nsec;            // 8 bytes
+  long st_mtime_sec;             // 8 bytes
+  long st_mtime_nsec;            // 8 bytes
+  long st_ctime_sec;             // 8 bytes
+  long st_ctime_nsec;            // 8 bytes
 };
 
-// struct stat {
-//   int dev;     // File system's disk device
-//   uint ino;    // Inode number
-//   short type;  // Type of file
-//   short nlink; // Number of links to file
-//   uint64 size; // Size of file in bytes
-// };
 
 #endif

@@ -98,14 +98,11 @@ fileclose(struct file *f)
 int
 filestat(struct file *f, uint64 addr)
 {
-  // struct proc *p = myproc();
   struct stat st;
-  
   if(f->type == FD_ENTRY){
     elock(f->ep);
     estat(f->ep, &st);
     eunlock(f->ep);
-    // if(copyout(p->pagetable, addr, (char *)&st, sizeof(st)) < 0)
     if(copyout2(addr, (char *)&st, sizeof(st)) < 0)
       return -1;
     return 0;

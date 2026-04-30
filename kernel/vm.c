@@ -231,6 +231,8 @@ vmunmap(pagetable_t pagetable, uint64 va, uint64 npages, int do_free)
     panic("vmunmap: not aligned");
 
   for(a = va; a < va + npages*PGSIZE; a += PGSIZE){
+    pte = walk(pagetable, a, 0);
+    if (pte == 0 || (*pte & PTE_V) == 0) continue;
     if((pte = walk(pagetable, a, 0)) == 0)
       panic("vmunmap: walk");
     if((*pte & PTE_V) == 0)
@@ -647,4 +649,59 @@ void vmprint(pagetable_t pagetable)
     }
   }
   return;
+}
+
+void
+vma_writeback(struct proc *p, struct vma *v)
+{
+  if (!v->valid || !(v->flags & MAP_SHARED) || !(v->prot & PROT_WRITE) || v->vm_file == 0)
+    return;
+  if (v->vm_file->writable == 0)
+    return;
+  for (uint64 va = v->start; va < v->end; va += PGSIZE) {
+    uint64 pa = walkaddr(p->pagetable, va);
+    if (pa == 0) continue;
+    uint64 off = v->offset + (va - v->start);
+    elock(v->vm_file->ep);
+    ewrite(v->vm_file->ep, 0, pa, off, PGSIZE);
+    eunlock(v->vm_file->ep);
+  }
+}
+
+void
+vma_free(struct proc *p)
+{
+  for (int i = 0; i < NVMA; i++) {
+    struct vma *v = &p->vmas[i];
+    if (!v->valid) continue;
+    vma_writeback(p, v);
+    int do_free = (v->flags & MAP_SHARED) ? 0 : 1;
+    vmunmap(p->pagetable, v->start, (v->end - v->start) / PGSIZE, do_free);
+    if (v->vm_file) {
+      fileclose(v->vm_file);
+      v->vm_file = 0;
+    }
+    v->valid = 0;
+  }
+}
+
+uint64
+mmap_find_addr(struct proc *p, uint64 len)
+{
+  uint64 addr = MMAPBASE;
+  if (len % PGSIZE != 0) return 0;
+  while (1) {
+    addr -= len;
+    if (addr < p->sz) return 0;
+    int conflict = 0;
+    for (int i = 0; i < NVMA; i++) {
+      struct vma *v = &p->vmas[i];
+      if (v->valid && v->start <= addr && v->end >= addr) {
+        conflict = 1;
+        addr = v->start;
+        break;
+      }
+    }
+    if (!conflict) return addr;
+  }
 }

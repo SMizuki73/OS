@@ -90,6 +90,8 @@
 
 #endif
 
+#define MMAPBASE  0x60000000L
+
 // the physical address of rustsbi
 #define RUSTSBI_BASE            0x80000000
 

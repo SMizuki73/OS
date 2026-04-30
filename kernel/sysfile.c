@@ -122,7 +122,7 @@ sys_fstat(void)
   return filestat(f, st);
 }
 
-static struct dirent*
+struct dirent*
 create(char *path, short type, int mode)
 {
   struct dirent *ep, *dp;
@@ -518,3 +518,113 @@ uint64 sys_shutdown() {
     sbi_shutdown();
     return 0;
 }
+
+// 递归获取一个 dirent 的绝对路径
+static int get_abspath(struct dirent *de, char *buf, int size) {
+    if (de == 0 || de->parent == 0) {
+        if (size < 2) return -1;
+        strncpy(buf, "/", size);
+        return 0;
+    }
+    if (get_abspath(de->parent, buf, size) < 0) return -1;
+    int len = strlen(buf);
+    if (len > 1) {           // 非根目录需要加 '/'
+        if (len + 1 >= size) return -1;
+        buf[len++] = '/';
+        buf[len] = '\0';
+    }
+    safestrcpy(buf + len, de->filename, size - len);
+    return 0;
+}
+
+// 对外接口：将 path 转换成绝对路径，基于 dirfd
+int get_path(char *path, int fd) {
+    if (path == 0) return -1;
+    if (path[0] == '/') return 0;       // 已经是绝对路径
+
+    // 跳过 "./"
+    if (path[0] == '.' && path[1] == '/') path += 2;
+
+    char base[FAT32_MAX_PATH];
+    struct dirent *base_de = 0;
+
+    if (fd == AT_FDCWD) {
+        base_de = myproc()->cwd;
+    } else {
+        if (fd < 0 || fd >= NOFILE) return -1;
+        struct file *f = myproc()->ofile[fd];
+        if (f == 0 || !(f->ep->attribute & ATTR_DIRECTORY)) return -1;
+        base_de = f->ep;
+    }
+
+    if (get_abspath(base_de, base, FAT32_MAX_PATH) < 0) return -1;
+
+    char final[FAT32_MAX_PATH];
+    safestrcpy(final, base, FAT32_MAX_PATH);
+    int len = strlen(final);
+    if (len > 1) {
+        if (len + 1 >= sizeof(final)) return -1;
+        final[len++] = '/';
+        final[len] = '\0';
+    }
+    safestrcpy(final + len, path, FAT32_MAX_PATH - len);
+    safestrcpy(path, final, FAT32_MAX_PATH);
+    return 0;
+}
+
+  uint64
+sys_openat(void)
+{
+    char path[FAT32_MAX_PATH];
+    int dirfd, flags, mode, fd;
+    struct file *f;
+    struct dirent *ep;
+
+    if (argint(0, &dirfd) < 0 ||
+        argstr(1, path, FAT32_MAX_PATH) < 0 ||
+        argint(2, &flags) < 0 ||
+        argint(3, &mode) < 0)
+        return -1;
+    if (strlen(path) == 0)
+        return -1;
+
+    // 核心：根据 dirfd 将相对路径转成绝对路径
+    if (get_path(path, dirfd) < 0)
+        return -1;
+
+    if (flags & O_CREATE) {
+        ep = create(path, T_FILE, mode);
+        if (ep == 0)
+            return -1;
+    } else {
+        if ((ep = ename(path)) == 0)
+            return -1;
+        elock(ep);
+        // 目录不能用写方式打开
+        if ((ep->attribute & ATTR_DIRECTORY) && (flags & (O_WRONLY | O_RDWR))) {
+            eunlock(ep);
+            eput(ep);
+            return -1;
+        }
+    }
+
+    if ((f = filealloc()) == 0 || (fd = fdalloc(f)) < 0) {
+        if (f) fileclose(f);
+        eunlock(ep);
+        eput(ep);
+        return -1;
+    }
+
+    if (!(ep->attribute & ATTR_DIRECTORY) && (flags & O_TRUNC))
+        etrunc(ep);
+
+    f->type = FD_ENTRY;
+    f->off = (flags & O_APPEND) ? ep->file_size : 0;
+    f->ep = ep;
+    f->readable = !(flags & O_WRONLY);
+    f->writable = (flags & O_WRONLY) || (flags & O_RDWR);
+
+    eunlock(ep);
+    return fd;
+}
+

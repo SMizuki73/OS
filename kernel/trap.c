@@ -12,6 +12,8 @@
 #include "include/console.h"
 #include "include/timer.h"
 #include "include/disk.h"
+#include "include/defs.h"
+#include "include/string.h"
 
 extern char trampoline[], uservec[], userret[];
 
@@ -76,15 +78,87 @@ usertrap(void)
     // so don't enable until done with those registers.
     intr_on();
     syscall();
-  } 
-  else if((which_dev = devintr()) != 0){
+  } else if((which_dev = devintr()) != 0){
     // ok
-  } 
-  else {
-    printf("\nusertrap(): unexpected scause %p pid=%d %s\n", r_scause(), p->pid, p->name);
-    printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
-    // trapframedump(p->trapframe);
-    p->killed = 1;
+  } else {
+    // 获取触发异常的原因和地址
+    uint64 scause = r_scause();
+    uint64 stval = r_stval(); 
+
+    // 13: Load page fault (读缺页)
+    // 15: Store/AMO page fault (写缺页)
+    // 12: Instruction page fault (取指缺页)
+    if (scause == 12 || scause == 13 || scause == 15) {
+      struct vma* v = 0;
+      // 遍历查找当前地址属于哪个 VMA
+      for (int i = 0; i < NVMA; i++) {
+        if (p->vmas[i].valid && stval >= p->vmas[i].start && stval < p->vmas[i].end) {
+          v = &p->vmas[i];
+          break;
+        }
+      }
+
+      if (v == 0) {
+        printf("usertrap(): segfault pid=%d %s, va=%p\n", p->pid, p->name, stval);
+        p->killed = 1;
+      } else {
+       // 1. 找到了 VMA，检查访问权限是否合法
+        if (
+          (scause == 12 && !(v->prot & PROT_EXEC)) ||    // 取指缺页，但 VMA 不可执行
+          (scause == 13 && !(v->prot & PROT_READ)) ||    // 读缺页，但 VMA 不可读
+          (scause == 15 && !(v->prot & PROT_WRITE))      // 写缺页，但 VMA 不可写
+        ) {
+          printf("usertrap(): protection fault pid=%d %s, va=%p\n", p->pid, p->name, stval);
+          p->killed = 1;
+        } 
+        else {
+          // 2. 权限检查通过，开始处理缺页
+          uint64 va_page_start = PGROUNDDOWN(stval); // 计算缺页所在页的起始地址
+          
+          char* mem = kalloc(); // 分配一页物理内存
+          if (mem == 0) {
+            printf("usertrap(): out of memory\n");
+            p->killed = 1;
+          } 
+          else {
+            // 【关键】将新分配的页清零，防止 0x05 导致终端假死
+            memset(mem, 0, PGSIZE); 
+
+            // 3. 如果是文件映射，从文件中读取内容
+            if (v->vm_file) {
+              elock(v->vm_file->ep); // 必须加锁
+              uint64 file_offset = v->offset + (va_page_start - v->start); // 计算文件内偏移
+              eread(v->vm_file->ep, 0, (uint64)mem, file_offset, PGSIZE); // 读取到内核地址 mem
+              eunlock(v->vm_file->ep);
+            }
+
+            // 4. 设置页表标志位
+            int pte_flags = PTE_U | PTE_V; // PTE_V 必须有，PTE_U 表示用户态可访问
+            if (v->prot & PROT_READ) pte_flags |= PTE_R;
+            if (v->prot & PROT_WRITE) pte_flags |= PTE_W;
+            if (v->prot & PROT_EXEC) pte_flags |= PTE_X;
+
+            // 5. 同时映射到用户页表和内核页表
+            // 映射到用户页表
+            if (mappages(p->pagetable, va_page_start, PGSIZE, (uint64)mem, pte_flags) != 0) {
+              kfree(mem);
+              p->killed = 1;
+            }
+            // 映射到内核页表（注意去掉 PTE_U，因为内核不需要 U 位）
+            else if (mappages(p->kpagetable, va_page_start, PGSIZE, (uint64)mem, pte_flags & ~PTE_U) != 0) {
+              // 如果内核映射失败，得把刚映射的用户页表也拆了
+              vmunmap(p->pagetable, va_page_start, 1, 1); 
+              p->killed = 1;
+            }
+          }
+        }
+      }
+    } else {
+      // 真正的未知异常
+      printf("\nusertrap(): unexpected scause %p pid=%d %s\n", r_scause(), p->pid, p->name);
+      printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
+      p->killed = 1;
+    }
   }
 
   if(p->killed)

@@ -701,12 +701,14 @@ void eput(struct dirent *entry)
     release(&ecache.lock);
 }
 
-void estat(struct dirent *de, struct stat *st)
+void
+estat(struct dirent *de, struct stat *st)
 {
-    strncpy(st->name, de->filename, STAT_MAX_NAME);
-    st->type = (de->attribute & ATTR_DIRECTORY) ? T_DIR : T_FILE;
-    st->dev = de->dev;
-    st->size = de->file_size;
+  st->dev = de->dev;
+  st->ino = 0;
+  st->type = (de->attribute & ATTR_DIRECTORY) ? T_DIR : T_FILE;
+  st->nlink = 1;
+  st->size = de->file_size;
 }
 
 /**
