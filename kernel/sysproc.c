@@ -306,7 +306,7 @@ sys_mmap(void)
   
   if (len == 0 || offset % PGSIZE != 0)
     return -1;
-  if (addr != 0 || (flags & MAP_FIXED))
+  if (flags & MAP_FIXED)
     return -1;               // 我们不支持指定地址或固定映射
 
   len = PGROUNDUP(len);      // 向上取整到页大小
