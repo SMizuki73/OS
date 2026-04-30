@@ -22,7 +22,7 @@
 #include "include/vm.h"
 #include "include/sbi.h"
 
-
+#define LINUX_O_CREAT 64
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
 static int
@@ -540,7 +540,7 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
 // 对外接口：将 path 转换成绝对路径，基于 dirfd
 int get_path(char *path, int fd) {
     if (path == 0) return -1;
-    if (path[0] == '/') return 0;       // 已经是绝对路径
+    if (path[0] == '/') return 0;
 
     // 跳过 "./"
     if (path[0] == '.' && path[1] == '/') path += 2;
@@ -588,9 +588,12 @@ sys_openat(void)
     if (strlen(path) == 0)
         return -1;
 
-    // 核心：根据 dirfd 将相对路径转成绝对路径
     if (get_path(path, dirfd) < 0)
         return -1;
+
+    if (flags & LINUX_O_CREAT) {
+        flags |= O_CREATE; 
+    }
 
     if (flags & O_CREATE) {
         ep = create(path, T_FILE, mode);
@@ -600,7 +603,6 @@ sys_openat(void)
         if ((ep = ename(path)) == 0)
             return -1;
         elock(ep);
-        // 目录不能用写方式打开
         if ((ep->attribute & ATTR_DIRECTORY) && (flags & (O_WRONLY | O_RDWR))) {
             eunlock(ep);
             eput(ep);

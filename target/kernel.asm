@@ -88,7 +88,7 @@ printint(int xx, int base, int sign)
     consputc(buf[i]);
     80200092:	fff4c503          	lbu	a0,-1(s1)
     80200096:	00008097          	auipc	ra,0x8
-    8020009a:	b38080e7          	jalr	-1224(ra) # 80207bce <consputc>
+    8020009a:	b58080e7          	jalr	-1192(ra) # 80207bee <consputc>
   while(--i >= 0)
     8020009e:	14fd                	addi	s1,s1,-1
     802000a0:	ff2499e3          	bne	s1,s2,80200092 <printint+0x7c>
@@ -120,7 +120,7 @@ void printstring(const char* s) {
         consputc(*s++);
     802000ca:	0485                	addi	s1,s1,1
     802000cc:	00008097          	auipc	ra,0x8
-    802000d0:	b02080e7          	jalr	-1278(ra) # 80207bce <consputc>
+    802000d0:	b22080e7          	jalr	-1246(ra) # 80207bee <consputc>
     while (*s)
     802000d4:	0004c503          	lbu	a0,0(s1)
     802000d8:	f96d                	bnez	a0,802000ca <printstring+0x12>
@@ -296,7 +296,7 @@ r_fp()
     8020022e:	f1a080e7          	jalr	-230(ra) # 80200144 <panic>
       consputc(c);
     80200232:	00008097          	auipc	ra,0x8
-    80200236:	99c080e7          	jalr	-1636(ra) # 80207bce <consputc>
+    80200236:	9bc080e7          	jalr	-1604(ra) # 80207bee <consputc>
   for(i = 0; (c = fmt[i] & 0xff) != 0; i++){
     8020023a:	2985                	addiw	s3,s3,1
     8020023c:	013a07b3          	add	a5,s4,s3
@@ -350,18 +350,18 @@ r_fp()
   consputc('0');
     802002c2:	03000513          	li	a0,48
     802002c6:	00008097          	auipc	ra,0x8
-    802002ca:	908080e7          	jalr	-1784(ra) # 80207bce <consputc>
+    802002ca:	928080e7          	jalr	-1752(ra) # 80207bee <consputc>
   consputc('x');
     802002ce:	07800513          	li	a0,120
     802002d2:	00008097          	auipc	ra,0x8
-    802002d6:	8fc080e7          	jalr	-1796(ra) # 80207bce <consputc>
+    802002d6:	91c080e7          	jalr	-1764(ra) # 80207bee <consputc>
     802002da:	84e6                	mv	s1,s9
     consputc(digits[x >> (sizeof(uint64) * 8 - 4)]);
     802002dc:	03c95793          	srli	a5,s2,0x3c
     802002e0:	97d6                	add	a5,a5,s5
     802002e2:	0007c503          	lbu	a0,0(a5)
     802002e6:	00008097          	auipc	ra,0x8
-    802002ea:	8e8080e7          	jalr	-1816(ra) # 80207bce <consputc>
+    802002ea:	908080e7          	jalr	-1784(ra) # 80207bee <consputc>
   for (i = 0; i < (sizeof(uint64) * 2); i++, x <<= 4)
     802002ee:	0912                	slli	s2,s2,0x4
     802002f0:	34fd                	addiw	s1,s1,-1
@@ -378,7 +378,7 @@ r_fp()
     8020030a:	d905                	beqz	a0,8020023a <printf+0xac>
         consputc(*s);
     8020030c:	00008097          	auipc	ra,0x8
-    80200310:	8c2080e7          	jalr	-1854(ra) # 80207bce <consputc>
+    80200310:	8e2080e7          	jalr	-1822(ra) # 80207bee <consputc>
       for(; *s; s++)
     80200314:	0485                	addi	s1,s1,1
     80200316:	0004c503          	lbu	a0,0(s1)
@@ -393,17 +393,17 @@ r_fp()
       consputc('%');
     8020032c:	855a                	mv	a0,s6
     8020032e:	00008097          	auipc	ra,0x8
-    80200332:	8a0080e7          	jalr	-1888(ra) # 80207bce <consputc>
+    80200332:	8c0080e7          	jalr	-1856(ra) # 80207bee <consputc>
       break;
     80200336:	b711                	j	8020023a <printf+0xac>
       consputc('%');
     80200338:	855a                	mv	a0,s6
     8020033a:	00008097          	auipc	ra,0x8
-    8020033e:	894080e7          	jalr	-1900(ra) # 80207bce <consputc>
+    8020033e:	8b4080e7          	jalr	-1868(ra) # 80207bee <consputc>
       consputc(c);
     80200342:	8526                	mv	a0,s1
     80200344:	00008097          	auipc	ra,0x8
-    80200348:	88a080e7          	jalr	-1910(ra) # 80207bce <consputc>
+    80200348:	8aa080e7          	jalr	-1878(ra) # 80207bee <consputc>
       break;
     8020034c:	b5fd                	j	8020023a <printf+0xac>
     8020034e:	74a6                	ld	s1,104(sp)
@@ -1458,7 +1458,7 @@ main(unsigned long hartid, unsigned long dtb_pa)
     80200a32:	02e080e7          	jalr	46(ra) # 80202a5c <trapinithart>
     plicinithart();  // ask PLIC for device interrupts
     80200a36:	00007097          	auipc	ra,0x7
-    80200a3a:	f48080e7          	jalr	-184(ra) # 8020797e <plicinithart>
+    80200a3a:	f68080e7          	jalr	-152(ra) # 8020799e <plicinithart>
     printf("hart 1 init done\n");
     80200a3e:	0000a517          	auipc	a0,0xa
     80200a42:	9aa50513          	addi	a0,a0,-1622 # 8020a3e8 <etext+0x3e8>
@@ -1470,7 +1470,7 @@ main(unsigned long hartid, unsigned long dtb_pa)
     80200a52:	7c2080e7          	jalr	1986(ra) # 80202210 <scheduler>
     consoleinit();
     80200a56:	00007097          	auipc	ra,0x7
-    80200a5a:	350080e7          	jalr	848(ra) # 80207da6 <consoleinit>
+    80200a5a:	370080e7          	jalr	880(ra) # 80207dc6 <consoleinit>
     printfinit();   // init a lock for printf 
     80200a5e:	00000097          	auipc	ra,0x0
     80200a62:	938080e7          	jalr	-1736(ra) # 80200396 <printfinit>
@@ -1488,7 +1488,7 @@ main(unsigned long hartid, unsigned long dtb_pa)
     80200a82:	086080e7          	jalr	134(ra) # 80200b04 <kvminithart>
     timerinit();     // init a lock for timer
     80200a86:	00005097          	auipc	ra,0x5
-    80200a8a:	3b8080e7          	jalr	952(ra) # 80205e3e <timerinit>
+    80200a8a:	3d8080e7          	jalr	984(ra) # 80205e5e <timerinit>
     trapinithart();  // install kernel trap vector, including interrupt handler
     80200a8e:	00002097          	auipc	ra,0x2
     80200a92:	fce080e7          	jalr	-50(ra) # 80202a5c <trapinithart>
@@ -1497,13 +1497,13 @@ main(unsigned long hartid, unsigned long dtb_pa)
     80200a9a:	0d0080e7          	jalr	208(ra) # 80201b66 <procinit>
     plicinit();
     80200a9e:	00007097          	auipc	ra,0x7
-    80200aa2:	ec2080e7          	jalr	-318(ra) # 80207960 <plicinit>
+    80200aa2:	ee2080e7          	jalr	-286(ra) # 80207980 <plicinit>
     plicinithart();
     80200aa6:	00007097          	auipc	ra,0x7
-    80200aaa:	ed8080e7          	jalr	-296(ra) # 8020797e <plicinithart>
+    80200aaa:	ef8080e7          	jalr	-264(ra) # 8020799e <plicinithart>
     disk_init();
     80200aae:	00005097          	auipc	ra,0x5
-    80200ab2:	42c080e7          	jalr	1068(ra) # 80205eda <disk_init>
+    80200ab2:	44c080e7          	jalr	1100(ra) # 80205efa <disk_init>
     binit();         // buffer cache
     80200ab6:	00003097          	auipc	ra,0x3
     80200aba:	27e080e7          	jalr	638(ra) # 80203d34 <binit>
@@ -3613,8 +3613,8 @@ vma_writeback(struct proc *p, struct vma *v)
     elock(v->vm_file->ep);
     8020190a:	709c                	ld	a5,32(s1)
     8020190c:	6f88                	ld	a0,24(a5)
-    8020190e:	00005097          	auipc	ra,0x5
-    80201912:	7f2080e7          	jalr	2034(ra) # 80207100 <elock>
+    8020190e:	00006097          	auipc	ra,0x6
+    80201912:	812080e7          	jalr	-2030(ra) # 80207120 <elock>
     ewrite(v->vm_file->ep, 0, pa, off, PGSIZE);
     80201916:	709c                	ld	a5,32(s1)
     80201918:	6705                	lui	a4,0x1
@@ -3623,12 +3623,12 @@ vma_writeback(struct proc *p, struct vma *v)
     80201920:	4581                	li	a1,0
     80201922:	6f88                	ld	a0,24(a5)
     80201924:	00005097          	auipc	ra,0x5
-    80201928:	fb0080e7          	jalr	-80(ra) # 802068d4 <ewrite>
+    80201928:	fd0080e7          	jalr	-48(ra) # 802068f4 <ewrite>
     eunlock(v->vm_file->ep);
     8020192c:	709c                	ld	a5,32(s1)
     8020192e:	6f88                	ld	a0,24(a5)
     80201930:	00006097          	auipc	ra,0x6
-    80201934:	806080e7          	jalr	-2042(ra) # 80207136 <eunlock>
+    80201934:	826080e7          	jalr	-2010(ra) # 80207156 <eunlock>
     80201938:	b76d                	j	802018e2 <vma_writeback+0x3e>
     8020193a:	7902                	ld	s2,32(sp)
     8020193c:	69e2                	ld	s3,24(sp)
@@ -4049,7 +4049,7 @@ myproc(void) {
     80201c78:	3807a623          	sw	zero,908(a5) # 8020f000 <first.1>
     fat32_init();
     80201c7c:	00005097          	auipc	ra,0x5
-    80201c80:	984080e7          	jalr	-1660(ra) # 80206600 <fat32_init>
+    80201c80:	9a4080e7          	jalr	-1628(ra) # 80206620 <fat32_init>
     myproc()->cwd = ename("/");
     80201c84:	00000097          	auipc	ra,0x0
     80201c88:	f84080e7          	jalr	-124(ra) # 80201c08 <myproc>
@@ -4057,7 +4057,7 @@ myproc(void) {
     80201c8e:	00009517          	auipc	a0,0x9
     80201c92:	99a50513          	addi	a0,a0,-1638 # 8020a628 <etext+0x628>
     80201c96:	00006097          	auipc	ra,0x6
-    80201c9a:	c90080e7          	jalr	-880(ra) # 80207926 <ename>
+    80201c9a:	cb0080e7          	jalr	-848(ra) # 80207946 <ename>
     80201c9e:	14a4bc23          	sd	a0,344(s1)
     80201ca2:	64a2                	ld	s1,8(sp)
     80201ca4:	bf7d                	j	80201c62 <forkret+0x22>
@@ -4576,7 +4576,7 @@ allocpid() {
   np->cwd = edup(p->cwd);
     802020f4:	158a3503          	ld	a0,344(s4)
     802020f8:	00005097          	auipc	ra,0x5
-    802020fc:	daa080e7          	jalr	-598(ra) # 80206ea2 <edup>
+    802020fc:	dca080e7          	jalr	-566(ra) # 80206ec2 <edup>
     80202100:	14a9bc23          	sd	a0,344(s3)
   safestrcpy(np->name, p->name, sizeof(p->name));
     80202104:	4641                	li	a2,16
@@ -4942,7 +4942,7 @@ allocpid() {
   eput(p->cwd);
     80202428:	1589b503          	ld	a0,344(s3)
     8020242c:	00005097          	auipc	ra,0x5
-    80202430:	d58080e7          	jalr	-680(ra) # 80207184 <eput>
+    80202430:	d78080e7          	jalr	-648(ra) # 802071a4 <eput>
   p->cwd = 0;
     80202434:	1409bc23          	sd	zero,344(s3)
   vma_free(p);
@@ -5788,7 +5788,7 @@ trapinithart(void)
     80202a84:	10479073          	csrw	sie,a5
   set_next_timeout();
     80202a88:	00003097          	auipc	ra,0x3
-    80202a8c:	3de080e7          	jalr	990(ra) # 80205e66 <set_next_timeout>
+    80202a8c:	3fe080e7          	jalr	1022(ra) # 80205e86 <set_next_timeout>
   #ifdef DEBUG
   printf("trapinithart\n");
   #endif
@@ -5946,7 +5946,7 @@ int devintr(void) {
     80202b66:	e426                	sd	s1,8(sp)
 		int irq = plic_claim();
     80202b68:	00005097          	auipc	ra,0x5
-    80202b6c:	e58080e7          	jalr	-424(ra) # 802079c0 <plic_claim>
+    80202b6c:	e78080e7          	jalr	-392(ra) # 802079e0 <plic_claim>
     80202b70:	84aa                	mv	s1,a0
 		if (UART_IRQ == irq) {
     80202b72:	47a9                	li	a5,10
@@ -5974,18 +5974,18 @@ int devintr(void) {
 		if (irq) { plic_complete(irq);}
     80202b9c:	8526                	mv	a0,s1
     80202b9e:	00005097          	auipc	ra,0x5
-    80202ba2:	e4c080e7          	jalr	-436(ra) # 802079ea <plic_complete>
+    80202ba2:	e6c080e7          	jalr	-404(ra) # 80207a0a <plic_complete>
 		return 1;
     80202ba6:	4505                	li	a0,1
     80202ba8:	64a2                	ld	s1,8(sp)
     80202baa:	bf55                	j	80202b5e <devintr+0x28>
 				consoleintr(c);
     80202bac:	00005097          	auipc	ra,0x5
-    80202bb0:	060080e7          	jalr	96(ra) # 80207c0c <consoleintr>
+    80202bb0:	080080e7          	jalr	128(ra) # 80207c2c <consoleintr>
     80202bb4:	b7e5                	j	80202b9c <devintr+0x66>
 			disk_intr();
     80202bb6:	00003097          	auipc	ra,0x3
-    80202bba:	370080e7          	jalr	880(ra) # 80205f26 <disk_intr>
+    80202bba:	390080e7          	jalr	912(ra) # 80205f46 <disk_intr>
 		if (irq) { plic_complete(irq);}
     80202bbe:	bff9                	j	80202b9c <devintr+0x66>
 			printf("unexpected interrupt irq = %d\n", irq);
@@ -5998,7 +5998,7 @@ int devintr(void) {
     80202bd2:	b7e9                	j	80202b9c <devintr+0x66>
 		timer_tick();
     80202bd4:	00003097          	auipc	ra,0x3
-    80202bd8:	2b8080e7          	jalr	696(ra) # 80205e8c <timer_tick>
+    80202bd8:	2d8080e7          	jalr	728(ra) # 80205eac <timer_tick>
 		return 2;
     80202bdc:	4509                	li	a0,2
     80202bde:	b741                	j	80202b5e <devintr+0x28>
@@ -6188,7 +6188,7 @@ int devintr(void) {
               elock(v->vm_file->ep); // 必须加锁
     80202d6a:	6f88                	ld	a0,24(a5)
     80202d6c:	00004097          	auipc	ra,0x4
-    80202d70:	394080e7          	jalr	916(ra) # 80207100 <elock>
+    80202d70:	3b4080e7          	jalr	948(ra) # 80207120 <elock>
               uint64 file_offset = v->offset + (va_page_start - v->start); // 计算文件内偏移
     80202d74:	028a3783          	ld	a5,40(s4)
     80202d78:	97ce                	add	a5,a5,s3
@@ -6201,12 +6201,12 @@ int devintr(void) {
     80202d8a:	4581                	li	a1,0
     80202d8c:	6d08                	ld	a0,24(a0)
     80202d8e:	00004097          	auipc	ra,0x4
-    80202d92:	a38080e7          	jalr	-1480(ra) # 802067c6 <eread>
+    80202d92:	a58080e7          	jalr	-1448(ra) # 802067e6 <eread>
               eunlock(v->vm_file->ep);
     80202d96:	020a3783          	ld	a5,32(s4)
     80202d9a:	6f88                	ld	a0,24(a5)
     80202d9c:	00004097          	auipc	ra,0x4
-    80202da0:	39a080e7          	jalr	922(ra) # 80207136 <eunlock>
+    80202da0:	3ba080e7          	jalr	954(ra) # 80207156 <eunlock>
             if (v->prot & PROT_READ) pte_flags |= PTE_R;
     80202da4:	018a2783          	lw	a5,24(s4)
     80202da8:	0017f713          	andi	a4,a5,1
@@ -8371,7 +8371,7 @@ bread(uint dev, uint sectorno) {
     disk_read(b);
     80203eb4:	8526                	mv	a0,s1
     80203eb6:	00002097          	auipc	ra,0x2
-    80203eba:	03c080e7          	jalr	60(ra) # 80205ef2 <disk_read>
+    80203eba:	05c080e7          	jalr	92(ra) # 80205f12 <disk_read>
     b->valid = 1;
     80203ebe:	4785                	li	a5,1
     80203ec0:	c09c                	sw	a5,0(s1)
@@ -8398,7 +8398,7 @@ bwrite(struct buf *b) {
   disk_write(b);
     80203edc:	8526                	mv	a0,s1
     80203ede:	00002097          	auipc	ra,0x2
-    80203ee2:	02e080e7          	jalr	46(ra) # 80205f0c <disk_write>
+    80203ee2:	04e080e7          	jalr	78(ra) # 80205f2c <disk_write>
 }
     80203ee6:	60e2                	ld	ra,24(sp)
     80203ee8:	6442                	ld	s0,16(sp)
@@ -8969,7 +8969,7 @@ fileclose(struct file *f)
     eput(ff.ep);
     8020430e:	8556                	mv	a0,s5
     80204310:	00003097          	auipc	ra,0x3
-    80204314:	e74080e7          	jalr	-396(ra) # 80207184 <eput>
+    80204314:	e94080e7          	jalr	-364(ra) # 802071a4 <eput>
     80204318:	7902                	ld	s2,32(sp)
     8020431a:	69e2                	ld	s3,24(sp)
     8020431c:	6a42                	ld	s4,16(sp)
@@ -8999,17 +8999,17 @@ filestat(struct file *f, uint64 addr)
     elock(f->ep);
     8020433c:	6d08                	ld	a0,24(a0)
     8020433e:	00003097          	auipc	ra,0x3
-    80204342:	dc2080e7          	jalr	-574(ra) # 80207100 <elock>
+    80204342:	de2080e7          	jalr	-542(ra) # 80207120 <elock>
     estat(f->ep, &st);
     80204346:	f5840993          	addi	s3,s0,-168
     8020434a:	85ce                	mv	a1,s3
     8020434c:	6c88                	ld	a0,24(s1)
     8020434e:	00003097          	auipc	ra,0x3
-    80204352:	f72080e7          	jalr	-142(ra) # 802072c0 <estat>
+    80204352:	f92080e7          	jalr	-110(ra) # 802072e0 <estat>
     eunlock(f->ep);
     80204356:	6c88                	ld	a0,24(s1)
     80204358:	00003097          	auipc	ra,0x3
-    8020435c:	dde080e7          	jalr	-546(ra) # 80207136 <eunlock>
+    8020435c:	dfe080e7          	jalr	-514(ra) # 80207156 <eunlock>
     if(copyout2(addr, (char *)&st, sizeof(st)) < 0)
     80204360:	07800613          	li	a2,120
     80204364:	85ce                	mv	a1,s3
@@ -9110,7 +9110,7 @@ fileread(struct file *f, uint64 addr, int n)
         elock(f->ep);
     802043fc:	6d08                	ld	a0,24(a0)
     802043fe:	00003097          	auipc	ra,0x3
-    80204402:	d02080e7          	jalr	-766(ra) # 80207100 <elock>
+    80204402:	d22080e7          	jalr	-734(ra) # 80207120 <elock>
           if((r = eread(f->ep, 1, addr, f->off, n)) > 0)
     80204406:	874e                	mv	a4,s3
     80204408:	5094                	lw	a3,32(s1)
@@ -9118,7 +9118,7 @@ fileread(struct file *f, uint64 addr, int n)
     8020440c:	4585                	li	a1,1
     8020440e:	6c88                	ld	a0,24(s1)
     80204410:	00002097          	auipc	ra,0x2
-    80204414:	3b6080e7          	jalr	950(ra) # 802067c6 <eread>
+    80204414:	3d6080e7          	jalr	982(ra) # 802067e6 <eread>
     80204418:	892a                	mv	s2,a0
     8020441a:	00a05563          	blez	a0,80204424 <fileread+0x9e>
             f->off += r;
@@ -9128,7 +9128,7 @@ fileread(struct file *f, uint64 addr, int n)
         eunlock(f->ep);
     80204424:	6c88                	ld	a0,24(s1)
     80204426:	00003097          	auipc	ra,0x3
-    8020442a:	d10080e7          	jalr	-752(ra) # 80207136 <eunlock>
+    8020442a:	d30080e7          	jalr	-720(ra) # 80207156 <eunlock>
         break;
     8020442e:	64e2                	ld	s1,24(sp)
     80204430:	69a2                	ld	s3,8(sp)
@@ -9193,7 +9193,7 @@ filewrite(struct file *f, uint64 addr, int n)
     elock(f->ep);
     80204488:	6d08                	ld	a0,24(a0)
     8020448a:	00003097          	auipc	ra,0x3
-    8020448e:	c76080e7          	jalr	-906(ra) # 80207100 <elock>
+    8020448e:	c96080e7          	jalr	-874(ra) # 80207120 <elock>
     if (ewrite(f->ep, 1, addr, f->off, n) == n) {
     80204492:	00098a1b          	sext.w	s4,s3
     80204496:	8752                	mv	a4,s4
@@ -9202,7 +9202,7 @@ filewrite(struct file *f, uint64 addr, int n)
     8020449c:	4585                	li	a1,1
     8020449e:	6c88                	ld	a0,24(s1)
     802044a0:	00002097          	auipc	ra,0x2
-    802044a4:	434080e7          	jalr	1076(ra) # 802068d4 <ewrite>
+    802044a4:	454080e7          	jalr	1108(ra) # 802068f4 <ewrite>
       ret = n;
       f->off += n;
     } else {
@@ -9214,7 +9214,7 @@ filewrite(struct file *f, uint64 addr, int n)
     eunlock(f->ep);
     802044ae:	6c88                	ld	a0,24(s1)
     802044b0:	00003097          	auipc	ra,0x3
-    802044b4:	c86080e7          	jalr	-890(ra) # 80207136 <eunlock>
+    802044b4:	ca6080e7          	jalr	-858(ra) # 80207156 <eunlock>
     802044b8:	64e2                	ld	s1,24(sp)
     802044ba:	69a2                	ld	s3,8(sp)
     802044bc:	6a02                	ld	s4,0(sp)
@@ -9327,7 +9327,7 @@ dirnext(struct file *f, uint64 addr)
   elock(f->ep);
     80204586:	853a                	mv	a0,a4
     80204588:	00003097          	auipc	ra,0x3
-    8020458c:	b78080e7          	jalr	-1160(ra) # 80207100 <elock>
+    8020458c:	b98080e7          	jalr	-1128(ra) # 80207120 <elock>
   while ((ret = enext(f->ep, &de, f->off, &count)) == 0) {  // skip empty entry
     80204590:	ddc40a13          	addi	s4,s0,-548
     80204594:	e5840993          	addi	s3,s0,-424
@@ -9344,13 +9344,13 @@ dirnext(struct file *f, uint64 addr)
     802045ac:	85ce                	mv	a1,s3
     802045ae:	6c88                	ld	a0,24(s1)
     802045b0:	00003097          	auipc	ra,0x3
-    802045b4:	d3e080e7          	jalr	-706(ra) # 802072ee <enext>
+    802045b4:	d5e080e7          	jalr	-674(ra) # 8020730e <enext>
     802045b8:	892a                	mv	s2,a0
     802045ba:	d165                	beqz	a0,8020459a <dirnext+0x62>
   eunlock(f->ep);
     802045bc:	6c88                	ld	a0,24(s1)
     802045be:	00003097          	auipc	ra,0x3
-    802045c2:	b78080e7          	jalr	-1160(ra) # 80207136 <eunlock>
+    802045c2:	b98080e7          	jalr	-1128(ra) # 80207156 <eunlock>
   if (ret == -1)
     802045c6:	57fd                	li	a5,-1
     return 0;
@@ -9368,7 +9368,7 @@ dirnext(struct file *f, uint64 addr)
     802045e0:	85a6                	mv	a1,s1
     802045e2:	e5840513          	addi	a0,s0,-424
     802045e6:	00003097          	auipc	ra,0x3
-    802045ea:	cda080e7          	jalr	-806(ra) # 802072c0 <estat>
+    802045ea:	cfa080e7          	jalr	-774(ra) # 802072e0 <estat>
   if(copyout2(addr, (char *)&st, sizeof(st)) < 0)
     802045ee:	07800613          	li	a2,120
     802045f2:	85a6                	mv	a1,s1
@@ -9871,7 +9871,7 @@ int exec(char *path, char **argv)
   if((ep = ename(path)) == NULL) {
     802049a8:	854a                	mv	a0,s2
     802049aa:	00003097          	auipc	ra,0x3
-    802049ae:	f7c080e7          	jalr	-132(ra) # 80207926 <ename>
+    802049ae:	f9c080e7          	jalr	-100(ra) # 80207946 <ename>
     802049b2:	89aa                	mv	s3,a0
     802049b4:	3c050063          	beqz	a0,80204d74 <exec+0x41c>
     #ifdef DEBUG
@@ -9881,7 +9881,7 @@ int exec(char *path, char **argv)
   }
   elock(ep);
     802049b8:	00002097          	auipc	ra,0x2
-    802049bc:	748080e7          	jalr	1864(ra) # 80207100 <elock>
+    802049bc:	768080e7          	jalr	1896(ra) # 80207120 <elock>
 
   // Check ELF header
   if(eread(ep, 0, (uint64) &elf, 0, sizeof(elf)) != sizeof(elf))
@@ -9891,7 +9891,7 @@ int exec(char *path, char **argv)
     802049ca:	4581                	li	a1,0
     802049cc:	854e                	mv	a0,s3
     802049ce:	00002097          	auipc	ra,0x2
-    802049d2:	df8080e7          	jalr	-520(ra) # 802067c6 <eread>
+    802049d2:	e18080e7          	jalr	-488(ra) # 802067e6 <eread>
     802049d6:	04000793          	li	a5,64
     802049da:	00f51a63          	bne	a0,a5,802049ee <exec+0x96>
     goto bad;
@@ -9956,7 +9956,7 @@ int exec(char *path, char **argv)
     80204a58:	4581                	li	a1,0
     80204a5a:	854e                	mv	a0,s3
     80204a5c:	00002097          	auipc	ra,0x2
-    80204a60:	d6a080e7          	jalr	-662(ra) # 802067c6 <eread>
+    80204a60:	d8a080e7          	jalr	-630(ra) # 802067e6 <eread>
     80204a64:	2501                	sext.w	a0,a0
     80204a66:	28a49463          	bne	s1,a0,80204cee <exec+0x396>
   for(i = 0; i < sz; i += PGSIZE){
@@ -9995,7 +9995,7 @@ int exec(char *path, char **argv)
     80204abe:	4581                	li	a1,0
     80204ac0:	854e                	mv	a0,s3
     80204ac2:	00002097          	auipc	ra,0x2
-    80204ac6:	d04080e7          	jalr	-764(ra) # 802067c6 <eread>
+    80204ac6:	d24080e7          	jalr	-732(ra) # 802067e6 <eread>
     80204aca:	03800793          	li	a5,56
     80204ace:	20f51e63          	bne	a0,a5,80204cea <exec+0x392>
     if(ph.type != ELF_PROG_LOAD)
@@ -10038,11 +10038,11 @@ int exec(char *path, char **argv)
   eunlock(ep);
     80204b30:	854e                	mv	a0,s3
     80204b32:	00002097          	auipc	ra,0x2
-    80204b36:	604080e7          	jalr	1540(ra) # 80207136 <eunlock>
+    80204b36:	624080e7          	jalr	1572(ra) # 80207156 <eunlock>
   eput(ep);
     80204b3a:	854e                	mv	a0,s3
     80204b3c:	00002097          	auipc	ra,0x2
-    80204b40:	648080e7          	jalr	1608(ra) # 80207184 <eput>
+    80204b40:	668080e7          	jalr	1640(ra) # 802071a4 <eput>
   p = myproc();
     80204b44:	ffffd097          	auipc	ra,0xffffd
     80204b48:	0c4080e7          	jalr	196(ra) # 80201c08 <myproc>
@@ -10251,11 +10251,11 @@ int exec(char *path, char **argv)
     eunlock(ep);
     80204d1c:	854e                	mv	a0,s3
     80204d1e:	00002097          	auipc	ra,0x2
-    80204d22:	418080e7          	jalr	1048(ra) # 80207136 <eunlock>
+    80204d22:	438080e7          	jalr	1080(ra) # 80207156 <eunlock>
     eput(ep);
     80204d26:	854e                	mv	a0,s3
     80204d28:	00002097          	auipc	ra,0x2
-    80204d2c:	45c080e7          	jalr	1116(ra) # 80207184 <eput>
+    80204d2c:	47c080e7          	jalr	1148(ra) # 802071a4 <eput>
   return -1;
     80204d30:	557d                	li	a0,-1
     80204d32:	79fe                	ld	s3,504(sp)
@@ -10309,7 +10309,7 @@ int exec(char *path, char **argv)
     80204d9a:	bf71                	j	80204d36 <exec+0x3de>
 
 0000000080204d9c <argfd>:
-
+#define LINUX_O_CREAT 64
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
 static int
@@ -10738,12 +10738,12 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
   if((dp = enameparent(path, name)) == NULL)
     802050b8:	ed040593          	addi	a1,s0,-304
     802050bc:	00003097          	auipc	ra,0x3
-    802050c0:	888080e7          	jalr	-1912(ra) # 80207944 <enameparent>
+    802050c0:	8a8080e7          	jalr	-1880(ra) # 80207964 <enameparent>
     802050c4:	84aa                	mv	s1,a0
     802050c6:	c545                	beqz	a0,8020516e <create+0xc6>
   elock(dp);
     802050c8:	00002097          	auipc	ra,0x2
-    802050cc:	038080e7          	jalr	56(ra) # 80207100 <elock>
+    802050cc:	058080e7          	jalr	88(ra) # 80207120 <elock>
   if (type == T_DIR) {
     802050d0:	fff98613          	addi	a2,s3,-1
     802050d4:	00163613          	seqz	a2,a2
@@ -10752,7 +10752,7 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     802050da:	ed040593          	addi	a1,s0,-304
     802050de:	8526                	mv	a0,s1
     802050e0:	00002097          	auipc	ra,0x2
-    802050e4:	552080e7          	jalr	1362(ra) # 80207632 <ealloc>
+    802050e4:	572080e7          	jalr	1394(ra) # 80207652 <ealloc>
     802050e8:	892a                	mv	s2,a0
     802050ea:	c131                	beqz	a0,8020512e <create+0x86>
   if ((type == T_DIR && !(ep->attribute & ATTR_DIRECTORY)) ||
@@ -10767,15 +10767,15 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
   eunlock(dp);
     80205100:	8526                	mv	a0,s1
     80205102:	00002097          	auipc	ra,0x2
-    80205106:	034080e7          	jalr	52(ra) # 80207136 <eunlock>
+    80205106:	054080e7          	jalr	84(ra) # 80207156 <eunlock>
   eput(dp);
     8020510a:	8526                	mv	a0,s1
     8020510c:	00002097          	auipc	ra,0x2
-    80205110:	078080e7          	jalr	120(ra) # 80207184 <eput>
+    80205110:	098080e7          	jalr	152(ra) # 802071a4 <eput>
   elock(ep);
     80205114:	854a                	mv	a0,s2
     80205116:	00002097          	auipc	ra,0x2
-    8020511a:	fea080e7          	jalr	-22(ra) # 80207100 <elock>
+    8020511a:	00a080e7          	jalr	10(ra) # 80207120 <elock>
 }
     8020511e:	854a                	mv	a0,s2
     80205120:	70b2                	ld	ra,296(sp)
@@ -10788,11 +10788,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     eunlock(dp);
     8020512e:	8526                	mv	a0,s1
     80205130:	00002097          	auipc	ra,0x2
-    80205134:	006080e7          	jalr	6(ra) # 80207136 <eunlock>
+    80205134:	026080e7          	jalr	38(ra) # 80207156 <eunlock>
     eput(dp);
     80205138:	8526                	mv	a0,s1
     8020513a:	00002097          	auipc	ra,0x2
-    8020513e:	04a080e7          	jalr	74(ra) # 80207184 <eput>
+    8020513e:	06a080e7          	jalr	106(ra) # 802071a4 <eput>
     return NULL;
     80205142:	bff1                	j	8020511e <create+0x76>
   if ((type == T_DIR && !(ep->attribute & ATTR_DIRECTORY)) ||
@@ -10802,15 +10802,15 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     eunlock(dp);
     8020514c:	8526                	mv	a0,s1
     8020514e:	00002097          	auipc	ra,0x2
-    80205152:	fe8080e7          	jalr	-24(ra) # 80207136 <eunlock>
+    80205152:	008080e7          	jalr	8(ra) # 80207156 <eunlock>
     eput(ep);
     80205156:	854a                	mv	a0,s2
     80205158:	00002097          	auipc	ra,0x2
-    8020515c:	02c080e7          	jalr	44(ra) # 80207184 <eput>
+    8020515c:	04c080e7          	jalr	76(ra) # 802071a4 <eput>
     eput(dp);
     80205160:	8526                	mv	a0,s1
     80205162:	00002097          	auipc	ra,0x2
-    80205166:	022080e7          	jalr	34(ra) # 80207184 <eput>
+    80205166:	042080e7          	jalr	66(ra) # 802071a4 <eput>
     return NULL;
     8020516a:	4901                	li	s2,0
     8020516c:	bf4d                	j	8020511e <create+0x76>
@@ -10894,7 +10894,7 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
   eunlock(ep);
     80205226:	854a                	mv	a0,s2
     80205228:	00002097          	auipc	ra,0x2
-    8020522c:	f0e080e7          	jalr	-242(ra) # 80207136 <eunlock>
+    8020522c:	f2e080e7          	jalr	-210(ra) # 80207156 <eunlock>
   return fd;
     80205230:	8526                	mv	a0,s1
     80205232:	74b2                	ld	s1,296(sp)
@@ -10908,12 +10908,12 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     if((ep = ename(path)) == NULL){
     80205240:	ec840513          	addi	a0,s0,-312
     80205244:	00002097          	auipc	ra,0x2
-    80205248:	6e2080e7          	jalr	1762(ra) # 80207926 <ename>
+    80205248:	702080e7          	jalr	1794(ra) # 80207946 <ename>
     8020524c:	892a                	mv	s2,a0
     8020524e:	c925                	beqz	a0,802052be <sys_open+0x14c>
     elock(ep);
     80205250:	00002097          	auipc	ra,0x2
-    80205254:	eb0080e7          	jalr	-336(ra) # 80207100 <elock>
+    80205254:	ed0080e7          	jalr	-304(ra) # 80207120 <elock>
     if((ep->attribute & ATTR_DIRECTORY) && omode != O_RDONLY){
     80205258:	10094783          	lbu	a5,256(s2)
     8020525c:	8bc1                	andi	a5,a5,16
@@ -10923,11 +10923,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
       eunlock(ep);
     80205266:	854a                	mv	a0,s2
     80205268:	00002097          	auipc	ra,0x2
-    8020526c:	ece080e7          	jalr	-306(ra) # 80207136 <eunlock>
+    8020526c:	eee080e7          	jalr	-274(ra) # 80207156 <eunlock>
       eput(ep);
     80205270:	854a                	mv	a0,s2
     80205272:	00002097          	auipc	ra,0x2
-    80205276:	f12080e7          	jalr	-238(ra) # 80207184 <eput>
+    80205276:	f32080e7          	jalr	-206(ra) # 802071a4 <eput>
       return -1;
     8020527a:	557d                	li	a0,-1
     8020527c:	7912                	ld	s2,288(sp)
@@ -10940,11 +10940,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     eunlock(ep);
     8020528c:	854a                	mv	a0,s2
     8020528e:	00002097          	auipc	ra,0x2
-    80205292:	ea8080e7          	jalr	-344(ra) # 80207136 <eunlock>
+    80205292:	ec8080e7          	jalr	-312(ra) # 80207156 <eunlock>
     eput(ep);
     80205296:	854a                	mv	a0,s2
     80205298:	00002097          	auipc	ra,0x2
-    8020529c:	eec080e7          	jalr	-276(ra) # 80207184 <eput>
+    8020529c:	f0c080e7          	jalr	-244(ra) # 802071a4 <eput>
     return -1;
     802052a0:	557d                	li	a0,-1
     802052a2:	7912                	ld	s2,288(sp)
@@ -10953,7 +10953,7 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     etrunc(ep);
     802052a8:	854a                	mv	a0,s2
     802052aa:	00002097          	auipc	ra,0x2
-    802052ae:	dec080e7          	jalr	-532(ra) # 80207096 <etrunc>
+    802052ae:	e0c080e7          	jalr	-500(ra) # 802070b6 <etrunc>
     802052b2:	b789                	j	802051f4 <sys_open+0x82>
     return -1;
     802052b4:	557d                	li	a0,-1
@@ -10993,11 +10993,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     802052f8:	c10d                	beqz	a0,8020531a <sys_mkdir+0x56>
   eunlock(ep);
     802052fa:	00002097          	auipc	ra,0x2
-    802052fe:	e3c080e7          	jalr	-452(ra) # 80207136 <eunlock>
+    802052fe:	e5c080e7          	jalr	-420(ra) # 80207156 <eunlock>
   eput(ep);
     80205302:	8526                	mv	a0,s1
     80205304:	00002097          	auipc	ra,0x2
-    80205308:	e80080e7          	jalr	-384(ra) # 80207184 <eput>
+    80205308:	ea0080e7          	jalr	-352(ra) # 802071a4 <eput>
   return 0;
     8020530c:	4781                	li	a5,0
     8020530e:	64f2                	ld	s1,280(sp)
@@ -11036,12 +11036,12 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     8020534c:	ee26                	sd	s1,280(sp)
     8020534e:	ed840513          	addi	a0,s0,-296
     80205352:	00002097          	auipc	ra,0x2
-    80205356:	5d4080e7          	jalr	1492(ra) # 80207926 <ename>
+    80205356:	5f4080e7          	jalr	1524(ra) # 80207946 <ename>
     8020535a:	84aa                	mv	s1,a0
     8020535c:	c939                	beqz	a0,802053b2 <sys_chdir+0x92>
   elock(ep);
     8020535e:	00002097          	auipc	ra,0x2
-    80205362:	da2080e7          	jalr	-606(ra) # 80207100 <elock>
+    80205362:	dc2080e7          	jalr	-574(ra) # 80207120 <elock>
   if(!(ep->attribute & ATTR_DIRECTORY)){
     80205366:	1004c783          	lbu	a5,256(s1)
     8020536a:	8bc1                	andi	a5,a5,16
@@ -11049,11 +11049,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
   eunlock(ep);
     8020536e:	8526                	mv	a0,s1
     80205370:	00002097          	auipc	ra,0x2
-    80205374:	dc6080e7          	jalr	-570(ra) # 80207136 <eunlock>
+    80205374:	de6080e7          	jalr	-538(ra) # 80207156 <eunlock>
   eput(p->cwd);
     80205378:	15893503          	ld	a0,344(s2)
     8020537c:	00002097          	auipc	ra,0x2
-    80205380:	e08080e7          	jalr	-504(ra) # 80207184 <eput>
+    80205380:	e28080e7          	jalr	-472(ra) # 802071a4 <eput>
   p->cwd = ep;
     80205384:	14993c23          	sd	s1,344(s2)
   return 0;
@@ -11069,11 +11069,11 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     eunlock(ep);
     80205398:	8526                	mv	a0,s1
     8020539a:	00002097          	auipc	ra,0x2
-    8020539e:	d9c080e7          	jalr	-612(ra) # 80207136 <eunlock>
+    8020539e:	dbc080e7          	jalr	-580(ra) # 80207156 <eunlock>
     eput(ep);
     802053a2:	8526                	mv	a0,s1
     802053a4:	00002097          	auipc	ra,0x2
-    802053a8:	de0080e7          	jalr	-544(ra) # 80207184 <eput>
+    802053a8:	e00080e7          	jalr	-512(ra) # 802071a4 <eput>
     return -1;
     802053ac:	57fd                	li	a5,-1
     802053ae:	64f2                	ld	s1,280(sp)
@@ -11498,12 +11498,12 @@ sys_getcwd(void) {
   if((ep = ename(path)) == NULL){
     80205762:	ed840513          	addi	a0,s0,-296
     80205766:	00002097          	auipc	ra,0x2
-    8020576a:	1c0080e7          	jalr	448(ra) # 80207926 <ename>
+    8020576a:	1e0080e7          	jalr	480(ra) # 80207946 <ename>
     8020576e:	84aa                	mv	s1,a0
     80205770:	c175                	beqz	a0,80205854 <sys_remove+0x13c>
   elock(ep);
     80205772:	00002097          	auipc	ra,0x2
-    80205776:	98e080e7          	jalr	-1650(ra) # 80207100 <elock>
+    80205776:	9ae080e7          	jalr	-1618(ra) # 80207120 <elock>
   if((ep->attribute & ATTR_DIRECTORY) && !isdirempty(ep)){
     8020577a:	1004c783          	lbu	a5,256(s1)
     8020577e:	8bc1                	andi	a5,a5,16
@@ -11516,30 +11516,30 @@ sys_getcwd(void) {
     8020578e:	d7040593          	addi	a1,s0,-656
     80205792:	8526                	mv	a0,s1
     80205794:	00002097          	auipc	ra,0x2
-    80205798:	b5a080e7          	jalr	-1190(ra) # 802072ee <enext>
+    80205798:	b7a080e7          	jalr	-1158(ra) # 8020730e <enext>
   if((ep->attribute & ATTR_DIRECTORY) && !isdirempty(ep)){
     8020579c:	57fd                	li	a5,-1
     8020579e:	08f51763          	bne	a0,a5,8020582c <sys_remove+0x114>
   elock(ep->parent);      // Will this lead to deadlock?
     802057a2:	1204b503          	ld	a0,288(s1)
     802057a6:	00002097          	auipc	ra,0x2
-    802057aa:	95a080e7          	jalr	-1702(ra) # 80207100 <elock>
+    802057aa:	97a080e7          	jalr	-1670(ra) # 80207120 <elock>
   eremove(ep);
     802057ae:	8526                	mv	a0,s1
     802057b0:	00002097          	auipc	ra,0x2
-    802057b4:	81c080e7          	jalr	-2020(ra) # 80206fcc <eremove>
+    802057b4:	83c080e7          	jalr	-1988(ra) # 80206fec <eremove>
   eunlock(ep->parent);
     802057b8:	1204b503          	ld	a0,288(s1)
     802057bc:	00002097          	auipc	ra,0x2
-    802057c0:	97a080e7          	jalr	-1670(ra) # 80207136 <eunlock>
+    802057c0:	99a080e7          	jalr	-1638(ra) # 80207156 <eunlock>
   eunlock(ep);
     802057c4:	8526                	mv	a0,s1
     802057c6:	00002097          	auipc	ra,0x2
-    802057ca:	970080e7          	jalr	-1680(ra) # 80207136 <eunlock>
+    802057ca:	990080e7          	jalr	-1648(ra) # 80207156 <eunlock>
   eput(ep);
     802057ce:	8526                	mv	a0,s1
     802057d0:	00002097          	auipc	ra,0x2
-    802057d4:	9b4080e7          	jalr	-1612(ra) # 80207184 <eput>
+    802057d4:	9d4080e7          	jalr	-1580(ra) # 802071a4 <eput>
   return 0;
     802057d8:	4501                	li	a0,0
     802057da:	28813483          	ld	s1,648(sp)
@@ -11570,11 +11570,11 @@ sys_getcwd(void) {
       eunlock(ep);
     8020582c:	8526                	mv	a0,s1
     8020582e:	00002097          	auipc	ra,0x2
-    80205832:	908080e7          	jalr	-1784(ra) # 80207136 <eunlock>
+    80205832:	928080e7          	jalr	-1752(ra) # 80207156 <eunlock>
       eput(ep);
     80205836:	8526                	mv	a0,s1
     80205838:	00002097          	auipc	ra,0x2
-    8020583c:	94c080e7          	jalr	-1716(ra) # 80207184 <eput>
+    8020583c:	96c080e7          	jalr	-1684(ra) # 802071a4 <eput>
       return -1;
     80205840:	557d                	li	a0,-1
     80205842:	28813483          	ld	s1,648(sp)
@@ -11622,20 +11622,20 @@ sys_getcwd(void) {
   if ((src = ename(old)) == NULL || (pdst = enameparent(new, old)) == NULL
     802058a2:	ec840513          	addi	a0,s0,-312
     802058a6:	00002097          	auipc	ra,0x2
-    802058aa:	080080e7          	jalr	128(ra) # 80207926 <ename>
+    802058aa:	0a0080e7          	jalr	160(ra) # 80207946 <ename>
     802058ae:	84aa                	mv	s1,a0
     802058b0:	1e050f63          	beqz	a0,80205aae <sys_rename+0x252>
     802058b4:	ec840593          	addi	a1,s0,-312
     802058b8:	dc040513          	addi	a0,s0,-576
     802058bc:	00002097          	auipc	ra,0x2
-    802058c0:	088080e7          	jalr	136(ra) # 80207944 <enameparent>
+    802058c0:	0a8080e7          	jalr	168(ra) # 80207964 <enameparent>
     802058c4:	892a                	mv	s2,a0
     802058c6:	c949                	beqz	a0,80205958 <sys_rename+0xfc>
     802058c8:	39313c23          	sd	s3,920(sp)
       || (name = formatname(old)) == NULL) {
     802058cc:	ec840513          	addi	a0,s0,-312
     802058d0:	00001097          	auipc	ra,0x1
-    802058d4:	138080e7          	jalr	312(ra) # 80206a08 <formatname>
+    802058d4:	158080e7          	jalr	344(ra) # 80206a28 <formatname>
     802058d8:	89aa                	mv	s3,a0
     802058da:	1c050463          	beqz	a0,80205aa2 <sys_rename+0x246>
     if (ep == src) {    // In what universe can we move a directory into its child?
@@ -11652,24 +11652,24 @@ sys_getcwd(void) {
   elock(src);     // must hold child's lock before acquiring parent's, because we do so in other similar cases
     802058f8:	8526                	mv	a0,s1
     802058fa:	00002097          	auipc	ra,0x2
-    802058fe:	806080e7          	jalr	-2042(ra) # 80207100 <elock>
+    802058fe:	826080e7          	jalr	-2010(ra) # 80207120 <elock>
   elock(pdst);
     80205902:	854a                	mv	a0,s2
-    80205904:	00001097          	auipc	ra,0x1
-    80205908:	7fc080e7          	jalr	2044(ra) # 80207100 <elock>
+    80205904:	00002097          	auipc	ra,0x2
+    80205908:	81c080e7          	jalr	-2020(ra) # 80207120 <elock>
   dst = dirlookup(pdst, name, &off);
     8020590c:	dbc40613          	addi	a2,s0,-580
     80205910:	85ce                	mv	a1,s3
     80205912:	854a                	mv	a0,s2
     80205914:	00002097          	auipc	ra,0x2
-    80205918:	bb4080e7          	jalr	-1100(ra) # 802074c8 <dirlookup>
+    80205918:	bd4080e7          	jalr	-1068(ra) # 802074e8 <dirlookup>
     8020591c:	8a2a                	mv	s4,a0
   if (dst != NULL) {
     8020591e:	cd4d                	beqz	a0,802059d8 <sys_rename+0x17c>
     eunlock(pdst);
     80205920:	854a                	mv	a0,s2
     80205922:	00002097          	auipc	ra,0x2
-    80205926:	814080e7          	jalr	-2028(ra) # 80207136 <eunlock>
+    80205926:	834080e7          	jalr	-1996(ra) # 80207156 <eunlock>
     if (src == dst) {
     8020592a:	01448963          	beq	s1,s4,8020593c <sys_rename+0xe0>
     } else if (src->attribute & dst->attribute & ATTR_DIRECTORY) {
@@ -11680,12 +11680,12 @@ sys_getcwd(void) {
     8020593a:	ebb9                	bnez	a5,80205990 <sys_rename+0x134>
     eunlock(src);
     8020593c:	8526                	mv	a0,s1
-    8020593e:	00001097          	auipc	ra,0x1
-    80205942:	7f8080e7          	jalr	2040(ra) # 80207136 <eunlock>
+    8020593e:	00002097          	auipc	ra,0x2
+    80205942:	818080e7          	jalr	-2024(ra) # 80207156 <eunlock>
     eput(dst);
     80205946:	8552                	mv	a0,s4
     80205948:	00002097          	auipc	ra,0x2
-    8020594c:	83c080e7          	jalr	-1988(ra) # 80207184 <eput>
+    8020594c:	85c080e7          	jalr	-1956(ra) # 802071a4 <eput>
     80205950:	39813983          	ld	s3,920(sp)
     80205954:	39013a03          	ld	s4,912(sp)
   if (pdst)
@@ -11693,7 +11693,7 @@ sys_getcwd(void) {
     eput(pdst);
     8020595c:	854a                	mv	a0,s2
     8020595e:	00002097          	auipc	ra,0x2
-    80205962:	826080e7          	jalr	-2010(ra) # 80207184 <eput>
+    80205962:	846080e7          	jalr	-1978(ra) # 802071a4 <eput>
   return -1;
     80205966:	57fd                	li	a5,-1
   if (src)
@@ -11701,7 +11701,7 @@ sys_getcwd(void) {
     eput(src);
     8020596c:	8526                	mv	a0,s1
     8020596e:	00002097          	auipc	ra,0x2
-    80205972:	816080e7          	jalr	-2026(ra) # 80207184 <eput>
+    80205972:	836080e7          	jalr	-1994(ra) # 802071a4 <eput>
   return -1;
     80205976:	57fd                	li	a5,-1
     80205978:	3a813483          	ld	s1,936(sp)
@@ -11715,7 +11715,7 @@ sys_getcwd(void) {
       elock(dst);
     80205990:	8552                	mv	a0,s4
     80205992:	00001097          	auipc	ra,0x1
-    80205996:	76e080e7          	jalr	1902(ra) # 80207100 <elock>
+    80205996:	78e080e7          	jalr	1934(ra) # 80207120 <elock>
   ep.valid = 0;
     8020599a:	d6041323          	sh	zero,-666(s0)
   ret = enext(dp, &ep, 2 * 32, &count);   // skip the "." and ".."
@@ -11724,22 +11724,22 @@ sys_getcwd(void) {
     802059a6:	c5040593          	addi	a1,s0,-944
     802059aa:	8552                	mv	a0,s4
     802059ac:	00002097          	auipc	ra,0x2
-    802059b0:	942080e7          	jalr	-1726(ra) # 802072ee <enext>
+    802059b0:	962080e7          	jalr	-1694(ra) # 8020730e <enext>
       if (!isdirempty(dst)) {    // it's ok to overwrite an empty dir
     802059b4:	57fd                	li	a5,-1
     802059b6:	0ef51063          	bne	a0,a5,80205a96 <sys_rename+0x23a>
       elock(pdst);
     802059ba:	854a                	mv	a0,s2
     802059bc:	00001097          	auipc	ra,0x1
-    802059c0:	744080e7          	jalr	1860(ra) # 80207100 <elock>
+    802059c0:	764080e7          	jalr	1892(ra) # 80207120 <elock>
     eremove(dst);
     802059c4:	8552                	mv	a0,s4
     802059c6:	00001097          	auipc	ra,0x1
-    802059ca:	606080e7          	jalr	1542(ra) # 80206fcc <eremove>
+    802059ca:	626080e7          	jalr	1574(ra) # 80206fec <eremove>
     eunlock(dst);
     802059ce:	8552                	mv	a0,s4
     802059d0:	00001097          	auipc	ra,0x1
-    802059d4:	766080e7          	jalr	1894(ra) # 80207136 <eunlock>
+    802059d4:	786080e7          	jalr	1926(ra) # 80207156 <eunlock>
   memmove(src->filename, name, FAT32_MAX_FILENAME);
     802059d8:	0ff00613          	li	a2,255
     802059dc:	85ce                	mv	a1,s3
@@ -11751,32 +11751,32 @@ sys_getcwd(void) {
     802059ec:	85a6                	mv	a1,s1
     802059ee:	854a                	mv	a0,s2
     802059f0:	00001097          	auipc	ra,0x1
-    802059f4:	0d8080e7          	jalr	216(ra) # 80206ac8 <emake>
+    802059f4:	0f8080e7          	jalr	248(ra) # 80206ae8 <emake>
   if (src->parent != pdst) {
     802059f8:	1204b783          	ld	a5,288(s1)
     802059fc:	01278d63          	beq	a5,s2,80205a16 <sys_rename+0x1ba>
     eunlock(pdst);
     80205a00:	854a                	mv	a0,s2
     80205a02:	00001097          	auipc	ra,0x1
-    80205a06:	734080e7          	jalr	1844(ra) # 80207136 <eunlock>
+    80205a06:	754080e7          	jalr	1876(ra) # 80207156 <eunlock>
     elock(src->parent);
     80205a0a:	1204b503          	ld	a0,288(s1)
     80205a0e:	00001097          	auipc	ra,0x1
-    80205a12:	6f2080e7          	jalr	1778(ra) # 80207100 <elock>
+    80205a12:	712080e7          	jalr	1810(ra) # 80207120 <elock>
   eremove(src);
     80205a16:	8526                	mv	a0,s1
     80205a18:	00001097          	auipc	ra,0x1
-    80205a1c:	5b4080e7          	jalr	1460(ra) # 80206fcc <eremove>
+    80205a1c:	5d4080e7          	jalr	1492(ra) # 80206fec <eremove>
   eunlock(src->parent);
     80205a20:	1204b503          	ld	a0,288(s1)
     80205a24:	00001097          	auipc	ra,0x1
-    80205a28:	712080e7          	jalr	1810(ra) # 80207136 <eunlock>
+    80205a28:	732080e7          	jalr	1842(ra) # 80207156 <eunlock>
   struct dirent *psrc = src->parent;  // src must not be root, or it won't pass the for-loop test
     80205a2c:	1204b983          	ld	s3,288(s1)
   src->parent = edup(pdst);
     80205a30:	854a                	mv	a0,s2
     80205a32:	00001097          	auipc	ra,0x1
-    80205a36:	470080e7          	jalr	1136(ra) # 80206ea2 <edup>
+    80205a36:	490080e7          	jalr	1168(ra) # 80206ec2 <edup>
     80205a3a:	12a4b023          	sd	a0,288(s1)
   src->off = off;
     80205a3e:	dbc42783          	lw	a5,-580(s0)
@@ -11787,25 +11787,25 @@ sys_getcwd(void) {
   eunlock(src);
     80205a4c:	8526                	mv	a0,s1
     80205a4e:	00001097          	auipc	ra,0x1
-    80205a52:	6e8080e7          	jalr	1768(ra) # 80207136 <eunlock>
+    80205a52:	708080e7          	jalr	1800(ra) # 80207156 <eunlock>
   eput(psrc);
     80205a56:	854e                	mv	a0,s3
     80205a58:	00001097          	auipc	ra,0x1
-    80205a5c:	72c080e7          	jalr	1836(ra) # 80207184 <eput>
+    80205a5c:	74c080e7          	jalr	1868(ra) # 802071a4 <eput>
   if (dst) {
     80205a60:	000a0763          	beqz	s4,80205a6e <sys_rename+0x212>
     eput(dst);
     80205a64:	8552                	mv	a0,s4
     80205a66:	00001097          	auipc	ra,0x1
-    80205a6a:	71e080e7          	jalr	1822(ra) # 80207184 <eput>
+    80205a6a:	73e080e7          	jalr	1854(ra) # 802071a4 <eput>
   eput(pdst);
     80205a6e:	854a                	mv	a0,s2
     80205a70:	00001097          	auipc	ra,0x1
-    80205a74:	714080e7          	jalr	1812(ra) # 80207184 <eput>
+    80205a74:	734080e7          	jalr	1844(ra) # 802071a4 <eput>
   eput(src);
     80205a78:	8526                	mv	a0,s1
     80205a7a:	00001097          	auipc	ra,0x1
-    80205a7e:	70a080e7          	jalr	1802(ra) # 80207184 <eput>
+    80205a7e:	72a080e7          	jalr	1834(ra) # 802071a4 <eput>
   return 0;
     80205a82:	4781                	li	a5,0
     80205a84:	3a813483          	ld	s1,936(sp)
@@ -11816,7 +11816,7 @@ sys_getcwd(void) {
         eunlock(dst);
     80205a96:	8552                	mv	a0,s4
     80205a98:	00001097          	auipc	ra,0x1
-    80205a9c:	69e080e7          	jalr	1694(ra) # 80207136 <eunlock>
+    80205a9c:	6be080e7          	jalr	1726(ra) # 80207156 <eunlock>
         goto fail;
     80205aa0:	bd71                	j	8020593c <sys_rename+0xe0>
     80205aa2:	39813983          	ld	s3,920(sp)
@@ -11864,7 +11864,7 @@ int get_path(char *path, int fd) {
     80205af0:	1c00                	addi	s0,sp,560
     80205af2:	892a                	mv	s2,a0
     80205af4:	84ae                	mv	s1,a1
-    if (path[0] == '/') return 0;       // 已经是绝对路径
+    if (path[0] == '/') return 0;
     80205af6:	00054783          	lbu	a5,0(a0)
     80205afa:	02f00713          	li	a4,47
     80205afe:	4501                	li	a0,0
@@ -12022,7 +12022,7 @@ sys_openat(void)
         return -1;
     80205c2e:	54fd                	li	s1,-1
     if (argint(0, &dirfd) < 0 ||
-    80205c30:	0e054863          	bltz	a0,80205d20 <sys_openat+0x10a>
+    80205c30:	10054163          	bltz	a0,80205d32 <sys_openat+0x11c>
         argstr(1, path, FAT32_MAX_PATH) < 0 ||
     80205c34:	10400613          	li	a2,260
     80205c38:	ec840593          	addi	a1,s0,-312
@@ -12030,4732 +12030,4741 @@ sys_openat(void)
     80205c3e:	ffffd097          	auipc	ra,0xffffd
     80205c42:	752080e7          	jalr	1874(ra) # 80203390 <argstr>
     if (argint(0, &dirfd) < 0 ||
-    80205c46:	0c054d63          	bltz	a0,80205d20 <sys_openat+0x10a>
+    80205c46:	0e054663          	bltz	a0,80205d32 <sys_openat+0x11c>
         argint(2, &flags) < 0 ||
     80205c4a:	ec040593          	addi	a1,s0,-320
     80205c4e:	4509                	li	a0,2
     80205c50:	ffffd097          	auipc	ra,0xffffd
     80205c54:	6bc080e7          	jalr	1724(ra) # 8020330c <argint>
         argstr(1, path, FAT32_MAX_PATH) < 0 ||
-    80205c58:	0c054463          	bltz	a0,80205d20 <sys_openat+0x10a>
+    80205c58:	0c054d63          	bltz	a0,80205d32 <sys_openat+0x11c>
         argint(3, &mode) < 0)
     80205c5c:	ebc40593          	addi	a1,s0,-324
     80205c60:	450d                	li	a0,3
     80205c62:	ffffd097          	auipc	ra,0xffffd
     80205c66:	6aa080e7          	jalr	1706(ra) # 8020330c <argint>
         argint(2, &flags) < 0 ||
-    80205c6a:	0a054b63          	bltz	a0,80205d20 <sys_openat+0x10a>
+    80205c6a:	0c054463          	bltz	a0,80205d32 <sys_openat+0x11c>
     if (strlen(path) == 0)
     80205c6e:	ec840513          	addi	a0,s0,-312
     80205c72:	ffffb097          	auipc	ra,0xffffb
     80205c76:	c94080e7          	jalr	-876(ra) # 80200906 <strlen>
-    80205c7a:	c15d                	beqz	a0,80205d20 <sys_openat+0x10a>
+    80205c7a:	cd45                	beqz	a0,80205d32 <sys_openat+0x11c>
         return -1;
 
-    // 核心：根据 dirfd 将相对路径转成绝对路径
     if (get_path(path, dirfd) < 0)
     80205c7c:	ec442583          	lw	a1,-316(s0)
     80205c80:	ec840513          	addi	a0,s0,-312
     80205c84:	00000097          	auipc	ra,0x0
     80205c88:	e54080e7          	jalr	-428(ra) # 80205ad8 <get_path>
-    80205c8c:	10054a63          	bltz	a0,80205da0 <sys_openat+0x18a>
+    80205c8c:	12054363          	bltz	a0,80205db2 <sys_openat+0x19c>
     80205c90:	fa4a                	sd	s2,304(sp)
         return -1;
 
-    if (flags & O_CREATE) {
+    if (flags & LINUX_O_CREAT) {
     80205c92:	ec042783          	lw	a5,-320(s0)
-    80205c96:	2007f793          	andi	a5,a5,512
-    80205c9a:	cbc9                	beqz	a5,80205d2c <sys_openat+0x116>
+    80205c96:	0407f713          	andi	a4,a5,64
+    80205c9a:	c709                	beqz	a4,80205ca4 <sys_openat+0x8e>
+        flags |= O_CREATE; 
+    80205c9c:	2007e793          	ori	a5,a5,512
+    80205ca0:	ecf42023          	sw	a5,-320(s0)
+    }
+
+    if (flags & O_CREATE) {
+    80205ca4:	ec042783          	lw	a5,-320(s0)
+    80205ca8:	2007f793          	andi	a5,a5,512
+    80205cac:	cbc9                	beqz	a5,80205d3e <sys_openat+0x128>
         ep = create(path, T_FILE, mode);
-    80205c9c:	ebc42603          	lw	a2,-324(s0)
-    80205ca0:	4589                	li	a1,2
-    80205ca2:	ec840513          	addi	a0,s0,-312
-    80205ca6:	fffff097          	auipc	ra,0xfffff
-    80205caa:	402080e7          	jalr	1026(ra) # 802050a8 <create>
-    80205cae:	892a                	mv	s2,a0
+    80205cae:	ebc42603          	lw	a2,-324(s0)
+    80205cb2:	4589                	li	a1,2
+    80205cb4:	ec840513          	addi	a0,s0,-312
+    80205cb8:	fffff097          	auipc	ra,0xfffff
+    80205cbc:	3f0080e7          	jalr	1008(ra) # 802050a8 <create>
+    80205cc0:	892a                	mv	s2,a0
         if (ep == 0)
-    80205cb0:	c975                	beqz	a0,80205da4 <sys_openat+0x18e>
-    80205cb2:	f64e                	sd	s3,296(sp)
+    80205cc2:	c975                	beqz	a0,80205db6 <sys_openat+0x1a0>
+    80205cc4:	f64e                	sd	s3,296(sp)
             eput(ep);
             return -1;
         }
     }
 
     if ((f = filealloc()) == 0 || (fd = fdalloc(f)) < 0) {
-    80205cb4:	ffffe097          	auipc	ra,0xffffe
-    80205cb8:	4e2080e7          	jalr	1250(ra) # 80204196 <filealloc>
-    80205cbc:	89aa                	mv	s3,a0
-    80205cbe:	cd4d                	beqz	a0,80205d78 <sys_openat+0x162>
-    80205cc0:	fffff097          	auipc	ra,0xfffff
-    80205cc4:	144080e7          	jalr	324(ra) # 80204e04 <fdalloc>
-    80205cc8:	84aa                	mv	s1,a0
-    80205cca:	0a054263          	bltz	a0,80205d6e <sys_openat+0x158>
+    80205cc6:	ffffe097          	auipc	ra,0xffffe
+    80205cca:	4d0080e7          	jalr	1232(ra) # 80204196 <filealloc>
+    80205cce:	89aa                	mv	s3,a0
+    80205cd0:	cd4d                	beqz	a0,80205d8a <sys_openat+0x174>
+    80205cd2:	fffff097          	auipc	ra,0xfffff
+    80205cd6:	132080e7          	jalr	306(ra) # 80204e04 <fdalloc>
+    80205cda:	84aa                	mv	s1,a0
+    80205cdc:	0a054263          	bltz	a0,80205d80 <sys_openat+0x16a>
         eunlock(ep);
         eput(ep);
         return -1;
     }
 
     if (!(ep->attribute & ATTR_DIRECTORY) && (flags & O_TRUNC))
-    80205cce:	10094783          	lbu	a5,256(s2)
-    80205cd2:	8bc1                	andi	a5,a5,16
-    80205cd4:	e791                	bnez	a5,80205ce0 <sys_openat+0xca>
-    80205cd6:	ec042783          	lw	a5,-320(s0)
-    80205cda:	4007f793          	andi	a5,a5,1024
-    80205cde:	ebdd                	bnez	a5,80205d94 <sys_openat+0x17e>
+    80205ce0:	10094783          	lbu	a5,256(s2)
+    80205ce4:	8bc1                	andi	a5,a5,16
+    80205ce6:	e791                	bnez	a5,80205cf2 <sys_openat+0xdc>
+    80205ce8:	ec042783          	lw	a5,-320(s0)
+    80205cec:	4007f793          	andi	a5,a5,1024
+    80205cf0:	ebdd                	bnez	a5,80205da6 <sys_openat+0x190>
         etrunc(ep);
 
     f->type = FD_ENTRY;
-    80205ce0:	4789                	li	a5,2
-    80205ce2:	00f9a023          	sw	a5,0(s3)
+    80205cf2:	4789                	li	a5,2
+    80205cf4:	00f9a023          	sw	a5,0(s3)
     f->off = (flags & O_APPEND) ? ep->file_size : 0;
-    80205ce6:	ec042783          	lw	a5,-320(s0)
-    80205cea:	0047f693          	andi	a3,a5,4
-    80205cee:	4701                	li	a4,0
-    80205cf0:	c299                	beqz	a3,80205cf6 <sys_openat+0xe0>
-    80205cf2:	10892703          	lw	a4,264(s2)
-    80205cf6:	02e9a023          	sw	a4,32(s3)
+    80205cf8:	ec042783          	lw	a5,-320(s0)
+    80205cfc:	0047f693          	andi	a3,a5,4
+    80205d00:	4701                	li	a4,0
+    80205d02:	c299                	beqz	a3,80205d08 <sys_openat+0xf2>
+    80205d04:	10892703          	lw	a4,264(s2)
+    80205d08:	02e9a023          	sw	a4,32(s3)
     f->ep = ep;
-    80205cfa:	0129bc23          	sd	s2,24(s3)
+    80205d0c:	0129bc23          	sd	s2,24(s3)
     f->readable = !(flags & O_WRONLY);
-    80205cfe:	0017c713          	xori	a4,a5,1
-    80205d02:	8b05                	andi	a4,a4,1
-    80205d04:	00e98423          	sb	a4,8(s3)
+    80205d10:	0017c713          	xori	a4,a5,1
+    80205d14:	8b05                	andi	a4,a4,1
+    80205d16:	00e98423          	sb	a4,8(s3)
     f->writable = (flags & O_WRONLY) || (flags & O_RDWR);
-    80205d08:	8b8d                	andi	a5,a5,3
-    80205d0a:	00f037b3          	snez	a5,a5
-    80205d0e:	00f984a3          	sb	a5,9(s3)
+    80205d1a:	8b8d                	andi	a5,a5,3
+    80205d1c:	00f037b3          	snez	a5,a5
+    80205d20:	00f984a3          	sb	a5,9(s3)
 
     eunlock(ep);
-    80205d12:	854a                	mv	a0,s2
-    80205d14:	00001097          	auipc	ra,0x1
-    80205d18:	422080e7          	jalr	1058(ra) # 80207136 <eunlock>
+    80205d24:	854a                	mv	a0,s2
+    80205d26:	00001097          	auipc	ra,0x1
+    80205d2a:	430080e7          	jalr	1072(ra) # 80207156 <eunlock>
     return fd;
-    80205d1c:	7952                	ld	s2,304(sp)
-    80205d1e:	79b2                	ld	s3,296(sp)
+    80205d2e:	7952                	ld	s2,304(sp)
+    80205d30:	79b2                	ld	s3,296(sp)
 }
-    80205d20:	8526                	mv	a0,s1
-    80205d22:	60b6                	ld	ra,328(sp)
-    80205d24:	6416                	ld	s0,320(sp)
-    80205d26:	74f2                	ld	s1,312(sp)
-    80205d28:	6171                	addi	sp,sp,336
-    80205d2a:	8082                	ret
+    80205d32:	8526                	mv	a0,s1
+    80205d34:	60b6                	ld	ra,328(sp)
+    80205d36:	6416                	ld	s0,320(sp)
+    80205d38:	74f2                	ld	s1,312(sp)
+    80205d3a:	6171                	addi	sp,sp,336
+    80205d3c:	8082                	ret
         if ((ep = ename(path)) == 0)
-    80205d2c:	ec840513          	addi	a0,s0,-312
-    80205d30:	00002097          	auipc	ra,0x2
-    80205d34:	bf6080e7          	jalr	-1034(ra) # 80207926 <ename>
-    80205d38:	892a                	mv	s2,a0
-    80205d3a:	c925                	beqz	a0,80205daa <sys_openat+0x194>
+    80205d3e:	ec840513          	addi	a0,s0,-312
+    80205d42:	00002097          	auipc	ra,0x2
+    80205d46:	c04080e7          	jalr	-1020(ra) # 80207946 <ename>
+    80205d4a:	892a                	mv	s2,a0
+    80205d4c:	c925                	beqz	a0,80205dbc <sys_openat+0x1a6>
         elock(ep);
-    80205d3c:	00001097          	auipc	ra,0x1
-    80205d40:	3c4080e7          	jalr	964(ra) # 80207100 <elock>
+    80205d4e:	00001097          	auipc	ra,0x1
+    80205d52:	3d2080e7          	jalr	978(ra) # 80207120 <elock>
         if ((ep->attribute & ATTR_DIRECTORY) && (flags & (O_WRONLY | O_RDWR))) {
-    80205d44:	10094783          	lbu	a5,256(s2)
-    80205d48:	8bc1                	andi	a5,a5,16
-    80205d4a:	d7a5                	beqz	a5,80205cb2 <sys_openat+0x9c>
-    80205d4c:	ec042783          	lw	a5,-320(s0)
-    80205d50:	8b8d                	andi	a5,a5,3
-    80205d52:	d3a5                	beqz	a5,80205cb2 <sys_openat+0x9c>
+    80205d56:	10094783          	lbu	a5,256(s2)
+    80205d5a:	8bc1                	andi	a5,a5,16
+    80205d5c:	d7a5                	beqz	a5,80205cc4 <sys_openat+0xae>
+    80205d5e:	ec042783          	lw	a5,-320(s0)
+    80205d62:	8b8d                	andi	a5,a5,3
+    80205d64:	d3a5                	beqz	a5,80205cc4 <sys_openat+0xae>
             eunlock(ep);
-    80205d54:	854a                	mv	a0,s2
-    80205d56:	00001097          	auipc	ra,0x1
-    80205d5a:	3e0080e7          	jalr	992(ra) # 80207136 <eunlock>
+    80205d66:	854a                	mv	a0,s2
+    80205d68:	00001097          	auipc	ra,0x1
+    80205d6c:	3ee080e7          	jalr	1006(ra) # 80207156 <eunlock>
             eput(ep);
-    80205d5e:	854a                	mv	a0,s2
-    80205d60:	00001097          	auipc	ra,0x1
-    80205d64:	424080e7          	jalr	1060(ra) # 80207184 <eput>
+    80205d70:	854a                	mv	a0,s2
+    80205d72:	00001097          	auipc	ra,0x1
+    80205d76:	432080e7          	jalr	1074(ra) # 802071a4 <eput>
             return -1;
-    80205d68:	54fd                	li	s1,-1
-    80205d6a:	7952                	ld	s2,304(sp)
-    80205d6c:	bf55                	j	80205d20 <sys_openat+0x10a>
+    80205d7a:	54fd                	li	s1,-1
+    80205d7c:	7952                	ld	s2,304(sp)
+    80205d7e:	bf55                	j	80205d32 <sys_openat+0x11c>
         if (f) fileclose(f);
-    80205d6e:	854e                	mv	a0,s3
-    80205d70:	ffffe097          	auipc	ra,0xffffe
-    80205d74:	4e2080e7          	jalr	1250(ra) # 80204252 <fileclose>
+    80205d80:	854e                	mv	a0,s3
+    80205d82:	ffffe097          	auipc	ra,0xffffe
+    80205d86:	4d0080e7          	jalr	1232(ra) # 80204252 <fileclose>
         eunlock(ep);
-    80205d78:	854a                	mv	a0,s2
-    80205d7a:	00001097          	auipc	ra,0x1
-    80205d7e:	3bc080e7          	jalr	956(ra) # 80207136 <eunlock>
+    80205d8a:	854a                	mv	a0,s2
+    80205d8c:	00001097          	auipc	ra,0x1
+    80205d90:	3ca080e7          	jalr	970(ra) # 80207156 <eunlock>
         eput(ep);
-    80205d82:	854a                	mv	a0,s2
-    80205d84:	00001097          	auipc	ra,0x1
-    80205d88:	400080e7          	jalr	1024(ra) # 80207184 <eput>
-        return -1;
-    80205d8c:	54fd                	li	s1,-1
-    80205d8e:	7952                	ld	s2,304(sp)
-    80205d90:	79b2                	ld	s3,296(sp)
-    80205d92:	b779                	j	80205d20 <sys_openat+0x10a>
-        etrunc(ep);
     80205d94:	854a                	mv	a0,s2
     80205d96:	00001097          	auipc	ra,0x1
-    80205d9a:	300080e7          	jalr	768(ra) # 80207096 <etrunc>
-    80205d9e:	b789                	j	80205ce0 <sys_openat+0xca>
+    80205d9a:	40e080e7          	jalr	1038(ra) # 802071a4 <eput>
         return -1;
-    80205da0:	54fd                	li	s1,-1
-    80205da2:	bfbd                	j	80205d20 <sys_openat+0x10a>
+    80205d9e:	54fd                	li	s1,-1
+    80205da0:	7952                	ld	s2,304(sp)
+    80205da2:	79b2                	ld	s3,296(sp)
+    80205da4:	b779                	j	80205d32 <sys_openat+0x11c>
+        etrunc(ep);
+    80205da6:	854a                	mv	a0,s2
+    80205da8:	00001097          	auipc	ra,0x1
+    80205dac:	30e080e7          	jalr	782(ra) # 802070b6 <etrunc>
+    80205db0:	b789                	j	80205cf2 <sys_openat+0xdc>
+        return -1;
+    80205db2:	54fd                	li	s1,-1
+    80205db4:	bfbd                	j	80205d32 <sys_openat+0x11c>
             return -1;
-    80205da4:	54fd                	li	s1,-1
-    80205da6:	7952                	ld	s2,304(sp)
-    80205da8:	bfa5                	j	80205d20 <sys_openat+0x10a>
+    80205db6:	54fd                	li	s1,-1
+    80205db8:	7952                	ld	s2,304(sp)
+    80205dba:	bfa5                	j	80205d32 <sys_openat+0x11c>
             return -1;
-    80205daa:	54fd                	li	s1,-1
-    80205dac:	7952                	ld	s2,304(sp)
-    80205dae:	bf8d                	j	80205d20 <sys_openat+0x10a>
-
-0000000080205db0 <kernelvec>:
-    80205db0:	7111                	addi	sp,sp,-256
-    80205db2:	e006                	sd	ra,0(sp)
-    80205db4:	e40a                	sd	sp,8(sp)
-    80205db6:	e80e                	sd	gp,16(sp)
-    80205db8:	ec12                	sd	tp,24(sp)
-    80205dba:	f016                	sd	t0,32(sp)
-    80205dbc:	f41a                	sd	t1,40(sp)
-    80205dbe:	f81e                	sd	t2,48(sp)
-    80205dc0:	fc22                	sd	s0,56(sp)
-    80205dc2:	e0a6                	sd	s1,64(sp)
-    80205dc4:	e4aa                	sd	a0,72(sp)
-    80205dc6:	e8ae                	sd	a1,80(sp)
-    80205dc8:	ecb2                	sd	a2,88(sp)
-    80205dca:	f0b6                	sd	a3,96(sp)
-    80205dcc:	f4ba                	sd	a4,104(sp)
-    80205dce:	f8be                	sd	a5,112(sp)
-    80205dd0:	fcc2                	sd	a6,120(sp)
-    80205dd2:	e146                	sd	a7,128(sp)
-    80205dd4:	e54a                	sd	s2,136(sp)
-    80205dd6:	e94e                	sd	s3,144(sp)
-    80205dd8:	ed52                	sd	s4,152(sp)
-    80205dda:	f156                	sd	s5,160(sp)
-    80205ddc:	f55a                	sd	s6,168(sp)
-    80205dde:	f95e                	sd	s7,176(sp)
-    80205de0:	fd62                	sd	s8,184(sp)
-    80205de2:	e1e6                	sd	s9,192(sp)
-    80205de4:	e5ea                	sd	s10,200(sp)
-    80205de6:	e9ee                	sd	s11,208(sp)
-    80205de8:	edf2                	sd	t3,216(sp)
-    80205dea:	f1f6                	sd	t4,224(sp)
-    80205dec:	f5fa                	sd	t5,232(sp)
-    80205dee:	f9fe                	sd	t6,240(sp)
-    80205df0:	89efd0ef          	jal	80202e8e <kerneltrap>
-    80205df4:	6082                	ld	ra,0(sp)
-    80205df6:	6122                	ld	sp,8(sp)
-    80205df8:	61c2                	ld	gp,16(sp)
-    80205dfa:	7282                	ld	t0,32(sp)
-    80205dfc:	7322                	ld	t1,40(sp)
-    80205dfe:	73c2                	ld	t2,48(sp)
-    80205e00:	7462                	ld	s0,56(sp)
-    80205e02:	6486                	ld	s1,64(sp)
-    80205e04:	6526                	ld	a0,72(sp)
-    80205e06:	65c6                	ld	a1,80(sp)
-    80205e08:	6666                	ld	a2,88(sp)
-    80205e0a:	7686                	ld	a3,96(sp)
-    80205e0c:	7726                	ld	a4,104(sp)
-    80205e0e:	77c6                	ld	a5,112(sp)
-    80205e10:	7866                	ld	a6,120(sp)
-    80205e12:	688a                	ld	a7,128(sp)
-    80205e14:	692a                	ld	s2,136(sp)
-    80205e16:	69ca                	ld	s3,144(sp)
-    80205e18:	6a6a                	ld	s4,152(sp)
-    80205e1a:	7a8a                	ld	s5,160(sp)
-    80205e1c:	7b2a                	ld	s6,168(sp)
-    80205e1e:	7bca                	ld	s7,176(sp)
-    80205e20:	7c6a                	ld	s8,184(sp)
-    80205e22:	6c8e                	ld	s9,192(sp)
-    80205e24:	6d2e                	ld	s10,200(sp)
-    80205e26:	6dce                	ld	s11,208(sp)
-    80205e28:	6e6e                	ld	t3,216(sp)
-    80205e2a:	7e8e                	ld	t4,224(sp)
-    80205e2c:	7f2e                	ld	t5,232(sp)
-    80205e2e:	7fce                	ld	t6,240(sp)
-    80205e30:	6111                	addi	sp,sp,256
-    80205e32:	10200073          	sret
+    80205dbc:	54fd                	li	s1,-1
+    80205dbe:	7952                	ld	s2,304(sp)
+    80205dc0:	bf8d                	j	80205d32 <sys_openat+0x11c>
 	...
 
-0000000080205e3e <timerinit>:
+0000000080205dd0 <kernelvec>:
+    80205dd0:	7111                	addi	sp,sp,-256
+    80205dd2:	e006                	sd	ra,0(sp)
+    80205dd4:	e40a                	sd	sp,8(sp)
+    80205dd6:	e80e                	sd	gp,16(sp)
+    80205dd8:	ec12                	sd	tp,24(sp)
+    80205dda:	f016                	sd	t0,32(sp)
+    80205ddc:	f41a                	sd	t1,40(sp)
+    80205dde:	f81e                	sd	t2,48(sp)
+    80205de0:	fc22                	sd	s0,56(sp)
+    80205de2:	e0a6                	sd	s1,64(sp)
+    80205de4:	e4aa                	sd	a0,72(sp)
+    80205de6:	e8ae                	sd	a1,80(sp)
+    80205de8:	ecb2                	sd	a2,88(sp)
+    80205dea:	f0b6                	sd	a3,96(sp)
+    80205dec:	f4ba                	sd	a4,104(sp)
+    80205dee:	f8be                	sd	a5,112(sp)
+    80205df0:	fcc2                	sd	a6,120(sp)
+    80205df2:	e146                	sd	a7,128(sp)
+    80205df4:	e54a                	sd	s2,136(sp)
+    80205df6:	e94e                	sd	s3,144(sp)
+    80205df8:	ed52                	sd	s4,152(sp)
+    80205dfa:	f156                	sd	s5,160(sp)
+    80205dfc:	f55a                	sd	s6,168(sp)
+    80205dfe:	f95e                	sd	s7,176(sp)
+    80205e00:	fd62                	sd	s8,184(sp)
+    80205e02:	e1e6                	sd	s9,192(sp)
+    80205e04:	e5ea                	sd	s10,200(sp)
+    80205e06:	e9ee                	sd	s11,208(sp)
+    80205e08:	edf2                	sd	t3,216(sp)
+    80205e0a:	f1f6                	sd	t4,224(sp)
+    80205e0c:	f5fa                	sd	t5,232(sp)
+    80205e0e:	f9fe                	sd	t6,240(sp)
+    80205e10:	87efd0ef          	jal	80202e8e <kerneltrap>
+    80205e14:	6082                	ld	ra,0(sp)
+    80205e16:	6122                	ld	sp,8(sp)
+    80205e18:	61c2                	ld	gp,16(sp)
+    80205e1a:	7282                	ld	t0,32(sp)
+    80205e1c:	7322                	ld	t1,40(sp)
+    80205e1e:	73c2                	ld	t2,48(sp)
+    80205e20:	7462                	ld	s0,56(sp)
+    80205e22:	6486                	ld	s1,64(sp)
+    80205e24:	6526                	ld	a0,72(sp)
+    80205e26:	65c6                	ld	a1,80(sp)
+    80205e28:	6666                	ld	a2,88(sp)
+    80205e2a:	7686                	ld	a3,96(sp)
+    80205e2c:	7726                	ld	a4,104(sp)
+    80205e2e:	77c6                	ld	a5,112(sp)
+    80205e30:	7866                	ld	a6,120(sp)
+    80205e32:	688a                	ld	a7,128(sp)
+    80205e34:	692a                	ld	s2,136(sp)
+    80205e36:	69ca                	ld	s3,144(sp)
+    80205e38:	6a6a                	ld	s4,152(sp)
+    80205e3a:	7a8a                	ld	s5,160(sp)
+    80205e3c:	7b2a                	ld	s6,168(sp)
+    80205e3e:	7bca                	ld	s7,176(sp)
+    80205e40:	7c6a                	ld	s8,184(sp)
+    80205e42:	6c8e                	ld	s9,192(sp)
+    80205e44:	6d2e                	ld	s10,200(sp)
+    80205e46:	6dce                	ld	s11,208(sp)
+    80205e48:	6e6e                	ld	t3,216(sp)
+    80205e4a:	7e8e                	ld	t4,224(sp)
+    80205e4c:	7f2e                	ld	t5,232(sp)
+    80205e4e:	7fce                	ld	t6,240(sp)
+    80205e50:	6111                	addi	sp,sp,256
+    80205e52:	10200073          	sret
+	...
+
+0000000080205e5e <timerinit>:
 #include "include/proc.h"
 
 struct spinlock tickslock;
 uint ticks;
 
 void timerinit() {
-    80205e3e:	1141                	addi	sp,sp,-16
-    80205e40:	e406                	sd	ra,8(sp)
-    80205e42:	e022                	sd	s0,0(sp)
-    80205e44:	0800                	addi	s0,sp,16
+    80205e5e:	1141                	addi	sp,sp,-16
+    80205e60:	e406                	sd	ra,8(sp)
+    80205e62:	e022                	sd	s0,0(sp)
+    80205e64:	0800                	addi	s0,sp,16
     initlock(&tickslock, "time");
-    80205e46:	00005597          	auipc	a1,0x5
-    80205e4a:	de258593          	addi	a1,a1,-542 # 8020ac28 <etext+0xc28>
-    80205e4e:	00027517          	auipc	a0,0x27
-    80205e52:	bba50513          	addi	a0,a0,-1094 # 8022ca08 <tickslock>
-    80205e56:	ffffb097          	auipc	ra,0xffffb
-    80205e5a:	854080e7          	jalr	-1964(ra) # 802006aa <initlock>
+    80205e66:	00005597          	auipc	a1,0x5
+    80205e6a:	dc258593          	addi	a1,a1,-574 # 8020ac28 <etext+0xc28>
+    80205e6e:	00027517          	auipc	a0,0x27
+    80205e72:	b9a50513          	addi	a0,a0,-1126 # 8022ca08 <tickslock>
+    80205e76:	ffffb097          	auipc	ra,0xffffb
+    80205e7a:	834080e7          	jalr	-1996(ra) # 802006aa <initlock>
     #ifdef DEBUG
     printf("timerinit\n");
     #endif
 }
-    80205e5e:	60a2                	ld	ra,8(sp)
-    80205e60:	6402                	ld	s0,0(sp)
-    80205e62:	0141                	addi	sp,sp,16
-    80205e64:	8082                	ret
+    80205e7e:	60a2                	ld	ra,8(sp)
+    80205e80:	6402                	ld	s0,0(sp)
+    80205e82:	0141                	addi	sp,sp,16
+    80205e84:	8082                	ret
 
-0000000080205e66 <set_next_timeout>:
+0000000080205e86 <set_next_timeout>:
 
 void
 set_next_timeout() {
-    80205e66:	1141                	addi	sp,sp,-16
-    80205e68:	e422                	sd	s0,8(sp)
-    80205e6a:	0800                	addi	s0,sp,16
+    80205e86:	1141                	addi	sp,sp,-16
+    80205e88:	e422                	sd	s0,8(sp)
+    80205e8a:	0800                	addi	s0,sp,16
   asm volatile("rdtime %0" : "=r" (x) );
-    80205e6c:	c0102573          	rdtime	a0
+    80205e8c:	c0102573          	rdtime	a0
     // if comment the `printf` line below
     // the timer will not work.
 
     // this bug seems to disappear automatically
     // printf("");
     sbi_set_timer(r_time() + INTERVAL);
-    80205e70:	001dc7b7          	lui	a5,0x1dc
-    80205e74:	13078793          	addi	a5,a5,304 # 1dc130 <_entry-0x80023ed0>
-    80205e78:	953e                	add	a0,a0,a5
+    80205e90:	001dc7b7          	lui	a5,0x1dc
+    80205e94:	13078793          	addi	a5,a5,304 # 1dc130 <_entry-0x80023ed0>
+    80205e98:	953e                	add	a0,a0,a5
 	SBI_CALL_1(SBI_SET_TIMER, stime_value);
-    80205e7a:	4581                	li	a1,0
-    80205e7c:	4601                	li	a2,0
-    80205e7e:	4681                	li	a3,0
-    80205e80:	4881                	li	a7,0
-    80205e82:	00000073          	ecall
+    80205e9a:	4581                	li	a1,0
+    80205e9c:	4601                	li	a2,0
+    80205e9e:	4681                	li	a3,0
+    80205ea0:	4881                	li	a7,0
+    80205ea2:	00000073          	ecall
 }
-    80205e86:	6422                	ld	s0,8(sp)
-    80205e88:	0141                	addi	sp,sp,16
-    80205e8a:	8082                	ret
+    80205ea6:	6422                	ld	s0,8(sp)
+    80205ea8:	0141                	addi	sp,sp,16
+    80205eaa:	8082                	ret
 
-0000000080205e8c <timer_tick>:
+0000000080205eac <timer_tick>:
 
 void timer_tick() {
-    80205e8c:	1101                	addi	sp,sp,-32
-    80205e8e:	ec06                	sd	ra,24(sp)
-    80205e90:	e822                	sd	s0,16(sp)
-    80205e92:	e426                	sd	s1,8(sp)
-    80205e94:	1000                	addi	s0,sp,32
+    80205eac:	1101                	addi	sp,sp,-32
+    80205eae:	ec06                	sd	ra,24(sp)
+    80205eb0:	e822                	sd	s0,16(sp)
+    80205eb2:	e426                	sd	s1,8(sp)
+    80205eb4:	1000                	addi	s0,sp,32
     acquire(&tickslock);
-    80205e96:	00027497          	auipc	s1,0x27
-    80205e9a:	b7248493          	addi	s1,s1,-1166 # 8022ca08 <tickslock>
-    80205e9e:	8526                	mv	a0,s1
-    80205ea0:	ffffb097          	auipc	ra,0xffffb
-    80205ea4:	84e080e7          	jalr	-1970(ra) # 802006ee <acquire>
-    ticks++;
-    80205ea8:	4c9c                	lw	a5,24(s1)
-    80205eaa:	2785                	addiw	a5,a5,1
-    80205eac:	cc9c                	sw	a5,24(s1)
-    wakeup(&ticks);
-    80205eae:	00027517          	auipc	a0,0x27
-    80205eb2:	b7250513          	addi	a0,a0,-1166 # 8022ca20 <ticks>
-    80205eb6:	ffffc097          	auipc	ra,0xffffc
-    80205eba:	7dc080e7          	jalr	2012(ra) # 80202692 <wakeup>
-    release(&tickslock);
+    80205eb6:	00027497          	auipc	s1,0x27
+    80205eba:	b5248493          	addi	s1,s1,-1198 # 8022ca08 <tickslock>
     80205ebe:	8526                	mv	a0,s1
     80205ec0:	ffffb097          	auipc	ra,0xffffb
-    80205ec4:	882080e7          	jalr	-1918(ra) # 80200742 <release>
+    80205ec4:	82e080e7          	jalr	-2002(ra) # 802006ee <acquire>
+    ticks++;
+    80205ec8:	4c9c                	lw	a5,24(s1)
+    80205eca:	2785                	addiw	a5,a5,1
+    80205ecc:	cc9c                	sw	a5,24(s1)
+    wakeup(&ticks);
+    80205ece:	00027517          	auipc	a0,0x27
+    80205ed2:	b5250513          	addi	a0,a0,-1198 # 8022ca20 <ticks>
+    80205ed6:	ffffc097          	auipc	ra,0xffffc
+    80205eda:	7bc080e7          	jalr	1980(ra) # 80202692 <wakeup>
+    release(&tickslock);
+    80205ede:	8526                	mv	a0,s1
+    80205ee0:	ffffb097          	auipc	ra,0xffffb
+    80205ee4:	862080e7          	jalr	-1950(ra) # 80200742 <release>
     set_next_timeout();
-    80205ec8:	00000097          	auipc	ra,0x0
-    80205ecc:	f9e080e7          	jalr	-98(ra) # 80205e66 <set_next_timeout>
+    80205ee8:	00000097          	auipc	ra,0x0
+    80205eec:	f9e080e7          	jalr	-98(ra) # 80205e86 <set_next_timeout>
 }
-    80205ed0:	60e2                	ld	ra,24(sp)
-    80205ed2:	6442                	ld	s0,16(sp)
-    80205ed4:	64a2                	ld	s1,8(sp)
-    80205ed6:	6105                	addi	sp,sp,32
-    80205ed8:	8082                	ret
+    80205ef0:	60e2                	ld	ra,24(sp)
+    80205ef2:	6442                	ld	s0,16(sp)
+    80205ef4:	64a2                	ld	s1,8(sp)
+    80205ef6:	6105                	addi	sp,sp,32
+    80205ef8:	8082                	ret
 
-0000000080205eda <disk_init>:
+0000000080205efa <disk_init>:
 #else
 #include "include/virtio.h"
 #endif 
 
 void disk_init(void)
 {
-    80205eda:	1141                	addi	sp,sp,-16
-    80205edc:	e406                	sd	ra,8(sp)
-    80205ede:	e022                	sd	s0,0(sp)
-    80205ee0:	0800                	addi	s0,sp,16
+    80205efa:	1141                	addi	sp,sp,-16
+    80205efc:	e406                	sd	ra,8(sp)
+    80205efe:	e022                	sd	s0,0(sp)
+    80205f00:	0800                	addi	s0,sp,16
     #ifdef QEMU
     virtio_disk_init();
-    80205ee2:	00002097          	auipc	ra,0x2
-    80205ee6:	f9a080e7          	jalr	-102(ra) # 80207e7c <virtio_disk_init>
+    80205f02:	00002097          	auipc	ra,0x2
+    80205f06:	f9a080e7          	jalr	-102(ra) # 80207e9c <virtio_disk_init>
 	#else 
 	sdcard_init();
     #endif
 }
-    80205eea:	60a2                	ld	ra,8(sp)
-    80205eec:	6402                	ld	s0,0(sp)
-    80205eee:	0141                	addi	sp,sp,16
-    80205ef0:	8082                	ret
+    80205f0a:	60a2                	ld	ra,8(sp)
+    80205f0c:	6402                	ld	s0,0(sp)
+    80205f0e:	0141                	addi	sp,sp,16
+    80205f10:	8082                	ret
 
-0000000080205ef2 <disk_read>:
+0000000080205f12 <disk_read>:
 
 void disk_read(struct buf *b)
 {
-    80205ef2:	1141                	addi	sp,sp,-16
-    80205ef4:	e406                	sd	ra,8(sp)
-    80205ef6:	e022                	sd	s0,0(sp)
-    80205ef8:	0800                	addi	s0,sp,16
+    80205f12:	1141                	addi	sp,sp,-16
+    80205f14:	e406                	sd	ra,8(sp)
+    80205f16:	e022                	sd	s0,0(sp)
+    80205f18:	0800                	addi	s0,sp,16
     #ifdef QEMU
 	virtio_disk_rw(b, 0);
-    80205efa:	4581                	li	a1,0
-    80205efc:	00002097          	auipc	ra,0x2
-    80205f00:	10e080e7          	jalr	270(ra) # 8020800a <virtio_disk_rw>
+    80205f1a:	4581                	li	a1,0
+    80205f1c:	00002097          	auipc	ra,0x2
+    80205f20:	10e080e7          	jalr	270(ra) # 8020802a <virtio_disk_rw>
     #else 
 	sdcard_read_sector(b->data, b->sectorno);
 	#endif
 }
-    80205f04:	60a2                	ld	ra,8(sp)
-    80205f06:	6402                	ld	s0,0(sp)
-    80205f08:	0141                	addi	sp,sp,16
-    80205f0a:	8082                	ret
+    80205f24:	60a2                	ld	ra,8(sp)
+    80205f26:	6402                	ld	s0,0(sp)
+    80205f28:	0141                	addi	sp,sp,16
+    80205f2a:	8082                	ret
 
-0000000080205f0c <disk_write>:
+0000000080205f2c <disk_write>:
 
 void disk_write(struct buf *b)
 {
-    80205f0c:	1141                	addi	sp,sp,-16
-    80205f0e:	e406                	sd	ra,8(sp)
-    80205f10:	e022                	sd	s0,0(sp)
-    80205f12:	0800                	addi	s0,sp,16
+    80205f2c:	1141                	addi	sp,sp,-16
+    80205f2e:	e406                	sd	ra,8(sp)
+    80205f30:	e022                	sd	s0,0(sp)
+    80205f32:	0800                	addi	s0,sp,16
     #ifdef QEMU
 	virtio_disk_rw(b, 1);
-    80205f14:	4585                	li	a1,1
-    80205f16:	00002097          	auipc	ra,0x2
-    80205f1a:	0f4080e7          	jalr	244(ra) # 8020800a <virtio_disk_rw>
+    80205f34:	4585                	li	a1,1
+    80205f36:	00002097          	auipc	ra,0x2
+    80205f3a:	0f4080e7          	jalr	244(ra) # 8020802a <virtio_disk_rw>
     #else 
 	sdcard_write_sector(b->data, b->sectorno);
 	#endif
 }
-    80205f1e:	60a2                	ld	ra,8(sp)
-    80205f20:	6402                	ld	s0,0(sp)
-    80205f22:	0141                	addi	sp,sp,16
-    80205f24:	8082                	ret
+    80205f3e:	60a2                	ld	ra,8(sp)
+    80205f40:	6402                	ld	s0,0(sp)
+    80205f42:	0141                	addi	sp,sp,16
+    80205f44:	8082                	ret
 
-0000000080205f26 <disk_intr>:
+0000000080205f46 <disk_intr>:
 
 void disk_intr(void)
 {
-    80205f26:	1141                	addi	sp,sp,-16
-    80205f28:	e406                	sd	ra,8(sp)
-    80205f2a:	e022                	sd	s0,0(sp)
-    80205f2c:	0800                	addi	s0,sp,16
+    80205f46:	1141                	addi	sp,sp,-16
+    80205f48:	e406                	sd	ra,8(sp)
+    80205f4a:	e022                	sd	s0,0(sp)
+    80205f4c:	0800                	addi	s0,sp,16
     #ifdef QEMU
     virtio_disk_intr();
-    80205f2e:	00002097          	auipc	ra,0x2
-    80205f32:	366080e7          	jalr	870(ra) # 80208294 <virtio_disk_intr>
+    80205f4e:	00002097          	auipc	ra,0x2
+    80205f52:	366080e7          	jalr	870(ra) # 802082b4 <virtio_disk_intr>
     #else 
     dmac_intr(DMAC_CHANNEL0);
     #endif
 }
-    80205f36:	60a2                	ld	ra,8(sp)
-    80205f38:	6402                	ld	s0,0(sp)
-    80205f3a:	0141                	addi	sp,sp,16
-    80205f3c:	8082                	ret
+    80205f56:	60a2                	ld	ra,8(sp)
+    80205f58:	6402                	ld	s0,0(sp)
+    80205f5a:	0141                	addi	sp,sp,16
+    80205f5c:	8082                	ret
 
-0000000080205f3e <read_fat>:
+0000000080205f5e <read_fat>:
 /**
  * Read the FAT table content corresponded to the given cluster number.
  * @param   cluster     the number of cluster which you want to read its content in FAT table
  */
 static uint32 read_fat(uint32 cluster)
 {
-    80205f3e:	1101                	addi	sp,sp,-32
-    80205f40:	ec06                	sd	ra,24(sp)
-    80205f42:	e822                	sd	s0,16(sp)
-    80205f44:	e426                	sd	s1,8(sp)
-    80205f46:	1000                	addi	s0,sp,32
+    80205f5e:	1101                	addi	sp,sp,-32
+    80205f60:	ec06                	sd	ra,24(sp)
+    80205f62:	e822                	sd	s0,16(sp)
+    80205f64:	e426                	sd	s1,8(sp)
+    80205f66:	1000                	addi	s0,sp,32
     if (cluster >= FAT32_EOC) {
-    80205f48:	100007b7          	lui	a5,0x10000
-    80205f4c:	17dd                	addi	a5,a5,-9 # ffffff7 <_entry-0x70200009>
+    80205f68:	100007b7          	lui	a5,0x10000
+    80205f6c:	17dd                	addi	a5,a5,-9 # ffffff7 <_entry-0x70200009>
         return cluster;
-    80205f4e:	84aa                	mv	s1,a0
+    80205f6e:	84aa                	mv	s1,a0
     if (cluster >= FAT32_EOC) {
-    80205f50:	00a7ea63          	bltu	a5,a0,80205f64 <read_fat+0x26>
+    80205f70:	00a7ea63          	bltu	a5,a0,80205f84 <read_fat+0x26>
     }
     if (cluster > fat.data_clus_cnt + 1) {     // because cluster number starts at 2, not 0
-    80205f54:	00027797          	auipc	a5,0x27
-    80205f58:	adc7a783          	lw	a5,-1316(a5) # 8022ca30 <fat+0x8>
-    80205f5c:	2785                	addiw	a5,a5,1
+    80205f74:	00027797          	auipc	a5,0x27
+    80205f78:	abc7a783          	lw	a5,-1348(a5) # 8022ca30 <fat+0x8>
+    80205f7c:	2785                	addiw	a5,a5,1
         return 0;
-    80205f5e:	4481                	li	s1,0
+    80205f7e:	4481                	li	s1,0
     if (cluster > fat.data_clus_cnt + 1) {     // because cluster number starts at 2, not 0
-    80205f60:	00a7f863          	bgeu	a5,a0,80205f70 <read_fat+0x32>
+    80205f80:	00a7f863          	bgeu	a5,a0,80205f90 <read_fat+0x32>
     // here should be a cache layer for FAT table, but not implemented yet.
     struct buf *b = bread(0, fat_sec);
     uint32 next_clus = *(uint32 *)(b->data + fat_offset_of_clus(cluster));
     brelse(b);
     return next_clus;
 }
-    80205f64:	8526                	mv	a0,s1
-    80205f66:	60e2                	ld	ra,24(sp)
-    80205f68:	6442                	ld	s0,16(sp)
-    80205f6a:	64a2                	ld	s1,8(sp)
-    80205f6c:	6105                	addi	sp,sp,32
-    80205f6e:	8082                	ret
-    80205f70:	e04a                	sd	s2,0(sp)
+    80205f84:	8526                	mv	a0,s1
+    80205f86:	60e2                	ld	ra,24(sp)
+    80205f88:	6442                	ld	s0,16(sp)
+    80205f8a:	64a2                	ld	s1,8(sp)
+    80205f8c:	6105                	addi	sp,sp,32
+    80205f8e:	8082                	ret
+    80205f90:	e04a                	sd	s2,0(sp)
     return fat.bpb.rsvd_sec_cnt + (cluster << 2) / fat.bpb.byts_per_sec + fat.bpb.fat_sz * (fat_num - 1);
-    80205f72:	0025149b          	slliw	s1,a0,0x2
-    80205f76:	00027917          	auipc	s2,0x27
-    80205f7a:	ab290913          	addi	s2,s2,-1358 # 8022ca28 <fat>
-    80205f7e:	01095783          	lhu	a5,16(s2)
-    80205f82:	02f4d7bb          	divuw	a5,s1,a5
-    80205f86:	01495583          	lhu	a1,20(s2)
+    80205f92:	0025149b          	slliw	s1,a0,0x2
+    80205f96:	00027917          	auipc	s2,0x27
+    80205f9a:	a9290913          	addi	s2,s2,-1390 # 8022ca28 <fat>
+    80205f9e:	01095783          	lhu	a5,16(s2)
+    80205fa2:	02f4d7bb          	divuw	a5,s1,a5
+    80205fa6:	01495583          	lhu	a1,20(s2)
     struct buf *b = bread(0, fat_sec);
-    80205f8a:	9dbd                	addw	a1,a1,a5
-    80205f8c:	4501                	li	a0,0
-    80205f8e:	ffffe097          	auipc	ra,0xffffe
-    80205f92:	e46080e7          	jalr	-442(ra) # 80203dd4 <bread>
+    80205faa:	9dbd                	addw	a1,a1,a5
+    80205fac:	4501                	li	a0,0
+    80205fae:	ffffe097          	auipc	ra,0xffffe
+    80205fb2:	e26080e7          	jalr	-474(ra) # 80203dd4 <bread>
     return (cluster << 2) % fat.bpb.byts_per_sec;
-    80205f96:	01095783          	lhu	a5,16(s2)
-    80205f9a:	02f4f4bb          	remuw	s1,s1,a5
+    80205fb6:	01095783          	lhu	a5,16(s2)
+    80205fba:	02f4f4bb          	remuw	s1,s1,a5
     uint32 next_clus = *(uint32 *)(b->data + fat_offset_of_clus(cluster));
-    80205f9e:	1482                	slli	s1,s1,0x20
-    80205fa0:	9081                	srli	s1,s1,0x20
-    80205fa2:	009507b3          	add	a5,a0,s1
-    80205fa6:	4fa4                	lw	s1,88(a5)
+    80205fbe:	1482                	slli	s1,s1,0x20
+    80205fc0:	9081                	srli	s1,s1,0x20
+    80205fc2:	009507b3          	add	a5,a0,s1
+    80205fc6:	4fa4                	lw	s1,88(a5)
     brelse(b);
-    80205fa8:	ffffe097          	auipc	ra,0xffffe
-    80205fac:	f58080e7          	jalr	-168(ra) # 80203f00 <brelse>
+    80205fc8:	ffffe097          	auipc	ra,0xffffe
+    80205fcc:	f38080e7          	jalr	-200(ra) # 80203f00 <brelse>
     return next_clus;
-    80205fb0:	6902                	ld	s2,0(sp)
-    80205fb2:	bf4d                	j	80205f64 <read_fat+0x26>
+    80205fd0:	6902                	ld	s2,0(sp)
+    80205fd2:	bf4d                	j	80205f84 <read_fat+0x26>
 
-0000000080205fb4 <alloc_clus>:
+0000000080205fd4 <alloc_clus>:
         brelse(b);
     }
 }
 
 static uint32 alloc_clus(uint8 dev)
 {
-    80205fb4:	711d                	addi	sp,sp,-96
-    80205fb6:	ec86                	sd	ra,88(sp)
-    80205fb8:	e8a2                	sd	s0,80(sp)
-    80205fba:	e4a6                	sd	s1,72(sp)
-    80205fbc:	e0ca                	sd	s2,64(sp)
-    80205fbe:	fc4e                	sd	s3,56(sp)
-    80205fc0:	f852                	sd	s4,48(sp)
-    80205fc2:	f456                	sd	s5,40(sp)
-    80205fc4:	f05a                	sd	s6,32(sp)
-    80205fc6:	ec5e                	sd	s7,24(sp)
-    80205fc8:	e862                	sd	s8,16(sp)
-    80205fca:	e466                	sd	s9,8(sp)
-    80205fcc:	1080                	addi	s0,sp,96
+    80205fd4:	711d                	addi	sp,sp,-96
+    80205fd6:	ec86                	sd	ra,88(sp)
+    80205fd8:	e8a2                	sd	s0,80(sp)
+    80205fda:	e4a6                	sd	s1,72(sp)
+    80205fdc:	e0ca                	sd	s2,64(sp)
+    80205fde:	fc4e                	sd	s3,56(sp)
+    80205fe0:	f852                	sd	s4,48(sp)
+    80205fe2:	f456                	sd	s5,40(sp)
+    80205fe4:	f05a                	sd	s6,32(sp)
+    80205fe6:	ec5e                	sd	s7,24(sp)
+    80205fe8:	e862                	sd	s8,16(sp)
+    80205fea:	e466                	sd	s9,8(sp)
+    80205fec:	1080                	addi	s0,sp,96
     // should we keep a free cluster list? instead of searching fat every time.
     struct buf *b;
     uint32 sec = fat.bpb.rsvd_sec_cnt;
-    80205fce:	00027797          	auipc	a5,0x27
-    80205fd2:	a5a78793          	addi	a5,a5,-1446 # 8022ca28 <fat>
-    80205fd6:	0147db83          	lhu	s7,20(a5)
+    80205fee:	00027797          	auipc	a5,0x27
+    80205ff2:	a3a78793          	addi	a5,a5,-1478 # 8022ca28 <fat>
+    80205ff6:	0147db83          	lhu	s7,20(a5)
     uint32 const ent_per_sec = fat.bpb.byts_per_sec / sizeof(uint32);
-    80205fda:	0107d903          	lhu	s2,16(a5)
+    80205ffa:	0107d903          	lhu	s2,16(a5)
     for (uint32 i = 0; i < fat.bpb.fat_sz; i++, sec++) {
-    80205fde:	539c                	lw	a5,32(a5)
-    80205fe0:	10078263          	beqz	a5,802060e4 <alloc_clus+0x130>
-    80205fe4:	0029591b          	srliw	s2,s2,0x2
-    80205fe8:	0009099b          	sext.w	s3,s2
-    80205fec:	4b01                	li	s6,0
+    80205ffe:	539c                	lw	a5,32(a5)
+    80206000:	10078263          	beqz	a5,80206104 <alloc_clus+0x130>
+    80206004:	0029591b          	srliw	s2,s2,0x2
+    80206008:	0009099b          	sext.w	s3,s2
+    8020600c:	4b01                	li	s6,0
         b = bread(dev, sec);
-    80205fee:	00050a9b          	sext.w	s5,a0
+    8020600e:	00050a9b          	sext.w	s5,a0
         for (uint32 j = 0; j < ent_per_sec; j++) {
-    80205ff2:	4c01                	li	s8,0
+    80206012:	4c01                	li	s8,0
     for (uint32 i = 0; i < fat.bpb.fat_sz; i++, sec++) {
-    80205ff4:	00027c97          	auipc	s9,0x27
-    80205ff8:	a34c8c93          	addi	s9,s9,-1484 # 8022ca28 <fat>
-    80205ffc:	a0c9                	j	802060be <alloc_clus+0x10a>
+    80206014:	00027c97          	auipc	s9,0x27
+    80206018:	a14c8c93          	addi	s9,s9,-1516 # 8022ca28 <fat>
+    8020601c:	a0c9                	j	802060de <alloc_clus+0x10a>
             if (((uint32 *)(b->data))[j] == 0) {
                 ((uint32 *)(b->data))[j] = FAT32_EOC + 7;
-    80205ffe:	10000737          	lui	a4,0x10000
-    80206002:	177d                	addi	a4,a4,-1 # fffffff <_entry-0x70200001>
-    80206004:	c398                	sw	a4,0(a5)
+    8020601e:	10000737          	lui	a4,0x10000
+    80206022:	177d                	addi	a4,a4,-1 # fffffff <_entry-0x70200001>
+    80206024:	c398                	sw	a4,0(a5)
                 bwrite(b);
-    80206006:	8552                	mv	a0,s4
-    80206008:	ffffe097          	auipc	ra,0xffffe
-    8020600c:	ebc080e7          	jalr	-324(ra) # 80203ec4 <bwrite>
+    80206026:	8552                	mv	a0,s4
+    80206028:	ffffe097          	auipc	ra,0xffffe
+    8020602c:	e9c080e7          	jalr	-356(ra) # 80203ec4 <bwrite>
                 brelse(b);
-    80206010:	8552                	mv	a0,s4
-    80206012:	ffffe097          	auipc	ra,0xffffe
-    80206016:	eee080e7          	jalr	-274(ra) # 80203f00 <brelse>
+    80206030:	8552                	mv	a0,s4
+    80206032:	ffffe097          	auipc	ra,0xffffe
+    80206036:	ece080e7          	jalr	-306(ra) # 80203f00 <brelse>
                 uint32 clus = i * ent_per_sec + j;
-    8020601a:	0369093b          	mulw	s2,s2,s6
-    8020601e:	0099093b          	addw	s2,s2,s1
-    80206022:	00090a9b          	sext.w	s5,s2
+    8020603a:	0369093b          	mulw	s2,s2,s6
+    8020603e:	0099093b          	addw	s2,s2,s1
+    80206042:	00090a9b          	sext.w	s5,s2
     return ((cluster - 2) * fat.bpb.sec_per_clus) + fat.first_data_sec;
-    80206026:	00027717          	auipc	a4,0x27
-    8020602a:	a0270713          	addi	a4,a4,-1534 # 8022ca28 <fat>
-    8020602e:	01274783          	lbu	a5,18(a4)
-    80206032:	ffe9099b          	addiw	s3,s2,-2
-    80206036:	02f989bb          	mulw	s3,s3,a5
-    8020603a:	4318                	lw	a4,0(a4)
-    8020603c:	00e989bb          	addw	s3,s3,a4
+    80206046:	00027717          	auipc	a4,0x27
+    8020604a:	9e270713          	addi	a4,a4,-1566 # 8022ca28 <fat>
+    8020604e:	01274783          	lbu	a5,18(a4)
+    80206052:	ffe9099b          	addiw	s3,s2,-2
+    80206056:	02f989bb          	mulw	s3,s3,a5
+    8020605a:	4318                	lw	a4,0(a4)
+    8020605c:	00e989bb          	addw	s3,s3,a4
     for (int i = 0; i < fat.bpb.sec_per_clus; i++) {
-    80206040:	c7b1                	beqz	a5,8020608c <alloc_clus+0xd8>
-    80206042:	4901                	li	s2,0
-    80206044:	00027a17          	auipc	s4,0x27
-    80206048:	9e4a0a13          	addi	s4,s4,-1564 # 8022ca28 <fat>
+    80206060:	c7b1                	beqz	a5,802060ac <alloc_clus+0xd8>
+    80206062:	4901                	li	s2,0
+    80206064:	00027a17          	auipc	s4,0x27
+    80206068:	9c4a0a13          	addi	s4,s4,-1596 # 8022ca28 <fat>
         b = bread(0, sec++);
-    8020604c:	013905bb          	addw	a1,s2,s3
-    80206050:	4501                	li	a0,0
-    80206052:	ffffe097          	auipc	ra,0xffffe
-    80206056:	d82080e7          	jalr	-638(ra) # 80203dd4 <bread>
-    8020605a:	84aa                	mv	s1,a0
+    8020606c:	013905bb          	addw	a1,s2,s3
+    80206070:	4501                	li	a0,0
+    80206072:	ffffe097          	auipc	ra,0xffffe
+    80206076:	d62080e7          	jalr	-670(ra) # 80203dd4 <bread>
+    8020607a:	84aa                	mv	s1,a0
         memset(b->data, 0, BSIZE);
-    8020605c:	20000613          	li	a2,512
-    80206060:	4581                	li	a1,0
-    80206062:	05850513          	addi	a0,a0,88
-    80206066:	ffffa097          	auipc	ra,0xffffa
-    8020606a:	724080e7          	jalr	1828(ra) # 8020078a <memset>
+    8020607c:	20000613          	li	a2,512
+    80206080:	4581                	li	a1,0
+    80206082:	05850513          	addi	a0,a0,88
+    80206086:	ffffa097          	auipc	ra,0xffffa
+    8020608a:	704080e7          	jalr	1796(ra) # 8020078a <memset>
         bwrite(b);
-    8020606e:	8526                	mv	a0,s1
-    80206070:	ffffe097          	auipc	ra,0xffffe
-    80206074:	e54080e7          	jalr	-428(ra) # 80203ec4 <bwrite>
+    8020608e:	8526                	mv	a0,s1
+    80206090:	ffffe097          	auipc	ra,0xffffe
+    80206094:	e34080e7          	jalr	-460(ra) # 80203ec4 <bwrite>
         brelse(b);
-    80206078:	8526                	mv	a0,s1
-    8020607a:	ffffe097          	auipc	ra,0xffffe
-    8020607e:	e86080e7          	jalr	-378(ra) # 80203f00 <brelse>
+    80206098:	8526                	mv	a0,s1
+    8020609a:	ffffe097          	auipc	ra,0xffffe
+    8020609e:	e66080e7          	jalr	-410(ra) # 80203f00 <brelse>
     for (int i = 0; i < fat.bpb.sec_per_clus; i++) {
-    80206082:	2905                	addiw	s2,s2,1
-    80206084:	012a4783          	lbu	a5,18(s4)
-    80206088:	fcf942e3          	blt	s2,a5,8020604c <alloc_clus+0x98>
+    802060a2:	2905                	addiw	s2,s2,1
+    802060a4:	012a4783          	lbu	a5,18(s4)
+    802060a8:	fcf942e3          	blt	s2,a5,8020606c <alloc_clus+0x98>
             }
         }
         brelse(b);
     }
     panic("no clusters");
 }
-    8020608c:	8556                	mv	a0,s5
-    8020608e:	60e6                	ld	ra,88(sp)
-    80206090:	6446                	ld	s0,80(sp)
-    80206092:	64a6                	ld	s1,72(sp)
-    80206094:	6906                	ld	s2,64(sp)
-    80206096:	79e2                	ld	s3,56(sp)
-    80206098:	7a42                	ld	s4,48(sp)
-    8020609a:	7aa2                	ld	s5,40(sp)
-    8020609c:	7b02                	ld	s6,32(sp)
-    8020609e:	6be2                	ld	s7,24(sp)
-    802060a0:	6c42                	ld	s8,16(sp)
-    802060a2:	6ca2                	ld	s9,8(sp)
-    802060a4:	6125                	addi	sp,sp,96
-    802060a6:	8082                	ret
+    802060ac:	8556                	mv	a0,s5
+    802060ae:	60e6                	ld	ra,88(sp)
+    802060b0:	6446                	ld	s0,80(sp)
+    802060b2:	64a6                	ld	s1,72(sp)
+    802060b4:	6906                	ld	s2,64(sp)
+    802060b6:	79e2                	ld	s3,56(sp)
+    802060b8:	7a42                	ld	s4,48(sp)
+    802060ba:	7aa2                	ld	s5,40(sp)
+    802060bc:	7b02                	ld	s6,32(sp)
+    802060be:	6be2                	ld	s7,24(sp)
+    802060c0:	6c42                	ld	s8,16(sp)
+    802060c2:	6ca2                	ld	s9,8(sp)
+    802060c4:	6125                	addi	sp,sp,96
+    802060c6:	8082                	ret
         brelse(b);
-    802060a8:	8552                	mv	a0,s4
-    802060aa:	ffffe097          	auipc	ra,0xffffe
-    802060ae:	e56080e7          	jalr	-426(ra) # 80203f00 <brelse>
+    802060c8:	8552                	mv	a0,s4
+    802060ca:	ffffe097          	auipc	ra,0xffffe
+    802060ce:	e36080e7          	jalr	-458(ra) # 80203f00 <brelse>
     for (uint32 i = 0; i < fat.bpb.fat_sz; i++, sec++) {
-    802060b2:	2b05                	addiw	s6,s6,1
-    802060b4:	2b85                	addiw	s7,s7,1
-    802060b6:	020ca783          	lw	a5,32(s9)
-    802060ba:	02fb7563          	bgeu	s6,a5,802060e4 <alloc_clus+0x130>
+    802060d2:	2b05                	addiw	s6,s6,1
+    802060d4:	2b85                	addiw	s7,s7,1
+    802060d6:	020ca783          	lw	a5,32(s9)
+    802060da:	02fb7563          	bgeu	s6,a5,80206104 <alloc_clus+0x130>
         b = bread(dev, sec);
-    802060be:	85de                	mv	a1,s7
-    802060c0:	8556                	mv	a0,s5
-    802060c2:	ffffe097          	auipc	ra,0xffffe
-    802060c6:	d12080e7          	jalr	-750(ra) # 80203dd4 <bread>
-    802060ca:	8a2a                	mv	s4,a0
+    802060de:	85de                	mv	a1,s7
+    802060e0:	8556                	mv	a0,s5
+    802060e2:	ffffe097          	auipc	ra,0xffffe
+    802060e6:	cf2080e7          	jalr	-782(ra) # 80203dd4 <bread>
+    802060ea:	8a2a                	mv	s4,a0
         for (uint32 j = 0; j < ent_per_sec; j++) {
-    802060cc:	fc098ee3          	beqz	s3,802060a8 <alloc_clus+0xf4>
-    802060d0:	05850793          	addi	a5,a0,88
-    802060d4:	84e2                	mv	s1,s8
+    802060ec:	fc098ee3          	beqz	s3,802060c8 <alloc_clus+0xf4>
+    802060f0:	05850793          	addi	a5,a0,88
+    802060f4:	84e2                	mv	s1,s8
             if (((uint32 *)(b->data))[j] == 0) {
-    802060d6:	4398                	lw	a4,0(a5)
-    802060d8:	d31d                	beqz	a4,80205ffe <alloc_clus+0x4a>
+    802060f6:	4398                	lw	a4,0(a5)
+    802060f8:	d31d                	beqz	a4,8020601e <alloc_clus+0x4a>
         for (uint32 j = 0; j < ent_per_sec; j++) {
-    802060da:	2485                	addiw	s1,s1,1
-    802060dc:	0791                	addi	a5,a5,4
-    802060de:	fe999ce3          	bne	s3,s1,802060d6 <alloc_clus+0x122>
-    802060e2:	b7d9                	j	802060a8 <alloc_clus+0xf4>
+    802060fa:	2485                	addiw	s1,s1,1
+    802060fc:	0791                	addi	a5,a5,4
+    802060fe:	fe999ce3          	bne	s3,s1,802060f6 <alloc_clus+0x122>
+    80206102:	b7d9                	j	802060c8 <alloc_clus+0xf4>
     panic("no clusters");
-    802060e4:	00005517          	auipc	a0,0x5
-    802060e8:	b4c50513          	addi	a0,a0,-1204 # 8020ac30 <etext+0xc30>
-    802060ec:	ffffa097          	auipc	ra,0xffffa
-    802060f0:	058080e7          	jalr	88(ra) # 80200144 <panic>
+    80206104:	00005517          	auipc	a0,0x5
+    80206108:	b2c50513          	addi	a0,a0,-1236 # 8020ac30 <etext+0xc30>
+    8020610c:	ffffa097          	auipc	ra,0xffffa
+    80206110:	038080e7          	jalr	56(ra) # 80200144 <panic>
 
-00000000802060f4 <write_fat>:
+0000000080206114 <write_fat>:
     if (cluster > fat.data_clus_cnt + 1) {
-    802060f4:	00027797          	auipc	a5,0x27
-    802060f8:	93c7a783          	lw	a5,-1732(a5) # 8022ca30 <fat+0x8>
-    802060fc:	2785                	addiw	a5,a5,1
-    802060fe:	06a7e963          	bltu	a5,a0,80206170 <write_fat+0x7c>
+    80206114:	00027797          	auipc	a5,0x27
+    80206118:	91c7a783          	lw	a5,-1764(a5) # 8022ca30 <fat+0x8>
+    8020611c:	2785                	addiw	a5,a5,1
+    8020611e:	06a7e963          	bltu	a5,a0,80206190 <write_fat+0x7c>
 {
-    80206102:	7179                	addi	sp,sp,-48
-    80206104:	f406                	sd	ra,40(sp)
-    80206106:	f022                	sd	s0,32(sp)
-    80206108:	ec26                	sd	s1,24(sp)
-    8020610a:	e84a                	sd	s2,16(sp)
-    8020610c:	e44e                	sd	s3,8(sp)
-    8020610e:	e052                	sd	s4,0(sp)
-    80206110:	1800                	addi	s0,sp,48
-    80206112:	89ae                	mv	s3,a1
+    80206122:	7179                	addi	sp,sp,-48
+    80206124:	f406                	sd	ra,40(sp)
+    80206126:	f022                	sd	s0,32(sp)
+    80206128:	ec26                	sd	s1,24(sp)
+    8020612a:	e84a                	sd	s2,16(sp)
+    8020612c:	e44e                	sd	s3,8(sp)
+    8020612e:	e052                	sd	s4,0(sp)
+    80206130:	1800                	addi	s0,sp,48
+    80206132:	89ae                	mv	s3,a1
     return fat.bpb.rsvd_sec_cnt + (cluster << 2) / fat.bpb.byts_per_sec + fat.bpb.fat_sz * (fat_num - 1);
-    80206114:	0025149b          	slliw	s1,a0,0x2
-    80206118:	00027a17          	auipc	s4,0x27
-    8020611c:	910a0a13          	addi	s4,s4,-1776 # 8022ca28 <fat>
-    80206120:	010a5783          	lhu	a5,16(s4)
-    80206124:	02f4d7bb          	divuw	a5,s1,a5
-    80206128:	014a5583          	lhu	a1,20(s4)
+    80206134:	0025149b          	slliw	s1,a0,0x2
+    80206138:	00027a17          	auipc	s4,0x27
+    8020613c:	8f0a0a13          	addi	s4,s4,-1808 # 8022ca28 <fat>
+    80206140:	010a5783          	lhu	a5,16(s4)
+    80206144:	02f4d7bb          	divuw	a5,s1,a5
+    80206148:	014a5583          	lhu	a1,20(s4)
     struct buf *b = bread(0, fat_sec);
-    8020612c:	9dbd                	addw	a1,a1,a5
-    8020612e:	4501                	li	a0,0
-    80206130:	ffffe097          	auipc	ra,0xffffe
-    80206134:	ca4080e7          	jalr	-860(ra) # 80203dd4 <bread>
-    80206138:	892a                	mv	s2,a0
+    8020614c:	9dbd                	addw	a1,a1,a5
+    8020614e:	4501                	li	a0,0
+    80206150:	ffffe097          	auipc	ra,0xffffe
+    80206154:	c84080e7          	jalr	-892(ra) # 80203dd4 <bread>
+    80206158:	892a                	mv	s2,a0
     return (cluster << 2) % fat.bpb.byts_per_sec;
-    8020613a:	010a5783          	lhu	a5,16(s4)
-    8020613e:	02f4f4bb          	remuw	s1,s1,a5
+    8020615a:	010a5783          	lhu	a5,16(s4)
+    8020615e:	02f4f4bb          	remuw	s1,s1,a5
     *(uint32 *)(b->data + off) = content;
-    80206142:	1482                	slli	s1,s1,0x20
-    80206144:	9081                	srli	s1,s1,0x20
-    80206146:	94aa                	add	s1,s1,a0
-    80206148:	0534ac23          	sw	s3,88(s1)
+    80206162:	1482                	slli	s1,s1,0x20
+    80206164:	9081                	srli	s1,s1,0x20
+    80206166:	94aa                	add	s1,s1,a0
+    80206168:	0534ac23          	sw	s3,88(s1)
     bwrite(b);
-    8020614c:	ffffe097          	auipc	ra,0xffffe
-    80206150:	d78080e7          	jalr	-648(ra) # 80203ec4 <bwrite>
+    8020616c:	ffffe097          	auipc	ra,0xffffe
+    80206170:	d58080e7          	jalr	-680(ra) # 80203ec4 <bwrite>
     brelse(b);
-    80206154:	854a                	mv	a0,s2
-    80206156:	ffffe097          	auipc	ra,0xffffe
-    8020615a:	daa080e7          	jalr	-598(ra) # 80203f00 <brelse>
+    80206174:	854a                	mv	a0,s2
+    80206176:	ffffe097          	auipc	ra,0xffffe
+    8020617a:	d8a080e7          	jalr	-630(ra) # 80203f00 <brelse>
     return 0;
-    8020615e:	4501                	li	a0,0
+    8020617e:	4501                	li	a0,0
 }
-    80206160:	70a2                	ld	ra,40(sp)
-    80206162:	7402                	ld	s0,32(sp)
-    80206164:	64e2                	ld	s1,24(sp)
-    80206166:	6942                	ld	s2,16(sp)
-    80206168:	69a2                	ld	s3,8(sp)
-    8020616a:	6a02                	ld	s4,0(sp)
-    8020616c:	6145                	addi	sp,sp,48
-    8020616e:	8082                	ret
+    80206180:	70a2                	ld	ra,40(sp)
+    80206182:	7402                	ld	s0,32(sp)
+    80206184:	64e2                	ld	s1,24(sp)
+    80206186:	6942                	ld	s2,16(sp)
+    80206188:	69a2                	ld	s3,8(sp)
+    8020618a:	6a02                	ld	s4,0(sp)
+    8020618c:	6145                	addi	sp,sp,48
+    8020618e:	8082                	ret
         return -1;
-    80206170:	557d                	li	a0,-1
+    80206190:	557d                	li	a0,-1
 }
-    80206172:	8082                	ret
+    80206192:	8082                	ret
 
-0000000080206174 <reloc_clus>:
+0000000080206194 <reloc_clus>:
  * @param   off         the offset from the beginning of the relative file
  * @param   alloc       whether alloc new cluster when meeting end of FAT chains
  * @return              the offset from the new cur_clus
  */
 static int reloc_clus(struct dirent *entry, uint off, int alloc)
 {
-    80206174:	715d                	addi	sp,sp,-80
-    80206176:	e486                	sd	ra,72(sp)
-    80206178:	e0a2                	sd	s0,64(sp)
-    8020617a:	fc26                	sd	s1,56(sp)
-    8020617c:	f84a                	sd	s2,48(sp)
-    8020617e:	f44e                	sd	s3,40(sp)
-    80206180:	f052                	sd	s4,32(sp)
-    80206182:	e45e                	sd	s7,8(sp)
-    80206184:	0880                	addi	s0,sp,80
-    80206186:	84aa                	mv	s1,a0
-    80206188:	8a2e                	mv	s4,a1
+    80206194:	715d                	addi	sp,sp,-80
+    80206196:	e486                	sd	ra,72(sp)
+    80206198:	e0a2                	sd	s0,64(sp)
+    8020619a:	fc26                	sd	s1,56(sp)
+    8020619c:	f84a                	sd	s2,48(sp)
+    8020619e:	f44e                	sd	s3,40(sp)
+    802061a0:	f052                	sd	s4,32(sp)
+    802061a2:	e45e                	sd	s7,8(sp)
+    802061a4:	0880                	addi	s0,sp,80
+    802061a6:	84aa                	mv	s1,a0
+    802061a8:	8a2e                	mv	s4,a1
     int clus_num = off / fat.byts_per_clus;
-    8020618a:	00027b97          	auipc	s7,0x27
-    8020618e:	8aabab83          	lw	s7,-1878(s7) # 8022ca34 <fat+0xc>
-    80206192:	0375d9bb          	divuw	s3,a1,s7
+    802061aa:	00027b97          	auipc	s7,0x27
+    802061ae:	88abab83          	lw	s7,-1910(s7) # 8022ca34 <fat+0xc>
+    802061b2:	0375d9bb          	divuw	s3,a1,s7
     while (clus_num > entry->clus_cnt) {
-    80206196:	11052703          	lw	a4,272(a0)
-    8020619a:	07377b63          	bgeu	a4,s3,80206210 <reloc_clus+0x9c>
-    8020619e:	ec56                	sd	s5,24(sp)
-    802061a0:	e85a                	sd	s6,16(sp)
-    802061a2:	8b32                	mv	s6,a2
+    802061b6:	11052703          	lw	a4,272(a0)
+    802061ba:	07377b63          	bgeu	a4,s3,80206230 <reloc_clus+0x9c>
+    802061be:	ec56                	sd	s5,24(sp)
+    802061c0:	e85a                	sd	s6,16(sp)
+    802061c2:	8b32                	mv	s6,a2
         int clus = read_fat(entry->cur_clus);
         if (clus >= FAT32_EOC) {
-    802061a4:	10000ab7          	lui	s5,0x10000
-    802061a8:	1add                	addi	s5,s5,-9 # ffffff7 <_entry-0x70200009>
-    802061aa:	a81d                	j	802061e0 <reloc_clus+0x6c>
+    802061c4:	10000ab7          	lui	s5,0x10000
+    802061c8:	1add                	addi	s5,s5,-9 # ffffff7 <_entry-0x70200009>
+    802061ca:	a81d                	j	80206200 <reloc_clus+0x6c>
             if (alloc) {
                 clus = alloc_clus(entry->dev);
-    802061ac:	1144c503          	lbu	a0,276(s1)
-    802061b0:	00000097          	auipc	ra,0x0
-    802061b4:	e04080e7          	jalr	-508(ra) # 80205fb4 <alloc_clus>
-    802061b8:	0005091b          	sext.w	s2,a0
+    802061cc:	1144c503          	lbu	a0,276(s1)
+    802061d0:	00000097          	auipc	ra,0x0
+    802061d4:	e04080e7          	jalr	-508(ra) # 80205fd4 <alloc_clus>
+    802061d8:	0005091b          	sext.w	s2,a0
                 write_fat(entry->cur_clus, clus);
-    802061bc:	85ca                	mv	a1,s2
-    802061be:	10c4a503          	lw	a0,268(s1)
-    802061c2:	00000097          	auipc	ra,0x0
-    802061c6:	f32080e7          	jalr	-206(ra) # 802060f4 <write_fat>
+    802061dc:	85ca                	mv	a1,s2
+    802061de:	10c4a503          	lw	a0,268(s1)
+    802061e2:	00000097          	auipc	ra,0x0
+    802061e6:	f32080e7          	jalr	-206(ra) # 80206114 <write_fat>
                 entry->cur_clus = entry->first_clus;
                 entry->clus_cnt = 0;
                 return -1;
             }
         }
         entry->cur_clus = clus;
-    802061ca:	1124a623          	sw	s2,268(s1)
+    802061ea:	1124a623          	sw	s2,268(s1)
         entry->clus_cnt++;
-    802061ce:	1104a783          	lw	a5,272(s1)
-    802061d2:	2785                	addiw	a5,a5,1
-    802061d4:	0007871b          	sext.w	a4,a5
-    802061d8:	10f4a823          	sw	a5,272(s1)
+    802061ee:	1104a783          	lw	a5,272(s1)
+    802061f2:	2785                	addiw	a5,a5,1
+    802061f4:	0007871b          	sext.w	a4,a5
+    802061f8:	10f4a823          	sw	a5,272(s1)
     while (clus_num > entry->clus_cnt) {
-    802061dc:	03377863          	bgeu	a4,s3,8020620c <reloc_clus+0x98>
+    802061fc:	03377863          	bgeu	a4,s3,8020622c <reloc_clus+0x98>
         int clus = read_fat(entry->cur_clus);
-    802061e0:	10c4a503          	lw	a0,268(s1)
-    802061e4:	00000097          	auipc	ra,0x0
-    802061e8:	d5a080e7          	jalr	-678(ra) # 80205f3e <read_fat>
-    802061ec:	0005091b          	sext.w	s2,a0
+    80206200:	10c4a503          	lw	a0,268(s1)
+    80206204:	00000097          	auipc	ra,0x0
+    80206208:	d5a080e7          	jalr	-678(ra) # 80205f5e <read_fat>
+    8020620c:	0005091b          	sext.w	s2,a0
         if (clus >= FAT32_EOC) {
-    802061f0:	fd2adde3          	bge	s5,s2,802061ca <reloc_clus+0x56>
+    80206210:	fd2adde3          	bge	s5,s2,802061ea <reloc_clus+0x56>
             if (alloc) {
-    802061f4:	fa0b1ce3          	bnez	s6,802061ac <reloc_clus+0x38>
+    80206214:	fa0b1ce3          	bnez	s6,802061cc <reloc_clus+0x38>
                 entry->cur_clus = entry->first_clus;
-    802061f8:	1044a783          	lw	a5,260(s1)
-    802061fc:	10f4a623          	sw	a5,268(s1)
+    80206218:	1044a783          	lw	a5,260(s1)
+    8020621c:	10f4a623          	sw	a5,268(s1)
                 entry->clus_cnt = 0;
-    80206200:	1004a823          	sw	zero,272(s1)
+    80206220:	1004a823          	sw	zero,272(s1)
                 return -1;
-    80206204:	557d                	li	a0,-1
-    80206206:	6ae2                	ld	s5,24(sp)
-    80206208:	6b42                	ld	s6,16(sp)
-    8020620a:	a891                	j	8020625e <reloc_clus+0xea>
-    8020620c:	6ae2                	ld	s5,24(sp)
-    8020620e:	6b42                	ld	s6,16(sp)
+    80206224:	557d                	li	a0,-1
+    80206226:	6ae2                	ld	s5,24(sp)
+    80206228:	6b42                	ld	s6,16(sp)
+    8020622a:	a891                	j	8020627e <reloc_clus+0xea>
+    8020622c:	6ae2                	ld	s5,24(sp)
+    8020622e:	6b42                	ld	s6,16(sp)
     }
     if (clus_num < entry->clus_cnt) {
-    80206210:	04e9f163          	bgeu	s3,a4,80206252 <reloc_clus+0xde>
+    80206230:	04e9f163          	bgeu	s3,a4,80206272 <reloc_clus+0xde>
         entry->cur_clus = entry->first_clus;
-    80206214:	1044a783          	lw	a5,260(s1)
-    80206218:	10f4a623          	sw	a5,268(s1)
+    80206234:	1044a783          	lw	a5,260(s1)
+    80206238:	10f4a623          	sw	a5,268(s1)
         entry->clus_cnt = 0;
-    8020621c:	1004a823          	sw	zero,272(s1)
+    8020623c:	1004a823          	sw	zero,272(s1)
         while (entry->clus_cnt < clus_num) {
-    80206220:	037a6963          	bltu	s4,s7,80206252 <reloc_clus+0xde>
+    80206240:	037a6963          	bltu	s4,s7,80206272 <reloc_clus+0xde>
             entry->cur_clus = read_fat(entry->cur_clus);
             if (entry->cur_clus >= FAT32_EOC) {
-    80206224:	10000937          	lui	s2,0x10000
-    80206228:	195d                	addi	s2,s2,-9 # ffffff7 <_entry-0x70200009>
+    80206244:	10000937          	lui	s2,0x10000
+    80206248:	195d                	addi	s2,s2,-9 # ffffff7 <_entry-0x70200009>
             entry->cur_clus = read_fat(entry->cur_clus);
-    8020622a:	10c4a503          	lw	a0,268(s1)
-    8020622e:	00000097          	auipc	ra,0x0
-    80206232:	d10080e7          	jalr	-752(ra) # 80205f3e <read_fat>
-    80206236:	2501                	sext.w	a0,a0
-    80206238:	10a4a623          	sw	a0,268(s1)
+    8020624a:	10c4a503          	lw	a0,268(s1)
+    8020624e:	00000097          	auipc	ra,0x0
+    80206252:	d10080e7          	jalr	-752(ra) # 80205f5e <read_fat>
+    80206256:	2501                	sext.w	a0,a0
+    80206258:	10a4a623          	sw	a0,268(s1)
             if (entry->cur_clus >= FAT32_EOC) {
-    8020623c:	02a96a63          	bltu	s2,a0,80206270 <reloc_clus+0xfc>
+    8020625c:	02a96a63          	bltu	s2,a0,80206290 <reloc_clus+0xfc>
                 panic("reloc_clus");
             }
             entry->clus_cnt++;
-    80206240:	1104a783          	lw	a5,272(s1)
-    80206244:	2785                	addiw	a5,a5,1
-    80206246:	0007871b          	sext.w	a4,a5
-    8020624a:	10f4a823          	sw	a5,272(s1)
+    80206260:	1104a783          	lw	a5,272(s1)
+    80206264:	2785                	addiw	a5,a5,1
+    80206266:	0007871b          	sext.w	a4,a5
+    8020626a:	10f4a823          	sw	a5,272(s1)
         while (entry->clus_cnt < clus_num) {
-    8020624e:	fd376ee3          	bltu	a4,s3,8020622a <reloc_clus+0xb6>
+    8020626e:	fd376ee3          	bltu	a4,s3,8020624a <reloc_clus+0xb6>
         }
     }
     return off % fat.byts_per_clus;
-    80206252:	00026797          	auipc	a5,0x26
-    80206256:	7e27a783          	lw	a5,2018(a5) # 8022ca34 <fat+0xc>
-    8020625a:	02fa753b          	remuw	a0,s4,a5
+    80206272:	00026797          	auipc	a5,0x26
+    80206276:	7c27a783          	lw	a5,1986(a5) # 8022ca34 <fat+0xc>
+    8020627a:	02fa753b          	remuw	a0,s4,a5
 }
-    8020625e:	60a6                	ld	ra,72(sp)
-    80206260:	6406                	ld	s0,64(sp)
-    80206262:	74e2                	ld	s1,56(sp)
-    80206264:	7942                	ld	s2,48(sp)
-    80206266:	79a2                	ld	s3,40(sp)
-    80206268:	7a02                	ld	s4,32(sp)
-    8020626a:	6ba2                	ld	s7,8(sp)
-    8020626c:	6161                	addi	sp,sp,80
-    8020626e:	8082                	ret
-    80206270:	ec56                	sd	s5,24(sp)
-    80206272:	e85a                	sd	s6,16(sp)
+    8020627e:	60a6                	ld	ra,72(sp)
+    80206280:	6406                	ld	s0,64(sp)
+    80206282:	74e2                	ld	s1,56(sp)
+    80206284:	7942                	ld	s2,48(sp)
+    80206286:	79a2                	ld	s3,40(sp)
+    80206288:	7a02                	ld	s4,32(sp)
+    8020628a:	6ba2                	ld	s7,8(sp)
+    8020628c:	6161                	addi	sp,sp,80
+    8020628e:	8082                	ret
+    80206290:	ec56                	sd	s5,24(sp)
+    80206292:	e85a                	sd	s6,16(sp)
                 panic("reloc_clus");
-    80206274:	00005517          	auipc	a0,0x5
-    80206278:	9cc50513          	addi	a0,a0,-1588 # 8020ac40 <etext+0xc40>
-    8020627c:	ffffa097          	auipc	ra,0xffffa
-    80206280:	ec8080e7          	jalr	-312(ra) # 80200144 <panic>
+    80206294:	00005517          	auipc	a0,0x5
+    80206298:	9ac50513          	addi	a0,a0,-1620 # 8020ac40 <etext+0xc40>
+    8020629c:	ffffa097          	auipc	ra,0xffffa
+    802062a0:	ea8080e7          	jalr	-344(ra) # 80200144 <panic>
 
-0000000080206284 <rw_clus>:
+00000000802062a4 <rw_clus>:
 {
-    80206284:	7119                	addi	sp,sp,-128
-    80206286:	fc86                	sd	ra,120(sp)
-    80206288:	f8a2                	sd	s0,112(sp)
-    8020628a:	e0da                	sd	s6,64(sp)
-    8020628c:	f862                	sd	s8,48(sp)
-    8020628e:	0100                	addi	s0,sp,128
-    80206290:	f8c43423          	sd	a2,-120(s0)
-    80206294:	8b36                	mv	s6,a3
-    80206296:	8c3e                	mv	s8,a5
+    802062a4:	7119                	addi	sp,sp,-128
+    802062a6:	fc86                	sd	ra,120(sp)
+    802062a8:	f8a2                	sd	s0,112(sp)
+    802062aa:	e0da                	sd	s6,64(sp)
+    802062ac:	f862                	sd	s8,48(sp)
+    802062ae:	0100                	addi	s0,sp,128
+    802062b0:	f8c43423          	sd	a2,-120(s0)
+    802062b4:	8b36                	mv	s6,a3
+    802062b6:	8c3e                	mv	s8,a5
     if (off + n > fat.byts_per_clus)
-    80206298:	00f706bb          	addw	a3,a4,a5
-    8020629c:	00026797          	auipc	a5,0x26
-    802062a0:	7987a783          	lw	a5,1944(a5) # 8022ca34 <fat+0xc>
-    802062a4:	04d7ea63          	bltu	a5,a3,802062f8 <rw_clus+0x74>
-    802062a8:	ecce                	sd	s3,88(sp)
-    802062aa:	e8d2                	sd	s4,80(sp)
-    802062ac:	e4d6                	sd	s5,72(sp)
-    802062ae:	f466                	sd	s9,40(sp)
-    802062b0:	8cae                	mv	s9,a1
+    802062b8:	00f706bb          	addw	a3,a4,a5
+    802062bc:	00026797          	auipc	a5,0x26
+    802062c0:	7787a783          	lw	a5,1912(a5) # 8022ca34 <fat+0xc>
+    802062c4:	04d7ea63          	bltu	a5,a3,80206318 <rw_clus+0x74>
+    802062c8:	ecce                	sd	s3,88(sp)
+    802062ca:	e8d2                	sd	s4,80(sp)
+    802062cc:	e4d6                	sd	s5,72(sp)
+    802062ce:	f466                	sd	s9,40(sp)
+    802062d0:	8cae                	mv	s9,a1
     uint sec = first_sec_of_clus(cluster) + off / fat.bpb.byts_per_sec;
-    802062b2:	00026797          	auipc	a5,0x26
-    802062b6:	77678793          	addi	a5,a5,1910 # 8022ca28 <fat>
-    802062ba:	0107d683          	lhu	a3,16(a5)
+    802062d2:	00026797          	auipc	a5,0x26
+    802062d6:	75678793          	addi	a5,a5,1878 # 8022ca28 <fat>
+    802062da:	0107d683          	lhu	a3,16(a5)
     return ((cluster - 2) * fat.bpb.sec_per_clus) + fat.first_data_sec;
-    802062be:	ffe5099b          	addiw	s3,a0,-2
-    802062c2:	0127c603          	lbu	a2,18(a5)
-    802062c6:	02c989bb          	mulw	s3,s3,a2
-    802062ca:	439c                	lw	a5,0(a5)
-    802062cc:	00f989bb          	addw	s3,s3,a5
+    802062de:	ffe5099b          	addiw	s3,a0,-2
+    802062e2:	0127c603          	lbu	a2,18(a5)
+    802062e6:	02c989bb          	mulw	s3,s3,a2
+    802062ea:	439c                	lw	a5,0(a5)
+    802062ec:	00f989bb          	addw	s3,s3,a5
     uint sec = first_sec_of_clus(cluster) + off / fat.bpb.byts_per_sec;
-    802062d0:	02d757bb          	divuw	a5,a4,a3
-    802062d4:	00f989bb          	addw	s3,s3,a5
+    802062f0:	02d757bb          	divuw	a5,a4,a3
+    802062f4:	00f989bb          	addw	s3,s3,a5
     off = off % fat.bpb.byts_per_sec;
-    802062d8:	02d7773b          	remuw	a4,a4,a3
-    802062dc:	00070a9b          	sext.w	s5,a4
+    802062f8:	02d7773b          	remuw	a4,a4,a3
+    802062fc:	00070a9b          	sext.w	s5,a4
     for (tot = 0; tot < n; tot += m, off += m, data += m, sec++) {
-    802062e0:	100c0763          	beqz	s8,802063ee <rw_clus+0x16a>
-    802062e4:	f4a6                	sd	s1,104(sp)
-    802062e6:	f0ca                	sd	s2,96(sp)
-    802062e8:	fc5e                	sd	s7,56(sp)
-    802062ea:	f06a                	sd	s10,32(sp)
-    802062ec:	ec6e                	sd	s11,24(sp)
-    802062ee:	4a01                	li	s4,0
+    80206300:	100c0763          	beqz	s8,8020640e <rw_clus+0x16a>
+    80206304:	f4a6                	sd	s1,104(sp)
+    80206306:	f0ca                	sd	s2,96(sp)
+    80206308:	fc5e                	sd	s7,56(sp)
+    8020630a:	f06a                	sd	s10,32(sp)
+    8020630c:	ec6e                	sd	s11,24(sp)
+    8020630e:	4a01                	li	s4,0
         m = BSIZE - off % BSIZE;
-    802062f0:	20000d93          	li	s11,512
+    80206310:	20000d93          	li	s11,512
         if (bad == -1) {
-    802062f4:	5d7d                	li	s10,-1
-    802062f6:	a89d                	j	8020636c <rw_clus+0xe8>
-    802062f8:	f4a6                	sd	s1,104(sp)
-    802062fa:	f0ca                	sd	s2,96(sp)
-    802062fc:	ecce                	sd	s3,88(sp)
-    802062fe:	e8d2                	sd	s4,80(sp)
-    80206300:	e4d6                	sd	s5,72(sp)
-    80206302:	fc5e                	sd	s7,56(sp)
-    80206304:	f466                	sd	s9,40(sp)
-    80206306:	f06a                	sd	s10,32(sp)
-    80206308:	ec6e                	sd	s11,24(sp)
+    80206314:	5d7d                	li	s10,-1
+    80206316:	a89d                	j	8020638c <rw_clus+0xe8>
+    80206318:	f4a6                	sd	s1,104(sp)
+    8020631a:	f0ca                	sd	s2,96(sp)
+    8020631c:	ecce                	sd	s3,88(sp)
+    8020631e:	e8d2                	sd	s4,80(sp)
+    80206320:	e4d6                	sd	s5,72(sp)
+    80206322:	fc5e                	sd	s7,56(sp)
+    80206324:	f466                	sd	s9,40(sp)
+    80206326:	f06a                	sd	s10,32(sp)
+    80206328:	ec6e                	sd	s11,24(sp)
         panic("offset out of range");
-    8020630a:	00005517          	auipc	a0,0x5
-    8020630e:	94650513          	addi	a0,a0,-1722 # 8020ac50 <etext+0xc50>
-    80206312:	ffffa097          	auipc	ra,0xffffa
-    80206316:	e32080e7          	jalr	-462(ra) # 80200144 <panic>
+    8020632a:	00005517          	auipc	a0,0x5
+    8020632e:	92650513          	addi	a0,a0,-1754 # 8020ac50 <etext+0xc50>
+    80206332:	ffffa097          	auipc	ra,0xffffa
+    80206336:	e12080e7          	jalr	-494(ra) # 80200144 <panic>
                 bwrite(bp);
-    8020631a:	854a                	mv	a0,s2
-    8020631c:	ffffe097          	auipc	ra,0xffffe
-    80206320:	ba8080e7          	jalr	-1112(ra) # 80203ec4 <bwrite>
+    8020633a:	854a                	mv	a0,s2
+    8020633c:	ffffe097          	auipc	ra,0xffffe
+    80206340:	b88080e7          	jalr	-1144(ra) # 80203ec4 <bwrite>
         brelse(bp);
-    80206324:	854a                	mv	a0,s2
-    80206326:	ffffe097          	auipc	ra,0xffffe
-    8020632a:	bda080e7          	jalr	-1062(ra) # 80203f00 <brelse>
+    80206344:	854a                	mv	a0,s2
+    80206346:	ffffe097          	auipc	ra,0xffffe
+    8020634a:	bba080e7          	jalr	-1094(ra) # 80203f00 <brelse>
         if (bad == -1) {
-    8020632e:	a02d                	j	80206358 <rw_clus+0xd4>
+    8020634e:	a02d                	j	80206378 <rw_clus+0xd4>
             bad = either_copyout(user, data, bp->data + (off % BSIZE), m);
-    80206330:	05890613          	addi	a2,s2,88
-    80206334:	1682                	slli	a3,a3,0x20
-    80206336:	9281                	srli	a3,a3,0x20
-    80206338:	963a                	add	a2,a2,a4
-    8020633a:	85da                	mv	a1,s6
-    8020633c:	f8843503          	ld	a0,-120(s0)
-    80206340:	ffffc097          	auipc	ra,0xffffc
-    80206344:	42c080e7          	jalr	1068(ra) # 8020276c <either_copyout>
-    80206348:	8baa                	mv	s7,a0
+    80206350:	05890613          	addi	a2,s2,88
+    80206354:	1682                	slli	a3,a3,0x20
+    80206356:	9281                	srli	a3,a3,0x20
+    80206358:	963a                	add	a2,a2,a4
+    8020635a:	85da                	mv	a1,s6
+    8020635c:	f8843503          	ld	a0,-120(s0)
+    80206360:	ffffc097          	auipc	ra,0xffffc
+    80206364:	40c080e7          	jalr	1036(ra) # 8020276c <either_copyout>
+    80206368:	8baa                	mv	s7,a0
         brelse(bp);
-    8020634a:	854a                	mv	a0,s2
-    8020634c:	ffffe097          	auipc	ra,0xffffe
-    80206350:	bb4080e7          	jalr	-1100(ra) # 80203f00 <brelse>
+    8020636a:	854a                	mv	a0,s2
+    8020636c:	ffffe097          	auipc	ra,0xffffe
+    80206370:	b94080e7          	jalr	-1132(ra) # 80203f00 <brelse>
         if (bad == -1) {
-    80206354:	09ab8f63          	beq	s7,s10,802063f2 <rw_clus+0x16e>
+    80206374:	09ab8f63          	beq	s7,s10,80206412 <rw_clus+0x16e>
     for (tot = 0; tot < n; tot += m, off += m, data += m, sec++) {
-    80206358:	01448a3b          	addw	s4,s1,s4
-    8020635c:	01548abb          	addw	s5,s1,s5
-    80206360:	1482                	slli	s1,s1,0x20
-    80206362:	9081                	srli	s1,s1,0x20
-    80206364:	9b26                	add	s6,s6,s1
-    80206366:	2985                	addiw	s3,s3,1
-    80206368:	078a7d63          	bgeu	s4,s8,802063e2 <rw_clus+0x15e>
+    80206378:	01448a3b          	addw	s4,s1,s4
+    8020637c:	01548abb          	addw	s5,s1,s5
+    80206380:	1482                	slli	s1,s1,0x20
+    80206382:	9081                	srli	s1,s1,0x20
+    80206384:	9b26                	add	s6,s6,s1
+    80206386:	2985                	addiw	s3,s3,1
+    80206388:	078a7d63          	bgeu	s4,s8,80206402 <rw_clus+0x15e>
         bp = bread(0, sec);
-    8020636c:	85ce                	mv	a1,s3
-    8020636e:	4501                	li	a0,0
-    80206370:	ffffe097          	auipc	ra,0xffffe
-    80206374:	a64080e7          	jalr	-1436(ra) # 80203dd4 <bread>
-    80206378:	892a                	mv	s2,a0
+    8020638c:	85ce                	mv	a1,s3
+    8020638e:	4501                	li	a0,0
+    80206390:	ffffe097          	auipc	ra,0xffffe
+    80206394:	a44080e7          	jalr	-1468(ra) # 80203dd4 <bread>
+    80206398:	892a                	mv	s2,a0
         m = BSIZE - off % BSIZE;
-    8020637a:	1ffaf713          	andi	a4,s5,511
+    8020639a:	1ffaf713          	andi	a4,s5,511
         if (n - tot < m) {
-    8020637e:	414c07bb          	subw	a5,s8,s4
+    8020639e:	414c07bb          	subw	a5,s8,s4
         m = BSIZE - off % BSIZE;
-    80206382:	40ed863b          	subw	a2,s11,a4
+    802063a2:	40ed863b          	subw	a2,s11,a4
         if (n - tot < m) {
-    80206386:	86be                	mv	a3,a5
-    80206388:	2781                	sext.w	a5,a5
-    8020638a:	0006059b          	sext.w	a1,a2
-    8020638e:	00f5f363          	bgeu	a1,a5,80206394 <rw_clus+0x110>
-    80206392:	86b2                	mv	a3,a2
-    80206394:	0006849b          	sext.w	s1,a3
+    802063a6:	86be                	mv	a3,a5
+    802063a8:	2781                	sext.w	a5,a5
+    802063aa:	0006059b          	sext.w	a1,a2
+    802063ae:	00f5f363          	bgeu	a1,a5,802063b4 <rw_clus+0x110>
+    802063b2:	86b2                	mv	a3,a2
+    802063b4:	0006849b          	sext.w	s1,a3
         if (write) {
-    80206398:	f80c8ce3          	beqz	s9,80206330 <rw_clus+0xac>
+    802063b8:	f80c8ce3          	beqz	s9,80206350 <rw_clus+0xac>
             if ((bad = either_copyin(bp->data + (off % BSIZE), user, data, m)) != -1) {
-    8020639c:	05890513          	addi	a0,s2,88
-    802063a0:	1682                	slli	a3,a3,0x20
-    802063a2:	9281                	srli	a3,a3,0x20
-    802063a4:	865a                	mv	a2,s6
-    802063a6:	f8843583          	ld	a1,-120(s0)
-    802063aa:	953a                	add	a0,a0,a4
-    802063ac:	ffffc097          	auipc	ra,0xffffc
-    802063b0:	3f6080e7          	jalr	1014(ra) # 802027a2 <either_copyin>
-    802063b4:	f7a513e3          	bne	a0,s10,8020631a <rw_clus+0x96>
+    802063bc:	05890513          	addi	a0,s2,88
+    802063c0:	1682                	slli	a3,a3,0x20
+    802063c2:	9281                	srli	a3,a3,0x20
+    802063c4:	865a                	mv	a2,s6
+    802063c6:	f8843583          	ld	a1,-120(s0)
+    802063ca:	953a                	add	a0,a0,a4
+    802063cc:	ffffc097          	auipc	ra,0xffffc
+    802063d0:	3d6080e7          	jalr	982(ra) # 802027a2 <either_copyin>
+    802063d4:	f7a513e3          	bne	a0,s10,8020633a <rw_clus+0x96>
         brelse(bp);
-    802063b8:	854a                	mv	a0,s2
-    802063ba:	ffffe097          	auipc	ra,0xffffe
-    802063be:	b46080e7          	jalr	-1210(ra) # 80203f00 <brelse>
-    802063c2:	74a6                	ld	s1,104(sp)
-    802063c4:	7906                	ld	s2,96(sp)
-    802063c6:	7be2                	ld	s7,56(sp)
-    802063c8:	7d02                	ld	s10,32(sp)
-    802063ca:	6de2                	ld	s11,24(sp)
-}
-    802063cc:	8552                	mv	a0,s4
-    802063ce:	69e6                	ld	s3,88(sp)
-    802063d0:	6a46                	ld	s4,80(sp)
-    802063d2:	6aa6                	ld	s5,72(sp)
-    802063d4:	7ca2                	ld	s9,40(sp)
-    802063d6:	70e6                	ld	ra,120(sp)
-    802063d8:	7446                	ld	s0,112(sp)
-    802063da:	6b06                	ld	s6,64(sp)
-    802063dc:	7c42                	ld	s8,48(sp)
-    802063de:	6109                	addi	sp,sp,128
-    802063e0:	8082                	ret
+    802063d8:	854a                	mv	a0,s2
+    802063da:	ffffe097          	auipc	ra,0xffffe
+    802063de:	b26080e7          	jalr	-1242(ra) # 80203f00 <brelse>
     802063e2:	74a6                	ld	s1,104(sp)
     802063e4:	7906                	ld	s2,96(sp)
     802063e6:	7be2                	ld	s7,56(sp)
     802063e8:	7d02                	ld	s10,32(sp)
     802063ea:	6de2                	ld	s11,24(sp)
-    802063ec:	b7c5                	j	802063cc <rw_clus+0x148>
+}
+    802063ec:	8552                	mv	a0,s4
+    802063ee:	69e6                	ld	s3,88(sp)
+    802063f0:	6a46                	ld	s4,80(sp)
+    802063f2:	6aa6                	ld	s5,72(sp)
+    802063f4:	7ca2                	ld	s9,40(sp)
+    802063f6:	70e6                	ld	ra,120(sp)
+    802063f8:	7446                	ld	s0,112(sp)
+    802063fa:	6b06                	ld	s6,64(sp)
+    802063fc:	7c42                	ld	s8,48(sp)
+    802063fe:	6109                	addi	sp,sp,128
+    80206400:	8082                	ret
+    80206402:	74a6                	ld	s1,104(sp)
+    80206404:	7906                	ld	s2,96(sp)
+    80206406:	7be2                	ld	s7,56(sp)
+    80206408:	7d02                	ld	s10,32(sp)
+    8020640a:	6de2                	ld	s11,24(sp)
+    8020640c:	b7c5                	j	802063ec <rw_clus+0x148>
     for (tot = 0; tot < n; tot += m, off += m, data += m, sec++) {
-    802063ee:	8a62                	mv	s4,s8
-    802063f0:	bff1                	j	802063cc <rw_clus+0x148>
-    802063f2:	74a6                	ld	s1,104(sp)
-    802063f4:	7906                	ld	s2,96(sp)
-    802063f6:	7be2                	ld	s7,56(sp)
-    802063f8:	7d02                	ld	s10,32(sp)
-    802063fa:	6de2                	ld	s11,24(sp)
-    802063fc:	bfc1                	j	802063cc <rw_clus+0x148>
+    8020640e:	8a62                	mv	s4,s8
+    80206410:	bff1                	j	802063ec <rw_clus+0x148>
+    80206412:	74a6                	ld	s1,104(sp)
+    80206414:	7906                	ld	s2,96(sp)
+    80206416:	7be2                	ld	s7,56(sp)
+    80206418:	7d02                	ld	s10,32(sp)
+    8020641a:	6de2                	ld	s11,24(sp)
+    8020641c:	bfc1                	j	802063ec <rw_clus+0x148>
 
-00000000802063fe <eget>:
+000000008020641e <eget>:
 // by their whole path. But when parsing a path, we open all the directories through it, 
 // which forms a linked list from the final file to the root. Thus, we use the "parent" pointer 
 // to recognize whether an entry with the "name" as given is really the file we want in the right path.
 // Should never get root by eget, it's easy to understand.
 static struct dirent *eget(struct dirent *parent, char *name)
 {
-    802063fe:	7139                	addi	sp,sp,-64
-    80206400:	fc06                	sd	ra,56(sp)
-    80206402:	f822                	sd	s0,48(sp)
-    80206404:	f426                	sd	s1,40(sp)
-    80206406:	e852                	sd	s4,16(sp)
-    80206408:	e456                	sd	s5,8(sp)
-    8020640a:	0080                	addi	s0,sp,64
-    8020640c:	8a2a                	mv	s4,a0
-    8020640e:	8aae                	mv	s5,a1
+    8020641e:	7139                	addi	sp,sp,-64
+    80206420:	fc06                	sd	ra,56(sp)
+    80206422:	f822                	sd	s0,48(sp)
+    80206424:	f426                	sd	s1,40(sp)
+    80206426:	e852                	sd	s4,16(sp)
+    80206428:	e456                	sd	s5,8(sp)
+    8020642a:	0080                	addi	s0,sp,64
+    8020642c:	8a2a                	mv	s4,a0
+    8020642e:	8aae                	mv	s5,a1
     struct dirent *ep;
     acquire(&ecache.lock);
-    80206410:	00026517          	auipc	a0,0x26
-    80206414:	7a850513          	addi	a0,a0,1960 # 8022cbb8 <ecache>
-    80206418:	ffffa097          	auipc	ra,0xffffa
-    8020641c:	2d6080e7          	jalr	726(ra) # 802006ee <acquire>
+    80206430:	00026517          	auipc	a0,0x26
+    80206434:	78850513          	addi	a0,a0,1928 # 8022cbb8 <ecache>
+    80206438:	ffffa097          	auipc	ra,0xffffa
+    8020643c:	2b6080e7          	jalr	694(ra) # 802006ee <acquire>
     if (name) {
-    80206420:	080a8163          	beqz	s5,802064a2 <eget+0xa4>
+    80206440:	080a8163          	beqz	s5,802064c2 <eget+0xa4>
         for (ep = root.next; ep != &root; ep = ep->next) {          // LRU algo
-    80206424:	00026497          	auipc	s1,0x26
-    80206428:	7544b483          	ld	s1,1876(s1) # 8022cb78 <root+0x128>
-    8020642c:	00026797          	auipc	a5,0x26
-    80206430:	62478793          	addi	a5,a5,1572 # 8022ca50 <root>
-    80206434:	06f48763          	beq	s1,a5,802064a2 <eget+0xa4>
-    80206438:	f04a                	sd	s2,32(sp)
-    8020643a:	ec4e                	sd	s3,24(sp)
+    80206444:	00026497          	auipc	s1,0x26
+    80206448:	7344b483          	ld	s1,1844(s1) # 8022cb78 <root+0x128>
+    8020644c:	00026797          	auipc	a5,0x26
+    80206450:	60478793          	addi	a5,a5,1540 # 8022ca50 <root>
+    80206454:	06f48763          	beq	s1,a5,802064c2 <eget+0xa4>
+    80206458:	f04a                	sd	s2,32(sp)
+    8020645a:	ec4e                	sd	s3,24(sp)
             if (ep->valid == 1 && ep->parent == parent
-    8020643c:	4905                	li	s2,1
+    8020645c:	4905                	li	s2,1
         for (ep = root.next; ep != &root; ep = ep->next) {          // LRU algo
-    8020643e:	89be                	mv	s3,a5
-    80206440:	a029                	j	8020644a <eget+0x4c>
-    80206442:	1284b483          	ld	s1,296(s1)
-    80206446:	05348c63          	beq	s1,s3,8020649e <eget+0xa0>
+    8020645e:	89be                	mv	s3,a5
+    80206460:	a029                	j	8020646a <eget+0x4c>
+    80206462:	1284b483          	ld	s1,296(s1)
+    80206466:	05348c63          	beq	s1,s3,802064be <eget+0xa0>
             if (ep->valid == 1 && ep->parent == parent
-    8020644a:	11649783          	lh	a5,278(s1)
-    8020644e:	ff279ae3          	bne	a5,s2,80206442 <eget+0x44>
-    80206452:	1204b783          	ld	a5,288(s1)
-    80206456:	ff4796e3          	bne	a5,s4,80206442 <eget+0x44>
+    8020646a:	11649783          	lh	a5,278(s1)
+    8020646e:	ff279ae3          	bne	a5,s2,80206462 <eget+0x44>
+    80206472:	1204b783          	ld	a5,288(s1)
+    80206476:	ff4796e3          	bne	a5,s4,80206462 <eget+0x44>
                 && strncmp(ep->filename, name, FAT32_MAX_FILENAME) == 0) {
-    8020645a:	0ff00613          	li	a2,255
-    8020645e:	85d6                	mv	a1,s5
-    80206460:	8526                	mv	a0,s1
-    80206462:	ffffa097          	auipc	ra,0xffffa
-    80206466:	400080e7          	jalr	1024(ra) # 80200862 <strncmp>
-    8020646a:	fd61                	bnez	a0,80206442 <eget+0x44>
+    8020647a:	0ff00613          	li	a2,255
+    8020647e:	85d6                	mv	a1,s5
+    80206480:	8526                	mv	a0,s1
+    80206482:	ffffa097          	auipc	ra,0xffffa
+    80206486:	3e0080e7          	jalr	992(ra) # 80200862 <strncmp>
+    8020648a:	fd61                	bnez	a0,80206462 <eget+0x44>
                 if (ep->ref++ == 0) {
-    8020646c:	1184a783          	lw	a5,280(s1)
-    80206470:	0017871b          	addiw	a4,a5,1
-    80206474:	10e4ac23          	sw	a4,280(s1)
-    80206478:	eb81                	bnez	a5,80206488 <eget+0x8a>
+    8020648c:	1184a783          	lw	a5,280(s1)
+    80206490:	0017871b          	addiw	a4,a5,1
+    80206494:	10e4ac23          	sw	a4,280(s1)
+    80206498:	eb81                	bnez	a5,802064a8 <eget+0x8a>
                     ep->parent->ref++;
-    8020647a:	1204b703          	ld	a4,288(s1)
-    8020647e:	11872783          	lw	a5,280(a4)
-    80206482:	2785                	addiw	a5,a5,1
-    80206484:	10f72c23          	sw	a5,280(a4)
+    8020649a:	1204b703          	ld	a4,288(s1)
+    8020649e:	11872783          	lw	a5,280(a4)
+    802064a2:	2785                	addiw	a5,a5,1
+    802064a4:	10f72c23          	sw	a5,280(a4)
                 }
                 release(&ecache.lock);
-    80206488:	00026517          	auipc	a0,0x26
-    8020648c:	73050513          	addi	a0,a0,1840 # 8022cbb8 <ecache>
-    80206490:	ffffa097          	auipc	ra,0xffffa
-    80206494:	2b2080e7          	jalr	690(ra) # 80200742 <release>
+    802064a8:	00026517          	auipc	a0,0x26
+    802064ac:	71050513          	addi	a0,a0,1808 # 8022cbb8 <ecache>
+    802064b0:	ffffa097          	auipc	ra,0xffffa
+    802064b4:	292080e7          	jalr	658(ra) # 80200742 <release>
                 // edup(ep->parent);
                 return ep;
-    80206498:	7902                	ld	s2,32(sp)
-    8020649a:	69e2                	ld	s3,24(sp)
-    8020649c:	a0a5                	j	80206504 <eget+0x106>
-    8020649e:	7902                	ld	s2,32(sp)
-    802064a0:	69e2                	ld	s3,24(sp)
+    802064b8:	7902                	ld	s2,32(sp)
+    802064ba:	69e2                	ld	s3,24(sp)
+    802064bc:	a0a5                	j	80206524 <eget+0x106>
+    802064be:	7902                	ld	s2,32(sp)
+    802064c0:	69e2                	ld	s3,24(sp)
             }
         }
     }
     for (ep = root.prev; ep != &root; ep = ep->prev) {              // LRU algo
-    802064a2:	00026497          	auipc	s1,0x26
-    802064a6:	6de4b483          	ld	s1,1758(s1) # 8022cb80 <root+0x130>
-    802064aa:	00026797          	auipc	a5,0x26
-    802064ae:	5a678793          	addi	a5,a5,1446 # 8022ca50 <root>
-    802064b2:	00f48a63          	beq	s1,a5,802064c6 <eget+0xc8>
-    802064b6:	873e                	mv	a4,a5
+    802064c2:	00026497          	auipc	s1,0x26
+    802064c6:	6be4b483          	ld	s1,1726(s1) # 8022cb80 <root+0x130>
+    802064ca:	00026797          	auipc	a5,0x26
+    802064ce:	58678793          	addi	a5,a5,1414 # 8022ca50 <root>
+    802064d2:	00f48a63          	beq	s1,a5,802064e6 <eget+0xc8>
+    802064d6:	873e                	mv	a4,a5
         if (ep->ref == 0) {
-    802064b8:	1184a783          	lw	a5,280(s1)
-    802064bc:	cf99                	beqz	a5,802064da <eget+0xdc>
+    802064d8:	1184a783          	lw	a5,280(s1)
+    802064dc:	cf99                	beqz	a5,802064fa <eget+0xdc>
     for (ep = root.prev; ep != &root; ep = ep->prev) {              // LRU algo
-    802064be:	1304b483          	ld	s1,304(s1)
-    802064c2:	fee49be3          	bne	s1,a4,802064b8 <eget+0xba>
-    802064c6:	f04a                	sd	s2,32(sp)
-    802064c8:	ec4e                	sd	s3,24(sp)
+    802064de:	1304b483          	ld	s1,304(s1)
+    802064e2:	fee49be3          	bne	s1,a4,802064d8 <eget+0xba>
+    802064e6:	f04a                	sd	s2,32(sp)
+    802064e8:	ec4e                	sd	s3,24(sp)
             ep->dirty = 0;
             release(&ecache.lock);
             return ep;
         }
     }
     panic("eget: insufficient ecache");
-    802064ca:	00004517          	auipc	a0,0x4
-    802064ce:	79e50513          	addi	a0,a0,1950 # 8020ac68 <etext+0xc68>
-    802064d2:	ffffa097          	auipc	ra,0xffffa
-    802064d6:	c72080e7          	jalr	-910(ra) # 80200144 <panic>
+    802064ea:	00004517          	auipc	a0,0x4
+    802064ee:	77e50513          	addi	a0,a0,1918 # 8020ac68 <etext+0xc68>
+    802064f2:	ffffa097          	auipc	ra,0xffffa
+    802064f6:	c52080e7          	jalr	-942(ra) # 80200144 <panic>
             ep->ref = 1;
-    802064da:	4785                	li	a5,1
-    802064dc:	10f4ac23          	sw	a5,280(s1)
+    802064fa:	4785                	li	a5,1
+    802064fc:	10f4ac23          	sw	a5,280(s1)
             ep->dev = parent->dev;
-    802064e0:	114a4783          	lbu	a5,276(s4)
-    802064e4:	10f48a23          	sb	a5,276(s1)
+    80206500:	114a4783          	lbu	a5,276(s4)
+    80206504:	10f48a23          	sb	a5,276(s1)
             ep->off = 0;
-    802064e8:	1004ae23          	sw	zero,284(s1)
+    80206508:	1004ae23          	sw	zero,284(s1)
             ep->valid = 0;
-    802064ec:	10049b23          	sh	zero,278(s1)
+    8020650c:	10049b23          	sh	zero,278(s1)
             ep->dirty = 0;
-    802064f0:	10048aa3          	sb	zero,277(s1)
+    80206510:	10048aa3          	sb	zero,277(s1)
             release(&ecache.lock);
-    802064f4:	00026517          	auipc	a0,0x26
-    802064f8:	6c450513          	addi	a0,a0,1732 # 8022cbb8 <ecache>
-    802064fc:	ffffa097          	auipc	ra,0xffffa
-    80206500:	246080e7          	jalr	582(ra) # 80200742 <release>
+    80206514:	00026517          	auipc	a0,0x26
+    80206518:	6a450513          	addi	a0,a0,1700 # 8022cbb8 <ecache>
+    8020651c:	ffffa097          	auipc	ra,0xffffa
+    80206520:	226080e7          	jalr	550(ra) # 80200742 <release>
     return 0;
 }
-    80206504:	8526                	mv	a0,s1
-    80206506:	70e2                	ld	ra,56(sp)
-    80206508:	7442                	ld	s0,48(sp)
-    8020650a:	74a2                	ld	s1,40(sp)
-    8020650c:	6a42                	ld	s4,16(sp)
-    8020650e:	6aa2                	ld	s5,8(sp)
-    80206510:	6121                	addi	sp,sp,64
-    80206512:	8082                	ret
+    80206524:	8526                	mv	a0,s1
+    80206526:	70e2                	ld	ra,56(sp)
+    80206528:	7442                	ld	s0,48(sp)
+    8020652a:	74a2                	ld	s1,40(sp)
+    8020652c:	6a42                	ld	s4,16(sp)
+    8020652e:	6aa2                	ld	s5,8(sp)
+    80206530:	6121                	addi	sp,sp,64
+    80206532:	8082                	ret
 
-0000000080206514 <read_entry_name>:
+0000000080206534 <read_entry_name>:
  * @param   buffer      pointer to the array that stores the name
  * @param   raw_entry   pointer to the entry in a sector buffer
  * @param   islong      if non-zero, read as l-n-e, otherwise s-n-e.
  */
 static void read_entry_name(char *buffer, union dentry *d)
 {
-    80206514:	7139                	addi	sp,sp,-64
-    80206516:	fc06                	sd	ra,56(sp)
-    80206518:	f822                	sd	s0,48(sp)
-    8020651a:	f426                	sd	s1,40(sp)
-    8020651c:	f04a                	sd	s2,32(sp)
-    8020651e:	0080                	addi	s0,sp,64
-    80206520:	84aa                	mv	s1,a0
-    80206522:	892e                	mv	s2,a1
+    80206534:	7139                	addi	sp,sp,-64
+    80206536:	fc06                	sd	ra,56(sp)
+    80206538:	f822                	sd	s0,48(sp)
+    8020653a:	f426                	sd	s1,40(sp)
+    8020653c:	f04a                	sd	s2,32(sp)
+    8020653e:	0080                	addi	s0,sp,64
+    80206540:	84aa                	mv	s1,a0
+    80206542:	892e                	mv	s2,a1
     if (d->lne.attr == ATTR_LONG_NAME) {                       // long entry branch
-    80206524:	00b5c703          	lbu	a4,11(a1)
-    80206528:	47bd                	li	a5,15
-    8020652a:	08f70463          	beq	a4,a5,802065b2 <read_entry_name+0x9e>
+    80206544:	00b5c703          	lbu	a4,11(a1)
+    80206548:	47bd                	li	a5,15
+    8020654a:	08f70463          	beq	a4,a5,802065d2 <read_entry_name+0x9e>
         snstr(buffer, d->lne.name2, NELEM(d->lne.name2));
         buffer += NELEM(d->lne.name2);
         snstr(buffer, d->lne.name3, NELEM(d->lne.name3));
     } else {
         // assert: only "." and ".." will enter this branch
         memset(buffer, 0, CHAR_SHORT_NAME + 2); // plus '.' and '\0'
-    8020652e:	4635                	li	a2,13
-    80206530:	4581                	li	a1,0
-    80206532:	ffffa097          	auipc	ra,0xffffa
-    80206536:	258080e7          	jalr	600(ra) # 8020078a <memset>
+    8020654e:	4635                	li	a2,13
+    80206550:	4581                	li	a1,0
+    80206552:	ffffa097          	auipc	ra,0xffffa
+    80206556:	238080e7          	jalr	568(ra) # 8020078a <memset>
         int i;
         for (i = 0; d->sne.name[i] != ' ' && i < 8; i++) {
-    8020653a:	00094703          	lbu	a4,0(s2)
-    8020653e:	02000793          	li	a5,32
-    80206542:	0af70d63          	beq	a4,a5,802065fc <read_entry_name+0xe8>
-    80206546:	4785                	li	a5,1
-    80206548:	02000613          	li	a2,32
-    8020654c:	45a5                	li	a1,9
+    8020655a:	00094703          	lbu	a4,0(s2)
+    8020655e:	02000793          	li	a5,32
+    80206562:	0af70d63          	beq	a4,a5,8020661c <read_entry_name+0xe8>
+    80206566:	4785                	li	a5,1
+    80206568:	02000613          	li	a2,32
+    8020656c:	45a5                	li	a1,9
             buffer[i] = d->sne.name[i];
-    8020654e:	00f486b3          	add	a3,s1,a5
-    80206552:	fee68fa3          	sb	a4,-1(a3) # 1fff <_entry-0x801fe001>
+    8020656e:	00f486b3          	add	a3,s1,a5
+    80206572:	fee68fa3          	sb	a4,-1(a3) # 1fff <_entry-0x801fe001>
         for (i = 0; d->sne.name[i] != ' ' && i < 8; i++) {
-    80206556:	0007869b          	sext.w	a3,a5
-    8020655a:	00f90733          	add	a4,s2,a5
-    8020655e:	00074703          	lbu	a4,0(a4)
-    80206562:	00c70563          	beq	a4,a2,8020656c <read_entry_name+0x58>
-    80206566:	0785                	addi	a5,a5,1
-    80206568:	feb793e3          	bne	a5,a1,8020654e <read_entry_name+0x3a>
+    80206576:	0007869b          	sext.w	a3,a5
+    8020657a:	00f90733          	add	a4,s2,a5
+    8020657e:	00074703          	lbu	a4,0(a4)
+    80206582:	00c70563          	beq	a4,a2,8020658c <read_entry_name+0x58>
+    80206586:	0785                	addi	a5,a5,1
+    80206588:	feb793e3          	bne	a5,a1,8020656e <read_entry_name+0x3a>
         }
         if (d->sne.name[8] != ' ') {
-    8020656c:	00894703          	lbu	a4,8(s2)
-    80206570:	02000793          	li	a5,32
-    80206574:	00f70963          	beq	a4,a5,80206586 <read_entry_name+0x72>
+    8020658c:	00894703          	lbu	a4,8(s2)
+    80206590:	02000793          	li	a5,32
+    80206594:	00f70963          	beq	a4,a5,802065a6 <read_entry_name+0x72>
             buffer[i++] = '.';
-    80206578:	00d487b3          	add	a5,s1,a3
-    8020657c:	02e00713          	li	a4,46
-    80206580:	00e78023          	sb	a4,0(a5)
-    80206584:	2685                	addiw	a3,a3,1
+    80206598:	00d487b3          	add	a5,s1,a3
+    8020659c:	02e00713          	li	a4,46
+    802065a0:	00e78023          	sb	a4,0(a5)
+    802065a4:	2685                	addiw	a3,a3,1
         }
         for (int j = 8; j < CHAR_SHORT_NAME; j++, i++) {
-    80206586:	00890793          	addi	a5,s2,8
-    8020658a:	94b6                	add	s1,s1,a3
-    8020658c:	092d                	addi	s2,s2,11
+    802065a6:	00890793          	addi	a5,s2,8
+    802065aa:	94b6                	add	s1,s1,a3
+    802065ac:	092d                	addi	s2,s2,11
             if (d->sne.name[j] == ' ') { break; }
-    8020658e:	02000693          	li	a3,32
-    80206592:	0007c703          	lbu	a4,0(a5)
-    80206596:	00d70863          	beq	a4,a3,802065a6 <read_entry_name+0x92>
+    802065ae:	02000693          	li	a3,32
+    802065b2:	0007c703          	lbu	a4,0(a5)
+    802065b6:	00d70863          	beq	a4,a3,802065c6 <read_entry_name+0x92>
             buffer[i] = d->sne.name[j];
-    8020659a:	00e48023          	sb	a4,0(s1)
+    802065ba:	00e48023          	sb	a4,0(s1)
         for (int j = 8; j < CHAR_SHORT_NAME; j++, i++) {
-    8020659e:	0785                	addi	a5,a5,1
-    802065a0:	0485                	addi	s1,s1,1
-    802065a2:	ff2798e3          	bne	a5,s2,80206592 <read_entry_name+0x7e>
+    802065be:	0785                	addi	a5,a5,1
+    802065c0:	0485                	addi	s1,s1,1
+    802065c2:	ff2798e3          	bne	a5,s2,802065b2 <read_entry_name+0x7e>
         }
     }
 }
-    802065a6:	70e2                	ld	ra,56(sp)
-    802065a8:	7442                	ld	s0,48(sp)
-    802065aa:	74a2                	ld	s1,40(sp)
-    802065ac:	7902                	ld	s2,32(sp)
-    802065ae:	6121                	addi	sp,sp,64
-    802065b0:	8082                	ret
-    802065b2:	ec4e                	sd	s3,24(sp)
+    802065c6:	70e2                	ld	ra,56(sp)
+    802065c8:	7442                	ld	s0,48(sp)
+    802065ca:	74a2                	ld	s1,40(sp)
+    802065cc:	7902                	ld	s2,32(sp)
+    802065ce:	6121                	addi	sp,sp,64
+    802065d0:	8082                	ret
+    802065d2:	ec4e                	sd	s3,24(sp)
         memmove(temp, d->lne.name1, sizeof(temp));
-    802065b4:	4629                	li	a2,10
-    802065b6:	0585                	addi	a1,a1,1
-    802065b8:	fc040993          	addi	s3,s0,-64
-    802065bc:	854e                	mv	a0,s3
-    802065be:	ffffa097          	auipc	ra,0xffffa
-    802065c2:	228080e7          	jalr	552(ra) # 802007e6 <memmove>
-        snstr(buffer, temp, NELEM(d->lne.name1));
-    802065c6:	4615                	li	a2,5
-    802065c8:	85ce                	mv	a1,s3
-    802065ca:	8526                	mv	a0,s1
-    802065cc:	ffffa097          	auipc	ra,0xffffa
-    802065d0:	396080e7          	jalr	918(ra) # 80200962 <snstr>
-        snstr(buffer, d->lne.name2, NELEM(d->lne.name2));
-    802065d4:	4619                	li	a2,6
-    802065d6:	00e90593          	addi	a1,s2,14
-    802065da:	00548513          	addi	a0,s1,5
+    802065d4:	4629                	li	a2,10
+    802065d6:	0585                	addi	a1,a1,1
+    802065d8:	fc040993          	addi	s3,s0,-64
+    802065dc:	854e                	mv	a0,s3
     802065de:	ffffa097          	auipc	ra,0xffffa
-    802065e2:	384080e7          	jalr	900(ra) # 80200962 <snstr>
+    802065e2:	208080e7          	jalr	520(ra) # 802007e6 <memmove>
+        snstr(buffer, temp, NELEM(d->lne.name1));
+    802065e6:	4615                	li	a2,5
+    802065e8:	85ce                	mv	a1,s3
+    802065ea:	8526                	mv	a0,s1
+    802065ec:	ffffa097          	auipc	ra,0xffffa
+    802065f0:	376080e7          	jalr	886(ra) # 80200962 <snstr>
+        snstr(buffer, d->lne.name2, NELEM(d->lne.name2));
+    802065f4:	4619                	li	a2,6
+    802065f6:	00e90593          	addi	a1,s2,14
+    802065fa:	00548513          	addi	a0,s1,5
+    802065fe:	ffffa097          	auipc	ra,0xffffa
+    80206602:	364080e7          	jalr	868(ra) # 80200962 <snstr>
         snstr(buffer, d->lne.name3, NELEM(d->lne.name3));
-    802065e6:	4609                	li	a2,2
-    802065e8:	01c90593          	addi	a1,s2,28
-    802065ec:	00b48513          	addi	a0,s1,11
-    802065f0:	ffffa097          	auipc	ra,0xffffa
-    802065f4:	372080e7          	jalr	882(ra) # 80200962 <snstr>
-    802065f8:	69e2                	ld	s3,24(sp)
-    802065fa:	b775                	j	802065a6 <read_entry_name+0x92>
+    80206606:	4609                	li	a2,2
+    80206608:	01c90593          	addi	a1,s2,28
+    8020660c:	00b48513          	addi	a0,s1,11
+    80206610:	ffffa097          	auipc	ra,0xffffa
+    80206614:	352080e7          	jalr	850(ra) # 80200962 <snstr>
+    80206618:	69e2                	ld	s3,24(sp)
+    8020661a:	b775                	j	802065c6 <read_entry_name+0x92>
         for (i = 0; d->sne.name[i] != ' ' && i < 8; i++) {
-    802065fc:	4681                	li	a3,0
-    802065fe:	b7bd                	j	8020656c <read_entry_name+0x58>
+    8020661c:	4681                	li	a3,0
+    8020661e:	b7bd                	j	8020658c <read_entry_name+0x58>
 
-0000000080206600 <fat32_init>:
+0000000080206620 <fat32_init>:
 {
-    80206600:	7139                	addi	sp,sp,-64
-    80206602:	fc06                	sd	ra,56(sp)
-    80206604:	f822                	sd	s0,48(sp)
-    80206606:	f426                	sd	s1,40(sp)
-    80206608:	f04a                	sd	s2,32(sp)
-    8020660a:	ec4e                	sd	s3,24(sp)
-    8020660c:	e852                	sd	s4,16(sp)
-    8020660e:	e456                	sd	s5,8(sp)
-    80206610:	0080                	addi	s0,sp,64
+    80206620:	7139                	addi	sp,sp,-64
+    80206622:	fc06                	sd	ra,56(sp)
+    80206624:	f822                	sd	s0,48(sp)
+    80206626:	f426                	sd	s1,40(sp)
+    80206628:	f04a                	sd	s2,32(sp)
+    8020662a:	ec4e                	sd	s3,24(sp)
+    8020662c:	e852                	sd	s4,16(sp)
+    8020662e:	e456                	sd	s5,8(sp)
+    80206630:	0080                	addi	s0,sp,64
     struct buf *b = bread(0, 0);
-    80206612:	4581                	li	a1,0
-    80206614:	4501                	li	a0,0
-    80206616:	ffffd097          	auipc	ra,0xffffd
-    8020661a:	7be080e7          	jalr	1982(ra) # 80203dd4 <bread>
-    8020661e:	892a                	mv	s2,a0
+    80206632:	4581                	li	a1,0
+    80206634:	4501                	li	a0,0
+    80206636:	ffffd097          	auipc	ra,0xffffd
+    8020663a:	79e080e7          	jalr	1950(ra) # 80203dd4 <bread>
+    8020663e:	892a                	mv	s2,a0
     if (strncmp((char const*)(b->data + 82), "FAT32", 5))
-    80206620:	4615                	li	a2,5
-    80206622:	00004597          	auipc	a1,0x4
-    80206626:	66658593          	addi	a1,a1,1638 # 8020ac88 <etext+0xc88>
-    8020662a:	0aa50513          	addi	a0,a0,170
-    8020662e:	ffffa097          	auipc	ra,0xffffa
-    80206632:	234080e7          	jalr	564(ra) # 80200862 <strncmp>
-    80206636:	16051863          	bnez	a0,802067a6 <fat32_init+0x1a6>
+    80206640:	4615                	li	a2,5
+    80206642:	00004597          	auipc	a1,0x4
+    80206646:	64658593          	addi	a1,a1,1606 # 8020ac88 <etext+0xc88>
+    8020664a:	0aa50513          	addi	a0,a0,170
+    8020664e:	ffffa097          	auipc	ra,0xffffa
+    80206652:	214080e7          	jalr	532(ra) # 80200862 <strncmp>
+    80206656:	16051863          	bnez	a0,802067c6 <fat32_init+0x1a6>
     memmove(&fat.bpb.byts_per_sec, b->data + 11, 2);            // avoid misaligned load on k210
-    8020663a:	00026497          	auipc	s1,0x26
-    8020663e:	3ee48493          	addi	s1,s1,1006 # 8022ca28 <fat>
-    80206642:	4609                	li	a2,2
-    80206644:	06390593          	addi	a1,s2,99
-    80206648:	00026517          	auipc	a0,0x26
-    8020664c:	3f050513          	addi	a0,a0,1008 # 8022ca38 <fat+0x10>
-    80206650:	ffffa097          	auipc	ra,0xffffa
-    80206654:	196080e7          	jalr	406(ra) # 802007e6 <memmove>
+    8020665a:	00026497          	auipc	s1,0x26
+    8020665e:	3ce48493          	addi	s1,s1,974 # 8022ca28 <fat>
+    80206662:	4609                	li	a2,2
+    80206664:	06390593          	addi	a1,s2,99
+    80206668:	00026517          	auipc	a0,0x26
+    8020666c:	3d050513          	addi	a0,a0,976 # 8022ca38 <fat+0x10>
+    80206670:	ffffa097          	auipc	ra,0xffffa
+    80206674:	176080e7          	jalr	374(ra) # 802007e6 <memmove>
     fat.bpb.sec_per_clus = *(b->data + 13);
-    80206658:	06594683          	lbu	a3,101(s2)
-    8020665c:	00d48923          	sb	a3,18(s1)
+    80206678:	06594683          	lbu	a3,101(s2)
+    8020667c:	00d48923          	sb	a3,18(s1)
     fat.bpb.rsvd_sec_cnt = *(uint16 *)(b->data + 14);
-    80206660:	06695603          	lhu	a2,102(s2)
-    80206664:	00c49a23          	sh	a2,20(s1)
+    80206680:	06695603          	lhu	a2,102(s2)
+    80206684:	00c49a23          	sh	a2,20(s1)
     fat.bpb.fat_cnt = *(b->data + 16);
-    80206668:	06894703          	lbu	a4,104(s2)
-    8020666c:	00e48b23          	sb	a4,22(s1)
+    80206688:	06894703          	lbu	a4,104(s2)
+    8020668c:	00e48b23          	sb	a4,22(s1)
     fat.bpb.hidd_sec = *(uint32 *)(b->data + 28);
-    80206670:	07492783          	lw	a5,116(s2)
-    80206674:	cc9c                	sw	a5,24(s1)
+    80206690:	07492783          	lw	a5,116(s2)
+    80206694:	cc9c                	sw	a5,24(s1)
     fat.bpb.tot_sec = *(uint32 *)(b->data + 32);
-    80206676:	07892783          	lw	a5,120(s2)
-    8020667a:	ccdc                	sw	a5,28(s1)
+    80206696:	07892783          	lw	a5,120(s2)
+    8020669a:	ccdc                	sw	a5,28(s1)
     fat.bpb.fat_sz = *(uint32 *)(b->data + 36);
-    8020667c:	07c92583          	lw	a1,124(s2)
-    80206680:	d08c                	sw	a1,32(s1)
+    8020669c:	07c92583          	lw	a1,124(s2)
+    802066a0:	d08c                	sw	a1,32(s1)
     fat.bpb.root_clus = *(uint32 *)(b->data + 44);
-    80206682:	08492503          	lw	a0,132(s2)
-    80206686:	d0c8                	sw	a0,36(s1)
+    802066a2:	08492503          	lw	a0,132(s2)
+    802066a6:	d0c8                	sw	a0,36(s1)
     fat.first_data_sec = fat.bpb.rsvd_sec_cnt + fat.bpb.fat_cnt * fat.bpb.fat_sz;
-    80206688:	02b7073b          	mulw	a4,a4,a1
-    8020668c:	9f31                	addw	a4,a4,a2
-    8020668e:	c098                	sw	a4,0(s1)
+    802066a8:	02b7073b          	mulw	a4,a4,a1
+    802066ac:	9f31                	addw	a4,a4,a2
+    802066ae:	c098                	sw	a4,0(s1)
     fat.data_sec_cnt = fat.bpb.tot_sec - fat.first_data_sec;
-    80206690:	9f99                	subw	a5,a5,a4
-    80206692:	c0dc                	sw	a5,4(s1)
+    802066b0:	9f99                	subw	a5,a5,a4
+    802066b2:	c0dc                	sw	a5,4(s1)
     fat.data_clus_cnt = fat.data_sec_cnt / fat.bpb.sec_per_clus;
-    80206694:	02d7d7bb          	divuw	a5,a5,a3
-    80206698:	c49c                	sw	a5,8(s1)
+    802066b4:	02d7d7bb          	divuw	a5,a5,a3
+    802066b8:	c49c                	sw	a5,8(s1)
     fat.byts_per_clus = fat.bpb.sec_per_clus * fat.bpb.byts_per_sec;
-    8020669a:	0104d783          	lhu	a5,16(s1)
-    8020669e:	02d787bb          	mulw	a5,a5,a3
-    802066a2:	c4dc                	sw	a5,12(s1)
+    802066ba:	0104d783          	lhu	a5,16(s1)
+    802066be:	02d787bb          	mulw	a5,a5,a3
+    802066c2:	c4dc                	sw	a5,12(s1)
     brelse(b);
-    802066a4:	854a                	mv	a0,s2
-    802066a6:	ffffe097          	auipc	ra,0xffffe
-    802066aa:	85a080e7          	jalr	-1958(ra) # 80203f00 <brelse>
+    802066c4:	854a                	mv	a0,s2
+    802066c6:	ffffe097          	auipc	ra,0xffffe
+    802066ca:	83a080e7          	jalr	-1990(ra) # 80203f00 <brelse>
     if (BSIZE != fat.bpb.byts_per_sec) 
-    802066ae:	0104d703          	lhu	a4,16(s1)
-    802066b2:	20000793          	li	a5,512
-    802066b6:	10f71063          	bne	a4,a5,802067b6 <fat32_init+0x1b6>
+    802066ce:	0104d703          	lhu	a4,16(s1)
+    802066d2:	20000793          	li	a5,512
+    802066d6:	10f71063          	bne	a4,a5,802067d6 <fat32_init+0x1b6>
     initlock(&ecache.lock, "ecache");
-    802066ba:	00004597          	auipc	a1,0x4
-    802066be:	60658593          	addi	a1,a1,1542 # 8020acc0 <etext+0xcc0>
-    802066c2:	00026517          	auipc	a0,0x26
-    802066c6:	4f650513          	addi	a0,a0,1270 # 8022cbb8 <ecache>
-    802066ca:	ffffa097          	auipc	ra,0xffffa
-    802066ce:	fe0080e7          	jalr	-32(ra) # 802006aa <initlock>
-    memset(&root, 0, sizeof(root));
-    802066d2:	00026497          	auipc	s1,0x26
-    802066d6:	35648493          	addi	s1,s1,854 # 8022ca28 <fat>
-    802066da:	00026917          	auipc	s2,0x26
-    802066de:	37690913          	addi	s2,s2,886 # 8022ca50 <root>
-    802066e2:	16800613          	li	a2,360
-    802066e6:	4581                	li	a1,0
-    802066e8:	854a                	mv	a0,s2
+    802066da:	00004597          	auipc	a1,0x4
+    802066de:	5e658593          	addi	a1,a1,1510 # 8020acc0 <etext+0xcc0>
+    802066e2:	00026517          	auipc	a0,0x26
+    802066e6:	4d650513          	addi	a0,a0,1238 # 8022cbb8 <ecache>
     802066ea:	ffffa097          	auipc	ra,0xffffa
-    802066ee:	0a0080e7          	jalr	160(ra) # 8020078a <memset>
+    802066ee:	fc0080e7          	jalr	-64(ra) # 802006aa <initlock>
+    memset(&root, 0, sizeof(root));
+    802066f2:	00026497          	auipc	s1,0x26
+    802066f6:	33648493          	addi	s1,s1,822 # 8022ca28 <fat>
+    802066fa:	00026917          	auipc	s2,0x26
+    802066fe:	35690913          	addi	s2,s2,854 # 8022ca50 <root>
+    80206702:	16800613          	li	a2,360
+    80206706:	4581                	li	a1,0
+    80206708:	854a                	mv	a0,s2
+    8020670a:	ffffa097          	auipc	ra,0xffffa
+    8020670e:	080080e7          	jalr	128(ra) # 8020078a <memset>
     initsleeplock(&root.lock, "entry");
-    802066f2:	00004597          	auipc	a1,0x4
-    802066f6:	5d658593          	addi	a1,a1,1494 # 8020acc8 <etext+0xcc8>
-    802066fa:	00026517          	auipc	a0,0x26
-    802066fe:	48e50513          	addi	a0,a0,1166 # 8022cb88 <root+0x138>
-    80206702:	ffffe097          	auipc	ra,0xffffe
-    80206706:	912080e7          	jalr	-1774(ra) # 80204014 <initsleeplock>
+    80206712:	00004597          	auipc	a1,0x4
+    80206716:	5b658593          	addi	a1,a1,1462 # 8020acc8 <etext+0xcc8>
+    8020671a:	00026517          	auipc	a0,0x26
+    8020671e:	46e50513          	addi	a0,a0,1134 # 8022cb88 <root+0x138>
+    80206722:	ffffe097          	auipc	ra,0xffffe
+    80206726:	8f2080e7          	jalr	-1806(ra) # 80204014 <initsleeplock>
     root.attribute = (ATTR_DIRECTORY | ATTR_SYSTEM);
-    8020670a:	47d1                	li	a5,20
-    8020670c:	12f48423          	sb	a5,296(s1)
+    8020672a:	47d1                	li	a5,20
+    8020672c:	12f48423          	sb	a5,296(s1)
     root.first_clus = root.cur_clus = fat.bpb.root_clus;
-    80206710:	50dc                	lw	a5,36(s1)
-    80206712:	12f4aa23          	sw	a5,308(s1)
-    80206716:	12f4a623          	sw	a5,300(s1)
+    80206730:	50dc                	lw	a5,36(s1)
+    80206732:	12f4aa23          	sw	a5,308(s1)
+    80206736:	12f4a623          	sw	a5,300(s1)
     root.valid = 1;
-    8020671a:	4785                	li	a5,1
-    8020671c:	12f49f23          	sh	a5,318(s1)
+    8020673a:	4785                	li	a5,1
+    8020673c:	12f49f23          	sh	a5,318(s1)
     root.prev = &root;
-    80206720:	1524bc23          	sd	s2,344(s1)
+    80206740:	1524bc23          	sd	s2,344(s1)
     root.next = &root;
-    80206724:	1524b823          	sd	s2,336(s1)
+    80206744:	1524b823          	sd	s2,336(s1)
     for(struct dirent *de = ecache.entries; de < ecache.entries + ENTRY_CACHE_NUM; de++) {
-    80206728:	00026497          	auipc	s1,0x26
-    8020672c:	4a848493          	addi	s1,s1,1192 # 8022cbd0 <ecache+0x18>
+    80206748:	00026497          	auipc	s1,0x26
+    8020674c:	48848493          	addi	s1,s1,1160 # 8022cbd0 <ecache+0x18>
         de->next = root.next;
-    80206730:	00026917          	auipc	s2,0x26
-    80206734:	2f890913          	addi	s2,s2,760 # 8022ca28 <fat>
+    80206750:	00026917          	auipc	s2,0x26
+    80206754:	2d890913          	addi	s2,s2,728 # 8022ca28 <fat>
         de->prev = &root;
-    80206738:	00026a97          	auipc	s5,0x26
-    8020673c:	318a8a93          	addi	s5,s5,792 # 8022ca50 <root>
+    80206758:	00026a97          	auipc	s5,0x26
+    8020675c:	2f8a8a93          	addi	s5,s5,760 # 8022ca50 <root>
         initsleeplock(&de->lock, "entry");
-    80206740:	00004a17          	auipc	s4,0x4
-    80206744:	588a0a13          	addi	s4,s4,1416 # 8020acc8 <etext+0xcc8>
+    80206760:	00004a17          	auipc	s4,0x4
+    80206764:	568a0a13          	addi	s4,s4,1384 # 8020acc8 <etext+0xcc8>
     for(struct dirent *de = ecache.entries; de < ecache.entries + ENTRY_CACHE_NUM; de++) {
-    80206748:	0002b997          	auipc	s3,0x2b
-    8020674c:	ad898993          	addi	s3,s3,-1320 # 80231220 <cons>
+    80206768:	0002b997          	auipc	s3,0x2b
+    8020676c:	ab898993          	addi	s3,s3,-1352 # 80231220 <cons>
         de->dev = 0;
-    80206750:	10048a23          	sb	zero,276(s1)
+    80206770:	10048a23          	sb	zero,276(s1)
         de->valid = 0;
-    80206754:	10049b23          	sh	zero,278(s1)
+    80206774:	10049b23          	sh	zero,278(s1)
         de->ref = 0;
-    80206758:	1004ac23          	sw	zero,280(s1)
+    80206778:	1004ac23          	sw	zero,280(s1)
         de->dirty = 0;
-    8020675c:	10048aa3          	sb	zero,277(s1)
+    8020677c:	10048aa3          	sb	zero,277(s1)
         de->parent = 0;
-    80206760:	1204b023          	sd	zero,288(s1)
+    80206780:	1204b023          	sd	zero,288(s1)
         de->next = root.next;
-    80206764:	15093783          	ld	a5,336(s2)
-    80206768:	12f4b423          	sd	a5,296(s1)
+    80206784:	15093783          	ld	a5,336(s2)
+    80206788:	12f4b423          	sd	a5,296(s1)
         de->prev = &root;
-    8020676c:	1354b823          	sd	s5,304(s1)
+    8020678c:	1354b823          	sd	s5,304(s1)
         initsleeplock(&de->lock, "entry");
-    80206770:	85d2                	mv	a1,s4
-    80206772:	13848513          	addi	a0,s1,312
-    80206776:	ffffe097          	auipc	ra,0xffffe
-    8020677a:	89e080e7          	jalr	-1890(ra) # 80204014 <initsleeplock>
+    80206790:	85d2                	mv	a1,s4
+    80206792:	13848513          	addi	a0,s1,312
+    80206796:	ffffe097          	auipc	ra,0xffffe
+    8020679a:	87e080e7          	jalr	-1922(ra) # 80204014 <initsleeplock>
         root.next->prev = de;
-    8020677e:	15093783          	ld	a5,336(s2)
-    80206782:	1297b823          	sd	s1,304(a5)
+    8020679e:	15093783          	ld	a5,336(s2)
+    802067a2:	1297b823          	sd	s1,304(a5)
         root.next = de;
-    80206786:	14993823          	sd	s1,336(s2)
+    802067a6:	14993823          	sd	s1,336(s2)
     for(struct dirent *de = ecache.entries; de < ecache.entries + ENTRY_CACHE_NUM; de++) {
-    8020678a:	16848493          	addi	s1,s1,360
-    8020678e:	fd3491e3          	bne	s1,s3,80206750 <fat32_init+0x150>
+    802067aa:	16848493          	addi	s1,s1,360
+    802067ae:	fd3491e3          	bne	s1,s3,80206770 <fat32_init+0x150>
 }
-    80206792:	4501                	li	a0,0
-    80206794:	70e2                	ld	ra,56(sp)
-    80206796:	7442                	ld	s0,48(sp)
-    80206798:	74a2                	ld	s1,40(sp)
-    8020679a:	7902                	ld	s2,32(sp)
-    8020679c:	69e2                	ld	s3,24(sp)
-    8020679e:	6a42                	ld	s4,16(sp)
-    802067a0:	6aa2                	ld	s5,8(sp)
-    802067a2:	6121                	addi	sp,sp,64
-    802067a4:	8082                	ret
+    802067b2:	4501                	li	a0,0
+    802067b4:	70e2                	ld	ra,56(sp)
+    802067b6:	7442                	ld	s0,48(sp)
+    802067b8:	74a2                	ld	s1,40(sp)
+    802067ba:	7902                	ld	s2,32(sp)
+    802067bc:	69e2                	ld	s3,24(sp)
+    802067be:	6a42                	ld	s4,16(sp)
+    802067c0:	6aa2                	ld	s5,8(sp)
+    802067c2:	6121                	addi	sp,sp,64
+    802067c4:	8082                	ret
         panic("not FAT32 volume");
-    802067a6:	00004517          	auipc	a0,0x4
-    802067aa:	4ea50513          	addi	a0,a0,1258 # 8020ac90 <etext+0xc90>
-    802067ae:	ffffa097          	auipc	ra,0xffffa
-    802067b2:	996080e7          	jalr	-1642(ra) # 80200144 <panic>
+    802067c6:	00004517          	auipc	a0,0x4
+    802067ca:	4ca50513          	addi	a0,a0,1226 # 8020ac90 <etext+0xc90>
+    802067ce:	ffffa097          	auipc	ra,0xffffa
+    802067d2:	976080e7          	jalr	-1674(ra) # 80200144 <panic>
         panic("byts_per_sec != BSIZE");
-    802067b6:	00004517          	auipc	a0,0x4
-    802067ba:	4f250513          	addi	a0,a0,1266 # 8020aca8 <etext+0xca8>
-    802067be:	ffffa097          	auipc	ra,0xffffa
-    802067c2:	986080e7          	jalr	-1658(ra) # 80200144 <panic>
+    802067d6:	00004517          	auipc	a0,0x4
+    802067da:	4d250513          	addi	a0,a0,1234 # 8020aca8 <etext+0xca8>
+    802067de:	ffffa097          	auipc	ra,0xffffa
+    802067e2:	966080e7          	jalr	-1690(ra) # 80200144 <panic>
 
-00000000802067c6 <eread>:
+00000000802067e6 <eread>:
     if (off > entry->file_size || off + n < off || (entry->attribute & ATTR_DIRECTORY)) {
-    802067c6:	10852783          	lw	a5,264(a0)
-    802067ca:	10d7e363          	bltu	a5,a3,802068d0 <eread+0x10a>
+    802067e6:	10852783          	lw	a5,264(a0)
+    802067ea:	10d7e363          	bltu	a5,a3,802068f0 <eread+0x10a>
 {
-    802067ce:	711d                	addi	sp,sp,-96
-    802067d0:	ec86                	sd	ra,88(sp)
-    802067d2:	e8a2                	sd	s0,80(sp)
-    802067d4:	e0ca                	sd	s2,64(sp)
-    802067d6:	f852                	sd	s4,48(sp)
-    802067d8:	f456                	sd	s5,40(sp)
-    802067da:	f05a                	sd	s6,32(sp)
-    802067dc:	ec5e                	sd	s7,24(sp)
-    802067de:	1080                	addi	s0,sp,96
-    802067e0:	8a2a                	mv	s4,a0
-    802067e2:	8bae                	mv	s7,a1
-    802067e4:	8ab2                	mv	s5,a2
-    802067e6:	8936                	mv	s2,a3
-    802067e8:	8b3a                	mv	s6,a4
+    802067ee:	711d                	addi	sp,sp,-96
+    802067f0:	ec86                	sd	ra,88(sp)
+    802067f2:	e8a2                	sd	s0,80(sp)
+    802067f4:	e0ca                	sd	s2,64(sp)
+    802067f6:	f852                	sd	s4,48(sp)
+    802067f8:	f456                	sd	s5,40(sp)
+    802067fa:	f05a                	sd	s6,32(sp)
+    802067fc:	ec5e                	sd	s7,24(sp)
+    802067fe:	1080                	addi	s0,sp,96
+    80206800:	8a2a                	mv	s4,a0
+    80206802:	8bae                	mv	s7,a1
+    80206804:	8ab2                	mv	s5,a2
+    80206806:	8936                	mv	s2,a3
+    80206808:	8b3a                	mv	s6,a4
     if (off > entry->file_size || off + n < off || (entry->attribute & ATTR_DIRECTORY)) {
-    802067ea:	9eb9                	addw	a3,a3,a4
+    8020680a:	9eb9                	addw	a3,a3,a4
         return 0;
-    802067ec:	4501                	li	a0,0
+    8020680c:	4501                	li	a0,0
     if (off > entry->file_size || off + n < off || (entry->attribute & ATTR_DIRECTORY)) {
-    802067ee:	0d26e363          	bltu	a3,s2,802068b4 <eread+0xee>
-    802067f2:	100a4703          	lbu	a4,256(s4)
-    802067f6:	8b41                	andi	a4,a4,16
-    802067f8:	ef55                	bnez	a4,802068b4 <eread+0xee>
-    802067fa:	fc4e                	sd	s3,56(sp)
+    8020680e:	0d26e363          	bltu	a3,s2,802068d4 <eread+0xee>
+    80206812:	100a4703          	lbu	a4,256(s4)
+    80206816:	8b41                	andi	a4,a4,16
+    80206818:	ef55                	bnez	a4,802068d4 <eread+0xee>
+    8020681a:	fc4e                	sd	s3,56(sp)
     if (off + n > entry->file_size) {
-    802067fc:	00d7f463          	bgeu	a5,a3,80206804 <eread+0x3e>
+    8020681c:	00d7f463          	bgeu	a5,a3,80206824 <eread+0x3e>
         n = entry->file_size - off;
-    80206800:	41278b3b          	subw	s6,a5,s2
+    80206820:	41278b3b          	subw	s6,a5,s2
     for (tot = 0; entry->cur_clus < FAT32_EOC && tot < n; tot += m, off += m, dst += m) {
-    80206804:	10ca2703          	lw	a4,268(s4)
-    80206808:	100007b7          	lui	a5,0x10000
-    8020680c:	17dd                	addi	a5,a5,-9 # ffffff7 <_entry-0x70200009>
-    8020680e:	08e7e863          	bltu	a5,a4,8020689e <eread+0xd8>
-    80206812:	080b0863          	beqz	s6,802068a2 <eread+0xdc>
-    80206816:	e4a6                	sd	s1,72(sp)
-    80206818:	e862                	sd	s8,16(sp)
-    8020681a:	e466                	sd	s9,8(sp)
-    8020681c:	e06a                	sd	s10,0(sp)
-    8020681e:	4981                	li	s3,0
+    80206824:	10ca2703          	lw	a4,268(s4)
+    80206828:	100007b7          	lui	a5,0x10000
+    8020682c:	17dd                	addi	a5,a5,-9 # ffffff7 <_entry-0x70200009>
+    8020682e:	08e7e863          	bltu	a5,a4,802068be <eread+0xd8>
+    80206832:	080b0863          	beqz	s6,802068c2 <eread+0xdc>
+    80206836:	e4a6                	sd	s1,72(sp)
+    80206838:	e862                	sd	s8,16(sp)
+    8020683a:	e466                	sd	s9,8(sp)
+    8020683c:	e06a                	sd	s10,0(sp)
+    8020683e:	4981                	li	s3,0
         m = fat.byts_per_clus - off % fat.byts_per_clus;
-    80206820:	00026c97          	auipc	s9,0x26
-    80206824:	208c8c93          	addi	s9,s9,520 # 8022ca28 <fat>
+    80206840:	00026c97          	auipc	s9,0x26
+    80206844:	1e8c8c93          	addi	s9,s9,488 # 8022ca28 <fat>
     for (tot = 0; entry->cur_clus < FAT32_EOC && tot < n; tot += m, off += m, dst += m) {
-    80206828:	8c3e                	mv	s8,a5
-    8020682a:	a82d                	j	80206864 <eread+0x9e>
+    80206848:	8c3e                	mv	s8,a5
+    8020684a:	a82d                	j	80206884 <eread+0x9e>
         if (n - tot < m) {
-    8020682c:	00048d1b          	sext.w	s10,s1
+    8020684c:	00048d1b          	sext.w	s10,s1
         if (rw_clus(entry->cur_clus, 0, user_dst, dst, off % fat.byts_per_clus, m) != m) {
-    80206830:	87ea                	mv	a5,s10
-    80206832:	86d6                	mv	a3,s5
-    80206834:	865e                	mv	a2,s7
-    80206836:	4581                	li	a1,0
-    80206838:	10ca2503          	lw	a0,268(s4)
-    8020683c:	00000097          	auipc	ra,0x0
-    80206840:	a48080e7          	jalr	-1464(ra) # 80206284 <rw_clus>
-    80206844:	2501                	sext.w	a0,a0
-    80206846:	06ad1063          	bne	s10,a0,802068a6 <eread+0xe0>
+    80206850:	87ea                	mv	a5,s10
+    80206852:	86d6                	mv	a3,s5
+    80206854:	865e                	mv	a2,s7
+    80206856:	4581                	li	a1,0
+    80206858:	10ca2503          	lw	a0,268(s4)
+    8020685c:	00000097          	auipc	ra,0x0
+    80206860:	a48080e7          	jalr	-1464(ra) # 802062a4 <rw_clus>
+    80206864:	2501                	sext.w	a0,a0
+    80206866:	06ad1063          	bne	s10,a0,802068c6 <eread+0xe0>
     for (tot = 0; entry->cur_clus < FAT32_EOC && tot < n; tot += m, off += m, dst += m) {
-    8020684a:	013489bb          	addw	s3,s1,s3
-    8020684e:	0124893b          	addw	s2,s1,s2
-    80206852:	1482                	slli	s1,s1,0x20
-    80206854:	9081                	srli	s1,s1,0x20
-    80206856:	9aa6                	add	s5,s5,s1
-    80206858:	10ca2783          	lw	a5,268(s4)
-    8020685c:	06fc6563          	bltu	s8,a5,802068c6 <eread+0x100>
-    80206860:	0369fa63          	bgeu	s3,s6,80206894 <eread+0xce>
+    8020686a:	013489bb          	addw	s3,s1,s3
+    8020686e:	0124893b          	addw	s2,s1,s2
+    80206872:	1482                	slli	s1,s1,0x20
+    80206874:	9081                	srli	s1,s1,0x20
+    80206876:	9aa6                	add	s5,s5,s1
+    80206878:	10ca2783          	lw	a5,268(s4)
+    8020687c:	06fc6563          	bltu	s8,a5,802068e6 <eread+0x100>
+    80206880:	0369fa63          	bgeu	s3,s6,802068b4 <eread+0xce>
         reloc_clus(entry, off, 0);
-    80206864:	4601                	li	a2,0
-    80206866:	85ca                	mv	a1,s2
-    80206868:	8552                	mv	a0,s4
-    8020686a:	00000097          	auipc	ra,0x0
-    8020686e:	90a080e7          	jalr	-1782(ra) # 80206174 <reloc_clus>
+    80206884:	4601                	li	a2,0
+    80206886:	85ca                	mv	a1,s2
+    80206888:	8552                	mv	a0,s4
+    8020688a:	00000097          	auipc	ra,0x0
+    8020688e:	90a080e7          	jalr	-1782(ra) # 80206194 <reloc_clus>
         m = fat.byts_per_clus - off % fat.byts_per_clus;
-    80206872:	00cca683          	lw	a3,12(s9)
-    80206876:	02d9763b          	remuw	a2,s2,a3
-    8020687a:	0006071b          	sext.w	a4,a2
+    80206892:	00cca683          	lw	a3,12(s9)
+    80206896:	02d9763b          	remuw	a2,s2,a3
+    8020689a:	0006071b          	sext.w	a4,a2
         if (n - tot < m) {
-    8020687e:	413b07bb          	subw	a5,s6,s3
+    8020689e:	413b07bb          	subw	a5,s6,s3
         m = fat.byts_per_clus - off % fat.byts_per_clus;
-    80206882:	9e91                	subw	a3,a3,a2
+    802068a2:	9e91                	subw	a3,a3,a2
         if (n - tot < m) {
-    80206884:	84be                	mv	s1,a5
-    80206886:	2781                	sext.w	a5,a5
-    80206888:	0006861b          	sext.w	a2,a3
-    8020688c:	faf670e3          	bgeu	a2,a5,8020682c <eread+0x66>
-    80206890:	84b6                	mv	s1,a3
-    80206892:	bf69                	j	8020682c <eread+0x66>
-    80206894:	64a6                	ld	s1,72(sp)
-    80206896:	6c42                	ld	s8,16(sp)
-    80206898:	6ca2                	ld	s9,8(sp)
-    8020689a:	6d02                	ld	s10,0(sp)
-    8020689c:	a809                	j	802068ae <eread+0xe8>
+    802068a4:	84be                	mv	s1,a5
+    802068a6:	2781                	sext.w	a5,a5
+    802068a8:	0006861b          	sext.w	a2,a3
+    802068ac:	faf670e3          	bgeu	a2,a5,8020684c <eread+0x66>
+    802068b0:	84b6                	mv	s1,a3
+    802068b2:	bf69                	j	8020684c <eread+0x66>
+    802068b4:	64a6                	ld	s1,72(sp)
+    802068b6:	6c42                	ld	s8,16(sp)
+    802068b8:	6ca2                	ld	s9,8(sp)
+    802068ba:	6d02                	ld	s10,0(sp)
+    802068bc:	a809                	j	802068ce <eread+0xe8>
     for (tot = 0; entry->cur_clus < FAT32_EOC && tot < n; tot += m, off += m, dst += m) {
-    8020689e:	4981                	li	s3,0
-    802068a0:	a039                	j	802068ae <eread+0xe8>
-    802068a2:	89da                	mv	s3,s6
-    802068a4:	a029                	j	802068ae <eread+0xe8>
-    802068a6:	64a6                	ld	s1,72(sp)
-    802068a8:	6c42                	ld	s8,16(sp)
-    802068aa:	6ca2                	ld	s9,8(sp)
-    802068ac:	6d02                	ld	s10,0(sp)
-    return tot;
-    802068ae:	0009851b          	sext.w	a0,s3
-    802068b2:	79e2                	ld	s3,56(sp)
-}
-    802068b4:	60e6                	ld	ra,88(sp)
-    802068b6:	6446                	ld	s0,80(sp)
-    802068b8:	6906                	ld	s2,64(sp)
-    802068ba:	7a42                	ld	s4,48(sp)
-    802068bc:	7aa2                	ld	s5,40(sp)
-    802068be:	7b02                	ld	s6,32(sp)
-    802068c0:	6be2                	ld	s7,24(sp)
-    802068c2:	6125                	addi	sp,sp,96
-    802068c4:	8082                	ret
+    802068be:	4981                	li	s3,0
+    802068c0:	a039                	j	802068ce <eread+0xe8>
+    802068c2:	89da                	mv	s3,s6
+    802068c4:	a029                	j	802068ce <eread+0xe8>
     802068c6:	64a6                	ld	s1,72(sp)
     802068c8:	6c42                	ld	s8,16(sp)
     802068ca:	6ca2                	ld	s9,8(sp)
     802068cc:	6d02                	ld	s10,0(sp)
-    802068ce:	b7c5                	j	802068ae <eread+0xe8>
-        return 0;
-    802068d0:	4501                	li	a0,0
-}
-    802068d2:	8082                	ret
-
-00000000802068d4 <ewrite>:
-    if (off > entry->file_size || off + n < off || (uint64)off + n > 0xffffffff
-    802068d4:	10852783          	lw	a5,264(a0)
-    802068d8:	12d7e063          	bltu	a5,a3,802069f8 <ewrite+0x124>
-{
-    802068dc:	711d                	addi	sp,sp,-96
-    802068de:	ec86                	sd	ra,88(sp)
-    802068e0:	e8a2                	sd	s0,80(sp)
-    802068e2:	e0ca                	sd	s2,64(sp)
-    802068e4:	f852                	sd	s4,48(sp)
-    802068e6:	f456                	sd	s5,40(sp)
-    802068e8:	f05a                	sd	s6,32(sp)
-    802068ea:	ec5e                	sd	s7,24(sp)
-    802068ec:	1080                	addi	s0,sp,96
-    802068ee:	8aaa                	mv	s5,a0
-    802068f0:	8bae                	mv	s7,a1
-    802068f2:	8a32                	mv	s4,a2
-    802068f4:	8936                	mv	s2,a3
-    802068f6:	8b3a                	mv	s6,a4
-    if (off > entry->file_size || off + n < off || (uint64)off + n > 0xffffffff
-    802068f8:	00e687bb          	addw	a5,a3,a4
-    802068fc:	10d7e063          	bltu	a5,a3,802069fc <ewrite+0x128>
-    80206900:	02069793          	slli	a5,a3,0x20
-    80206904:	9381                	srli	a5,a5,0x20
-    80206906:	1702                	slli	a4,a4,0x20
-    80206908:	9301                	srli	a4,a4,0x20
-    8020690a:	97ba                	add	a5,a5,a4
-    8020690c:	577d                	li	a4,-1
-    8020690e:	9301                	srli	a4,a4,0x20
-    80206910:	0ef76863          	bltu	a4,a5,80206a00 <ewrite+0x12c>
-        || (entry->attribute & ATTR_READ_ONLY)) {
-    80206914:	10054783          	lbu	a5,256(a0)
-    80206918:	8b85                	andi	a5,a5,1
-    8020691a:	e7ed                	bnez	a5,80206a04 <ewrite+0x130>
-    8020691c:	fc4e                	sd	s3,56(sp)
-    if (entry->first_clus == 0) {   // so file_size if 0 too, which requests off == 0
-    8020691e:	10452783          	lw	a5,260(a0)
-    80206922:	cf81                	beqz	a5,8020693a <ewrite+0x66>
-    for (tot = 0; tot < n; tot += m, off += m, src += m) {
-    80206924:	0a0b0963          	beqz	s6,802069d6 <ewrite+0x102>
-    80206928:	e4a6                	sd	s1,72(sp)
-    8020692a:	e862                	sd	s8,16(sp)
-    8020692c:	e466                	sd	s9,8(sp)
-    8020692e:	4981                	li	s3,0
-        m = fat.byts_per_clus - off % fat.byts_per_clus;
-    80206930:	00026c17          	auipc	s8,0x26
-    80206934:	0f8c0c13          	addi	s8,s8,248 # 8022ca28 <fat>
-    80206938:	a891                	j	8020698c <ewrite+0xb8>
-        entry->cur_clus = entry->first_clus = alloc_clus(entry->dev);
-    8020693a:	11454503          	lbu	a0,276(a0)
-    8020693e:	fffff097          	auipc	ra,0xfffff
-    80206942:	676080e7          	jalr	1654(ra) # 80205fb4 <alloc_clus>
-    80206946:	2501                	sext.w	a0,a0
-    80206948:	10aaa223          	sw	a0,260(s5)
-    8020694c:	10aaa623          	sw	a0,268(s5)
-        entry->clus_cnt = 0;
-    80206950:	100aa823          	sw	zero,272(s5)
-        entry->dirty = 1;
-    80206954:	4785                	li	a5,1
-    80206956:	10fa8aa3          	sb	a5,277(s5)
-    8020695a:	b7e9                	j	80206924 <ewrite+0x50>
-        if (n - tot < m) {
-    8020695c:	00048c9b          	sext.w	s9,s1
-        if (rw_clus(entry->cur_clus, 1, user_src, src, off % fat.byts_per_clus, m) != m) {
-    80206960:	87e6                	mv	a5,s9
-    80206962:	86d2                	mv	a3,s4
-    80206964:	865e                	mv	a2,s7
-    80206966:	4585                	li	a1,1
-    80206968:	10caa503          	lw	a0,268(s5)
-    8020696c:	00000097          	auipc	ra,0x0
-    80206970:	918080e7          	jalr	-1768(ra) # 80206284 <rw_clus>
-    80206974:	2501                	sext.w	a0,a0
-    80206976:	04ac9363          	bne	s9,a0,802069bc <ewrite+0xe8>
-    for (tot = 0; tot < n; tot += m, off += m, src += m) {
-    8020697a:	013489bb          	addw	s3,s1,s3
-    8020697e:	0124893b          	addw	s2,s1,s2
-    80206982:	1482                	slli	s1,s1,0x20
-    80206984:	9081                	srli	s1,s1,0x20
-    80206986:	9a26                	add	s4,s4,s1
-    80206988:	0369fa63          	bgeu	s3,s6,802069bc <ewrite+0xe8>
-        reloc_clus(entry, off, 1);
-    8020698c:	4605                	li	a2,1
-    8020698e:	85ca                	mv	a1,s2
-    80206990:	8556                	mv	a0,s5
-    80206992:	fffff097          	auipc	ra,0xfffff
-    80206996:	7e2080e7          	jalr	2018(ra) # 80206174 <reloc_clus>
-        m = fat.byts_per_clus - off % fat.byts_per_clus;
-    8020699a:	00cc2683          	lw	a3,12(s8)
-    8020699e:	02d9763b          	remuw	a2,s2,a3
-    802069a2:	0006071b          	sext.w	a4,a2
-        if (n - tot < m) {
-    802069a6:	413b07bb          	subw	a5,s6,s3
-        m = fat.byts_per_clus - off % fat.byts_per_clus;
-    802069aa:	9e91                	subw	a3,a3,a2
-        if (n - tot < m) {
-    802069ac:	84be                	mv	s1,a5
-    802069ae:	2781                	sext.w	a5,a5
-    802069b0:	0006861b          	sext.w	a2,a3
-    802069b4:	faf674e3          	bgeu	a2,a5,8020695c <ewrite+0x88>
-    802069b8:	84b6                	mv	s1,a3
-    802069ba:	b74d                	j	8020695c <ewrite+0x88>
-        if(off > entry->file_size) {
-    802069bc:	108aa783          	lw	a5,264(s5)
-    802069c0:	0127fd63          	bgeu	a5,s2,802069da <ewrite+0x106>
-            entry->file_size = off;
-    802069c4:	112aa423          	sw	s2,264(s5)
-            entry->dirty = 1;
-    802069c8:	4785                	li	a5,1
-    802069ca:	10fa8aa3          	sb	a5,277(s5)
-    802069ce:	64a6                	ld	s1,72(sp)
-    802069d0:	6c42                	ld	s8,16(sp)
-    802069d2:	6ca2                	ld	s9,8(sp)
-    802069d4:	a031                	j	802069e0 <ewrite+0x10c>
-    for (tot = 0; tot < n; tot += m, off += m, src += m) {
-    802069d6:	89da                	mv	s3,s6
-    802069d8:	a021                	j	802069e0 <ewrite+0x10c>
-    802069da:	64a6                	ld	s1,72(sp)
-    802069dc:	6c42                	ld	s8,16(sp)
-    802069de:	6ca2                	ld	s9,8(sp)
     return tot;
-    802069e0:	0009851b          	sext.w	a0,s3
-    802069e4:	79e2                	ld	s3,56(sp)
+    802068ce:	0009851b          	sext.w	a0,s3
+    802068d2:	79e2                	ld	s3,56(sp)
 }
-    802069e6:	60e6                	ld	ra,88(sp)
-    802069e8:	6446                	ld	s0,80(sp)
-    802069ea:	6906                	ld	s2,64(sp)
-    802069ec:	7a42                	ld	s4,48(sp)
-    802069ee:	7aa2                	ld	s5,40(sp)
-    802069f0:	7b02                	ld	s6,32(sp)
-    802069f2:	6be2                	ld	s7,24(sp)
-    802069f4:	6125                	addi	sp,sp,96
-    802069f6:	8082                	ret
-        return -1;
-    802069f8:	557d                	li	a0,-1
+    802068d4:	60e6                	ld	ra,88(sp)
+    802068d6:	6446                	ld	s0,80(sp)
+    802068d8:	6906                	ld	s2,64(sp)
+    802068da:	7a42                	ld	s4,48(sp)
+    802068dc:	7aa2                	ld	s5,40(sp)
+    802068de:	7b02                	ld	s6,32(sp)
+    802068e0:	6be2                	ld	s7,24(sp)
+    802068e2:	6125                	addi	sp,sp,96
+    802068e4:	8082                	ret
+    802068e6:	64a6                	ld	s1,72(sp)
+    802068e8:	6c42                	ld	s8,16(sp)
+    802068ea:	6ca2                	ld	s9,8(sp)
+    802068ec:	6d02                	ld	s10,0(sp)
+    802068ee:	b7c5                	j	802068ce <eread+0xe8>
+        return 0;
+    802068f0:	4501                	li	a0,0
 }
-    802069fa:	8082                	ret
-        return -1;
-    802069fc:	557d                	li	a0,-1
-    802069fe:	b7e5                	j	802069e6 <ewrite+0x112>
-    80206a00:	557d                	li	a0,-1
-    80206a02:	b7d5                	j	802069e6 <ewrite+0x112>
-    80206a04:	557d                	li	a0,-1
-    80206a06:	b7c5                	j	802069e6 <ewrite+0x112>
+    802068f2:	8082                	ret
 
-0000000080206a08 <formatname>:
+00000000802068f4 <ewrite>:
+    if (off > entry->file_size || off + n < off || (uint64)off + n > 0xffffffff
+    802068f4:	10852783          	lw	a5,264(a0)
+    802068f8:	12d7e063          	bltu	a5,a3,80206a18 <ewrite+0x124>
 {
-    80206a08:	7179                	addi	sp,sp,-48
-    80206a0a:	f406                	sd	ra,40(sp)
-    80206a0c:	f022                	sd	s0,32(sp)
-    80206a0e:	ec26                	sd	s1,24(sp)
-    80206a10:	e84a                	sd	s2,16(sp)
-    80206a12:	1800                	addi	s0,sp,48
-    80206a14:	84aa                	mv	s1,a0
+    802068fc:	711d                	addi	sp,sp,-96
+    802068fe:	ec86                	sd	ra,88(sp)
+    80206900:	e8a2                	sd	s0,80(sp)
+    80206902:	e0ca                	sd	s2,64(sp)
+    80206904:	f852                	sd	s4,48(sp)
+    80206906:	f456                	sd	s5,40(sp)
+    80206908:	f05a                	sd	s6,32(sp)
+    8020690a:	ec5e                	sd	s7,24(sp)
+    8020690c:	1080                	addi	s0,sp,96
+    8020690e:	8aaa                	mv	s5,a0
+    80206910:	8bae                	mv	s7,a1
+    80206912:	8a32                	mv	s4,a2
+    80206914:	8936                	mv	s2,a3
+    80206916:	8b3a                	mv	s6,a4
+    if (off > entry->file_size || off + n < off || (uint64)off + n > 0xffffffff
+    80206918:	00e687bb          	addw	a5,a3,a4
+    8020691c:	10d7e063          	bltu	a5,a3,80206a1c <ewrite+0x128>
+    80206920:	02069793          	slli	a5,a3,0x20
+    80206924:	9381                	srli	a5,a5,0x20
+    80206926:	1702                	slli	a4,a4,0x20
+    80206928:	9301                	srli	a4,a4,0x20
+    8020692a:	97ba                	add	a5,a5,a4
+    8020692c:	577d                	li	a4,-1
+    8020692e:	9301                	srli	a4,a4,0x20
+    80206930:	0ef76863          	bltu	a4,a5,80206a20 <ewrite+0x12c>
+        || (entry->attribute & ATTR_READ_ONLY)) {
+    80206934:	10054783          	lbu	a5,256(a0)
+    80206938:	8b85                	andi	a5,a5,1
+    8020693a:	e7ed                	bnez	a5,80206a24 <ewrite+0x130>
+    8020693c:	fc4e                	sd	s3,56(sp)
+    if (entry->first_clus == 0) {   // so file_size if 0 too, which requests off == 0
+    8020693e:	10452783          	lw	a5,260(a0)
+    80206942:	cf81                	beqz	a5,8020695a <ewrite+0x66>
+    for (tot = 0; tot < n; tot += m, off += m, src += m) {
+    80206944:	0a0b0963          	beqz	s6,802069f6 <ewrite+0x102>
+    80206948:	e4a6                	sd	s1,72(sp)
+    8020694a:	e862                	sd	s8,16(sp)
+    8020694c:	e466                	sd	s9,8(sp)
+    8020694e:	4981                	li	s3,0
+        m = fat.byts_per_clus - off % fat.byts_per_clus;
+    80206950:	00026c17          	auipc	s8,0x26
+    80206954:	0d8c0c13          	addi	s8,s8,216 # 8022ca28 <fat>
+    80206958:	a891                	j	802069ac <ewrite+0xb8>
+        entry->cur_clus = entry->first_clus = alloc_clus(entry->dev);
+    8020695a:	11454503          	lbu	a0,276(a0)
+    8020695e:	fffff097          	auipc	ra,0xfffff
+    80206962:	676080e7          	jalr	1654(ra) # 80205fd4 <alloc_clus>
+    80206966:	2501                	sext.w	a0,a0
+    80206968:	10aaa223          	sw	a0,260(s5)
+    8020696c:	10aaa623          	sw	a0,268(s5)
+        entry->clus_cnt = 0;
+    80206970:	100aa823          	sw	zero,272(s5)
+        entry->dirty = 1;
+    80206974:	4785                	li	a5,1
+    80206976:	10fa8aa3          	sb	a5,277(s5)
+    8020697a:	b7e9                	j	80206944 <ewrite+0x50>
+        if (n - tot < m) {
+    8020697c:	00048c9b          	sext.w	s9,s1
+        if (rw_clus(entry->cur_clus, 1, user_src, src, off % fat.byts_per_clus, m) != m) {
+    80206980:	87e6                	mv	a5,s9
+    80206982:	86d2                	mv	a3,s4
+    80206984:	865e                	mv	a2,s7
+    80206986:	4585                	li	a1,1
+    80206988:	10caa503          	lw	a0,268(s5)
+    8020698c:	00000097          	auipc	ra,0x0
+    80206990:	918080e7          	jalr	-1768(ra) # 802062a4 <rw_clus>
+    80206994:	2501                	sext.w	a0,a0
+    80206996:	04ac9363          	bne	s9,a0,802069dc <ewrite+0xe8>
+    for (tot = 0; tot < n; tot += m, off += m, src += m) {
+    8020699a:	013489bb          	addw	s3,s1,s3
+    8020699e:	0124893b          	addw	s2,s1,s2
+    802069a2:	1482                	slli	s1,s1,0x20
+    802069a4:	9081                	srli	s1,s1,0x20
+    802069a6:	9a26                	add	s4,s4,s1
+    802069a8:	0369fa63          	bgeu	s3,s6,802069dc <ewrite+0xe8>
+        reloc_clus(entry, off, 1);
+    802069ac:	4605                	li	a2,1
+    802069ae:	85ca                	mv	a1,s2
+    802069b0:	8556                	mv	a0,s5
+    802069b2:	fffff097          	auipc	ra,0xfffff
+    802069b6:	7e2080e7          	jalr	2018(ra) # 80206194 <reloc_clus>
+        m = fat.byts_per_clus - off % fat.byts_per_clus;
+    802069ba:	00cc2683          	lw	a3,12(s8)
+    802069be:	02d9763b          	remuw	a2,s2,a3
+    802069c2:	0006071b          	sext.w	a4,a2
+        if (n - tot < m) {
+    802069c6:	413b07bb          	subw	a5,s6,s3
+        m = fat.byts_per_clus - off % fat.byts_per_clus;
+    802069ca:	9e91                	subw	a3,a3,a2
+        if (n - tot < m) {
+    802069cc:	84be                	mv	s1,a5
+    802069ce:	2781                	sext.w	a5,a5
+    802069d0:	0006861b          	sext.w	a2,a3
+    802069d4:	faf674e3          	bgeu	a2,a5,8020697c <ewrite+0x88>
+    802069d8:	84b6                	mv	s1,a3
+    802069da:	b74d                	j	8020697c <ewrite+0x88>
+        if(off > entry->file_size) {
+    802069dc:	108aa783          	lw	a5,264(s5)
+    802069e0:	0127fd63          	bgeu	a5,s2,802069fa <ewrite+0x106>
+            entry->file_size = off;
+    802069e4:	112aa423          	sw	s2,264(s5)
+            entry->dirty = 1;
+    802069e8:	4785                	li	a5,1
+    802069ea:	10fa8aa3          	sb	a5,277(s5)
+    802069ee:	64a6                	ld	s1,72(sp)
+    802069f0:	6c42                	ld	s8,16(sp)
+    802069f2:	6ca2                	ld	s9,8(sp)
+    802069f4:	a031                	j	80206a00 <ewrite+0x10c>
+    for (tot = 0; tot < n; tot += m, off += m, src += m) {
+    802069f6:	89da                	mv	s3,s6
+    802069f8:	a021                	j	80206a00 <ewrite+0x10c>
+    802069fa:	64a6                	ld	s1,72(sp)
+    802069fc:	6c42                	ld	s8,16(sp)
+    802069fe:	6ca2                	ld	s9,8(sp)
+    return tot;
+    80206a00:	0009851b          	sext.w	a0,s3
+    80206a04:	79e2                	ld	s3,56(sp)
+}
+    80206a06:	60e6                	ld	ra,88(sp)
+    80206a08:	6446                	ld	s0,80(sp)
+    80206a0a:	6906                	ld	s2,64(sp)
+    80206a0c:	7a42                	ld	s4,48(sp)
+    80206a0e:	7aa2                	ld	s5,40(sp)
+    80206a10:	7b02                	ld	s6,32(sp)
+    80206a12:	6be2                	ld	s7,24(sp)
+    80206a14:	6125                	addi	sp,sp,96
+    80206a16:	8082                	ret
+        return -1;
+    80206a18:	557d                	li	a0,-1
+}
+    80206a1a:	8082                	ret
+        return -1;
+    80206a1c:	557d                	li	a0,-1
+    80206a1e:	b7e5                	j	80206a06 <ewrite+0x112>
+    80206a20:	557d                	li	a0,-1
+    80206a22:	b7d5                	j	80206a06 <ewrite+0x112>
+    80206a24:	557d                	li	a0,-1
+    80206a26:	b7c5                	j	80206a06 <ewrite+0x112>
+
+0000000080206a28 <formatname>:
+{
+    80206a28:	7179                	addi	sp,sp,-48
+    80206a2a:	f406                	sd	ra,40(sp)
+    80206a2c:	f022                	sd	s0,32(sp)
+    80206a2e:	ec26                	sd	s1,24(sp)
+    80206a30:	e84a                	sd	s2,16(sp)
+    80206a32:	1800                	addi	s0,sp,48
+    80206a34:	84aa                	mv	s1,a0
     while (*name == ' ' || *name == '.') { name++; }
-    80206a16:	02000793          	li	a5,32
-    80206a1a:	02e00713          	li	a4,46
-    80206a1e:	a011                	j	80206a22 <formatname+0x1a>
-    80206a20:	0485                	addi	s1,s1,1
-    80206a22:	0004c583          	lbu	a1,0(s1)
-    80206a26:	fef58de3          	beq	a1,a5,80206a20 <formatname+0x18>
-    80206a2a:	fee58be3          	beq	a1,a4,80206a20 <formatname+0x18>
+    80206a36:	02000793          	li	a5,32
+    80206a3a:	02e00713          	li	a4,46
+    80206a3e:	a011                	j	80206a42 <formatname+0x1a>
+    80206a40:	0485                	addi	s1,s1,1
+    80206a42:	0004c583          	lbu	a1,0(s1)
+    80206a46:	fef58de3          	beq	a1,a5,80206a40 <formatname+0x18>
+    80206a4a:	fee58be3          	beq	a1,a4,80206a40 <formatname+0x18>
     for (p = name; *p; p++) {
-    80206a2e:	c5a9                	beqz	a1,80206a78 <formatname+0x70>
-    80206a30:	e44e                	sd	s3,8(sp)
-    80206a32:	e052                	sd	s4,0(sp)
-    80206a34:	8926                	mv	s2,s1
+    80206a4e:	c5a9                	beqz	a1,80206a98 <formatname+0x70>
+    80206a50:	e44e                	sd	s3,8(sp)
+    80206a52:	e052                	sd	s4,0(sp)
+    80206a54:	8926                	mv	s2,s1
         if (c < 0x20 || strchr(illegal, c)) {
-    80206a36:	49fd                	li	s3,31
-    80206a38:	0000aa17          	auipc	s4,0xa
-    80206a3c:	420a0a13          	addi	s4,s4,1056 # 80210e58 <illegal.1>
-    80206a40:	04b9f063          	bgeu	s3,a1,80206a80 <formatname+0x78>
-    80206a44:	8552                	mv	a0,s4
-    80206a46:	ffffa097          	auipc	ra,0xffffa
-    80206a4a:	f9a080e7          	jalr	-102(ra) # 802009e0 <strchr>
-    80206a4e:	e131                	bnez	a0,80206a92 <formatname+0x8a>
+    80206a56:	49fd                	li	s3,31
+    80206a58:	0000aa17          	auipc	s4,0xa
+    80206a5c:	400a0a13          	addi	s4,s4,1024 # 80210e58 <illegal.1>
+    80206a60:	04b9f063          	bgeu	s3,a1,80206aa0 <formatname+0x78>
+    80206a64:	8552                	mv	a0,s4
+    80206a66:	ffffa097          	auipc	ra,0xffffa
+    80206a6a:	f7a080e7          	jalr	-134(ra) # 802009e0 <strchr>
+    80206a6e:	e131                	bnez	a0,80206ab2 <formatname+0x8a>
     for (p = name; *p; p++) {
-    80206a50:	0905                	addi	s2,s2,1
-    80206a52:	00094583          	lbu	a1,0(s2)
-    80206a56:	f5ed                	bnez	a1,80206a40 <formatname+0x38>
-    80206a58:	69a2                	ld	s3,8(sp)
-    80206a5a:	6a02                	ld	s4,0(sp)
+    80206a70:	0905                	addi	s2,s2,1
+    80206a72:	00094583          	lbu	a1,0(s2)
+    80206a76:	f5ed                	bnez	a1,80206a60 <formatname+0x38>
+    80206a78:	69a2                	ld	s3,8(sp)
+    80206a7a:	6a02                	ld	s4,0(sp)
         if (*p != ' ') {
-    80206a5c:	02000713          	li	a4,32
-    80206a60:	86ca                	mv	a3,s2
+    80206a7c:	02000713          	li	a4,32
+    80206a80:	86ca                	mv	a3,s2
     while (p-- > name) {
-    80206a62:	0124fd63          	bgeu	s1,s2,80206a7c <formatname+0x74>
+    80206a82:	0124fd63          	bgeu	s1,s2,80206a9c <formatname+0x74>
         if (*p != ' ') {
-    80206a66:	197d                	addi	s2,s2,-1
-    80206a68:	00094783          	lbu	a5,0(s2)
-    80206a6c:	fee78ae3          	beq	a5,a4,80206a60 <formatname+0x58>
+    80206a86:	197d                	addi	s2,s2,-1
+    80206a88:	00094783          	lbu	a5,0(s2)
+    80206a8c:	fee78ae3          	beq	a5,a4,80206a80 <formatname+0x58>
             p[1] = '\0';
-    80206a70:	00068023          	sb	zero,0(a3)
+    80206a90:	00068023          	sb	zero,0(a3)
     return name;
-    80206a74:	8526                	mv	a0,s1
+    80206a94:	8526                	mv	a0,s1
             break;
-    80206a76:	a801                	j	80206a86 <formatname+0x7e>
+    80206a96:	a801                	j	80206aa6 <formatname+0x7e>
     for (p = name; *p; p++) {
-    80206a78:	8926                	mv	s2,s1
-    80206a7a:	b7cd                	j	80206a5c <formatname+0x54>
+    80206a98:	8926                	mv	s2,s1
+    80206a9a:	b7cd                	j	80206a7c <formatname+0x54>
     return name;
-    80206a7c:	8526                	mv	a0,s1
-    80206a7e:	a021                	j	80206a86 <formatname+0x7e>
+    80206a9c:	8526                	mv	a0,s1
+    80206a9e:	a021                	j	80206aa6 <formatname+0x7e>
             return 0;
-    80206a80:	4501                	li	a0,0
-    80206a82:	69a2                	ld	s3,8(sp)
-    80206a84:	6a02                	ld	s4,0(sp)
+    80206aa0:	4501                	li	a0,0
+    80206aa2:	69a2                	ld	s3,8(sp)
+    80206aa4:	6a02                	ld	s4,0(sp)
 }
-    80206a86:	70a2                	ld	ra,40(sp)
-    80206a88:	7402                	ld	s0,32(sp)
-    80206a8a:	64e2                	ld	s1,24(sp)
-    80206a8c:	6942                	ld	s2,16(sp)
-    80206a8e:	6145                	addi	sp,sp,48
-    80206a90:	8082                	ret
+    80206aa6:	70a2                	ld	ra,40(sp)
+    80206aa8:	7402                	ld	s0,32(sp)
+    80206aaa:	64e2                	ld	s1,24(sp)
+    80206aac:	6942                	ld	s2,16(sp)
+    80206aae:	6145                	addi	sp,sp,48
+    80206ab0:	8082                	ret
             return 0;
-    80206a92:	4501                	li	a0,0
-    80206a94:	69a2                	ld	s3,8(sp)
-    80206a96:	6a02                	ld	s4,0(sp)
-    80206a98:	b7fd                	j	80206a86 <formatname+0x7e>
+    80206ab2:	4501                	li	a0,0
+    80206ab4:	69a2                	ld	s3,8(sp)
+    80206ab6:	6a02                	ld	s4,0(sp)
+    80206ab8:	b7fd                	j	80206aa6 <formatname+0x7e>
 
-0000000080206a9a <cal_checksum>:
+0000000080206aba <cal_checksum>:
 {
-    80206a9a:	1141                	addi	sp,sp,-16
-    80206a9c:	e422                	sd	s0,8(sp)
-    80206a9e:	0800                	addi	s0,sp,16
-    80206aa0:	872a                	mv	a4,a0
+    80206aba:	1141                	addi	sp,sp,-16
+    80206abc:	e422                	sd	s0,8(sp)
+    80206abe:	0800                	addi	s0,sp,16
+    80206ac0:	872a                	mv	a4,a0
     for (int i = CHAR_SHORT_NAME; i != 0; i--) {
-    80206aa2:	00b50613          	addi	a2,a0,11
+    80206ac2:	00b50613          	addi	a2,a0,11
     uint8 sum = 0;
-    80206aa6:	4501                	li	a0,0
+    80206ac6:	4501                	li	a0,0
         sum = ((sum & 1) ? 0x80 : 0) + (sum >> 1) + *shortname++;
-    80206aa8:	0015579b          	srliw	a5,a0,0x1
-    80206aac:	0075151b          	slliw	a0,a0,0x7
-    80206ab0:	8fc9                	or	a5,a5,a0
-    80206ab2:	0705                	addi	a4,a4,1
-    80206ab4:	fff74683          	lbu	a3,-1(a4)
-    80206ab8:	97b6                	add	a5,a5,a3
-    80206aba:	0ff7f513          	zext.b	a0,a5
+    80206ac8:	0015579b          	srliw	a5,a0,0x1
+    80206acc:	0075151b          	slliw	a0,a0,0x7
+    80206ad0:	8fc9                	or	a5,a5,a0
+    80206ad2:	0705                	addi	a4,a4,1
+    80206ad4:	fff74683          	lbu	a3,-1(a4)
+    80206ad8:	97b6                	add	a5,a5,a3
+    80206ada:	0ff7f513          	zext.b	a0,a5
     for (int i = CHAR_SHORT_NAME; i != 0; i--) {
-    80206abe:	fee615e3          	bne	a2,a4,80206aa8 <cal_checksum+0xe>
+    80206ade:	fee615e3          	bne	a2,a4,80206ac8 <cal_checksum+0xe>
 }
-    80206ac2:	6422                	ld	s0,8(sp)
-    80206ac4:	0141                	addi	sp,sp,16
-    80206ac6:	8082                	ret
+    80206ae2:	6422                	ld	s0,8(sp)
+    80206ae4:	0141                	addi	sp,sp,16
+    80206ae6:	8082                	ret
 
-0000000080206ac8 <emake>:
+0000000080206ae8 <emake>:
 {
-    80206ac8:	7131                	addi	sp,sp,-192
-    80206aca:	fd06                	sd	ra,184(sp)
-    80206acc:	f922                	sd	s0,176(sp)
-    80206ace:	0180                	addi	s0,sp,192
+    80206ae8:	7131                	addi	sp,sp,-192
+    80206aea:	fd06                	sd	ra,184(sp)
+    80206aec:	f922                	sd	s0,176(sp)
+    80206aee:	0180                	addi	s0,sp,192
     if (!(dp->attribute & ATTR_DIRECTORY))
-    80206ad0:	10054783          	lbu	a5,256(a0)
-    80206ad4:	8bc1                	andi	a5,a5,16
-    80206ad6:	cfc9                	beqz	a5,80206b70 <emake+0xa8>
-    80206ad8:	e952                	sd	s4,144(sp)
-    80206ada:	f8e2                	sd	s8,112(sp)
-    80206adc:	f4e6                	sd	s9,104(sp)
-    80206ade:	8a2a                	mv	s4,a0
-    80206ae0:	8cae                	mv	s9,a1
-    80206ae2:	8c32                	mv	s8,a2
+    80206af0:	10054783          	lbu	a5,256(a0)
+    80206af4:	8bc1                	andi	a5,a5,16
+    80206af6:	cfc9                	beqz	a5,80206b90 <emake+0xa8>
+    80206af8:	e952                	sd	s4,144(sp)
+    80206afa:	f8e2                	sd	s8,112(sp)
+    80206afc:	f4e6                	sd	s9,104(sp)
+    80206afe:	8a2a                	mv	s4,a0
+    80206b00:	8cae                	mv	s9,a1
+    80206b02:	8c32                	mv	s8,a2
     if (off % sizeof(union dentry))
-    80206ae4:	01f67793          	andi	a5,a2,31
-    80206ae8:	e7dd                	bnez	a5,80206b96 <emake+0xce>
+    80206b04:	01f67793          	andi	a5,a2,31
+    80206b08:	e7dd                	bnez	a5,80206bb6 <emake+0xce>
     memset(&de, 0, sizeof(de));
-    80206aea:	02000613          	li	a2,32
-    80206aee:	4581                	li	a1,0
-    80206af0:	f7040513          	addi	a0,s0,-144
-    80206af4:	ffffa097          	auipc	ra,0xffffa
-    80206af8:	c96080e7          	jalr	-874(ra) # 8020078a <memset>
+    80206b0a:	02000613          	li	a2,32
+    80206b0e:	4581                	li	a1,0
+    80206b10:	f7040513          	addi	a0,s0,-144
+    80206b14:	ffffa097          	auipc	ra,0xffffa
+    80206b18:	c76080e7          	jalr	-906(ra) # 8020078a <memset>
     if (off <= 32) {
-    80206afc:	02000793          	li	a5,32
-    80206b00:	0d87e763          	bltu	a5,s8,80206bce <emake+0x106>
+    80206b1c:	02000793          	li	a5,32
+    80206b20:	0d87e763          	bltu	a5,s8,80206bee <emake+0x106>
         if (off == 0) {
-    80206b04:	0a0c1963          	bnez	s8,80206bb6 <emake+0xee>
+    80206b24:	0a0c1963          	bnez	s8,80206bd6 <emake+0xee>
             strncpy(de.sne.name, ".          ", sizeof(de.sne.name));
-    80206b08:	462d                	li	a2,11
-    80206b0a:	00004597          	auipc	a1,0x4
-    80206b0e:	1ee58593          	addi	a1,a1,494 # 8020acf8 <etext+0xcf8>
-    80206b12:	f7040513          	addi	a0,s0,-144
-    80206b16:	ffffa097          	auipc	ra,0xffffa
-    80206b1a:	d82080e7          	jalr	-638(ra) # 80200898 <strncpy>
+    80206b28:	462d                	li	a2,11
+    80206b2a:	00004597          	auipc	a1,0x4
+    80206b2e:	1ce58593          	addi	a1,a1,462 # 8020acf8 <etext+0xcf8>
+    80206b32:	f7040513          	addi	a0,s0,-144
+    80206b36:	ffffa097          	auipc	ra,0xffffa
+    80206b3a:	d62080e7          	jalr	-670(ra) # 80200898 <strncpy>
         de.sne.attr = ATTR_DIRECTORY;
-    80206b1e:	47c1                	li	a5,16
-    80206b20:	f6f40da3          	sb	a5,-133(s0)
+    80206b3e:	47c1                	li	a5,16
+    80206b40:	f6f40da3          	sb	a5,-133(s0)
         de.sne.fst_clus_hi = (uint16)(ep->first_clus >> 16);        // first clus high 16 bits
-    80206b24:	104ca783          	lw	a5,260(s9)
-    80206b28:	0107d71b          	srliw	a4,a5,0x10
-    80206b2c:	f8e41223          	sh	a4,-124(s0)
+    80206b44:	104ca783          	lw	a5,260(s9)
+    80206b48:	0107d71b          	srliw	a4,a5,0x10
+    80206b4c:	f8e41223          	sh	a4,-124(s0)
         de.sne.fst_clus_lo = (uint16)(ep->first_clus & 0xffff);       // low 16 bits
-    80206b30:	f8f41523          	sh	a5,-118(s0)
+    80206b50:	f8f41523          	sh	a5,-118(s0)
         de.sne.file_size = 0;                                       // filesize is updated in eupdate()
-    80206b34:	f8042623          	sw	zero,-116(s0)
+    80206b54:	f8042623          	sw	zero,-116(s0)
         off = reloc_clus(dp, off, 1);
-    80206b38:	4605                	li	a2,1
-    80206b3a:	85e2                	mv	a1,s8
-    80206b3c:	8552                	mv	a0,s4
-    80206b3e:	fffff097          	auipc	ra,0xfffff
-    80206b42:	636080e7          	jalr	1590(ra) # 80206174 <reloc_clus>
+    80206b58:	4605                	li	a2,1
+    80206b5a:	85e2                	mv	a1,s8
+    80206b5c:	8552                	mv	a0,s4
+    80206b5e:	fffff097          	auipc	ra,0xfffff
+    80206b62:	636080e7          	jalr	1590(ra) # 80206194 <reloc_clus>
         rw_clus(dp->cur_clus, 1, 0, (uint64)&de, off, sizeof(de));
-    80206b46:	02000793          	li	a5,32
-    80206b4a:	0005071b          	sext.w	a4,a0
-    80206b4e:	f7040693          	addi	a3,s0,-144
-    80206b52:	4601                	li	a2,0
-    80206b54:	4585                	li	a1,1
-    80206b56:	10ca2503          	lw	a0,268(s4)
-    80206b5a:	fffff097          	auipc	ra,0xfffff
-    80206b5e:	72a080e7          	jalr	1834(ra) # 80206284 <rw_clus>
-    80206b62:	6a4a                	ld	s4,144(sp)
-    80206b64:	7c46                	ld	s8,112(sp)
-    80206b66:	7ca6                	ld	s9,104(sp)
+    80206b66:	02000793          	li	a5,32
+    80206b6a:	0005071b          	sext.w	a4,a0
+    80206b6e:	f7040693          	addi	a3,s0,-144
+    80206b72:	4601                	li	a2,0
+    80206b74:	4585                	li	a1,1
+    80206b76:	10ca2503          	lw	a0,268(s4)
+    80206b7a:	fffff097          	auipc	ra,0xfffff
+    80206b7e:	72a080e7          	jalr	1834(ra) # 802062a4 <rw_clus>
+    80206b82:	6a4a                	ld	s4,144(sp)
+    80206b84:	7c46                	ld	s8,112(sp)
+    80206b86:	7ca6                	ld	s9,104(sp)
 }
-    80206b68:	70ea                	ld	ra,184(sp)
-    80206b6a:	744a                	ld	s0,176(sp)
-    80206b6c:	6129                	addi	sp,sp,192
-    80206b6e:	8082                	ret
-    80206b70:	f526                	sd	s1,168(sp)
-    80206b72:	f14a                	sd	s2,160(sp)
-    80206b74:	ed4e                	sd	s3,152(sp)
-    80206b76:	e952                	sd	s4,144(sp)
-    80206b78:	e556                	sd	s5,136(sp)
-    80206b7a:	e15a                	sd	s6,128(sp)
-    80206b7c:	fcde                	sd	s7,120(sp)
-    80206b7e:	f8e2                	sd	s8,112(sp)
-    80206b80:	f4e6                	sd	s9,104(sp)
-    80206b82:	f0ea                	sd	s10,96(sp)
-    80206b84:	ecee                	sd	s11,88(sp)
-        panic("emake: not dir");
-    80206b86:	00004517          	auipc	a0,0x4
-    80206b8a:	14a50513          	addi	a0,a0,330 # 8020acd0 <etext+0xcd0>
-    80206b8e:	ffff9097          	auipc	ra,0xffff9
-    80206b92:	5b6080e7          	jalr	1462(ra) # 80200144 <panic>
-    80206b96:	f526                	sd	s1,168(sp)
-    80206b98:	f14a                	sd	s2,160(sp)
-    80206b9a:	ed4e                	sd	s3,152(sp)
-    80206b9c:	e556                	sd	s5,136(sp)
-    80206b9e:	e15a                	sd	s6,128(sp)
-    80206ba0:	fcde                	sd	s7,120(sp)
+    80206b88:	70ea                	ld	ra,184(sp)
+    80206b8a:	744a                	ld	s0,176(sp)
+    80206b8c:	6129                	addi	sp,sp,192
+    80206b8e:	8082                	ret
+    80206b90:	f526                	sd	s1,168(sp)
+    80206b92:	f14a                	sd	s2,160(sp)
+    80206b94:	ed4e                	sd	s3,152(sp)
+    80206b96:	e952                	sd	s4,144(sp)
+    80206b98:	e556                	sd	s5,136(sp)
+    80206b9a:	e15a                	sd	s6,128(sp)
+    80206b9c:	fcde                	sd	s7,120(sp)
+    80206b9e:	f8e2                	sd	s8,112(sp)
+    80206ba0:	f4e6                	sd	s9,104(sp)
     80206ba2:	f0ea                	sd	s10,96(sp)
     80206ba4:	ecee                	sd	s11,88(sp)
-        panic("emake: not aligned");
+        panic("emake: not dir");
     80206ba6:	00004517          	auipc	a0,0x4
-    80206baa:	13a50513          	addi	a0,a0,314 # 8020ace0 <etext+0xce0>
+    80206baa:	12a50513          	addi	a0,a0,298 # 8020acd0 <etext+0xcd0>
     80206bae:	ffff9097          	auipc	ra,0xffff9
     80206bb2:	596080e7          	jalr	1430(ra) # 80200144 <panic>
+    80206bb6:	f526                	sd	s1,168(sp)
+    80206bb8:	f14a                	sd	s2,160(sp)
+    80206bba:	ed4e                	sd	s3,152(sp)
+    80206bbc:	e556                	sd	s5,136(sp)
+    80206bbe:	e15a                	sd	s6,128(sp)
+    80206bc0:	fcde                	sd	s7,120(sp)
+    80206bc2:	f0ea                	sd	s10,96(sp)
+    80206bc4:	ecee                	sd	s11,88(sp)
+        panic("emake: not aligned");
+    80206bc6:	00004517          	auipc	a0,0x4
+    80206bca:	11a50513          	addi	a0,a0,282 # 8020ace0 <etext+0xce0>
+    80206bce:	ffff9097          	auipc	ra,0xffff9
+    80206bd2:	576080e7          	jalr	1398(ra) # 80200144 <panic>
             strncpy(de.sne.name, "..         ", sizeof(de.sne.name));
-    80206bb6:	462d                	li	a2,11
-    80206bb8:	00004597          	auipc	a1,0x4
-    80206bbc:	15058593          	addi	a1,a1,336 # 8020ad08 <etext+0xd08>
-    80206bc0:	f7040513          	addi	a0,s0,-144
-    80206bc4:	ffffa097          	auipc	ra,0xffffa
-    80206bc8:	cd4080e7          	jalr	-812(ra) # 80200898 <strncpy>
-    80206bcc:	bf89                	j	80206b1e <emake+0x56>
-    80206bce:	f526                	sd	s1,168(sp)
-    80206bd0:	f14a                	sd	s2,160(sp)
-    80206bd2:	ed4e                	sd	s3,152(sp)
-    80206bd4:	e556                	sd	s5,136(sp)
-    80206bd6:	e15a                	sd	s6,128(sp)
-    80206bd8:	fcde                	sd	s7,120(sp)
-    80206bda:	f0ea                	sd	s10,96(sp)
-    80206bdc:	ecee                	sd	s11,88(sp)
+    80206bd6:	462d                	li	a2,11
+    80206bd8:	00004597          	auipc	a1,0x4
+    80206bdc:	13058593          	addi	a1,a1,304 # 8020ad08 <etext+0xd08>
+    80206be0:	f7040513          	addi	a0,s0,-144
+    80206be4:	ffffa097          	auipc	ra,0xffffa
+    80206be8:	cb4080e7          	jalr	-844(ra) # 80200898 <strncpy>
+    80206bec:	bf89                	j	80206b3e <emake+0x56>
+    80206bee:	f526                	sd	s1,168(sp)
+    80206bf0:	f14a                	sd	s2,160(sp)
+    80206bf2:	ed4e                	sd	s3,152(sp)
+    80206bf4:	e556                	sd	s5,136(sp)
+    80206bf6:	e15a                	sd	s6,128(sp)
+    80206bf8:	fcde                	sd	s7,120(sp)
+    80206bfa:	f0ea                	sd	s10,96(sp)
+    80206bfc:	ecee                	sd	s11,88(sp)
         int entcnt = (strlen(ep->filename) + CHAR_LONG_NAME - 1) / CHAR_LONG_NAME;   // count of l-n-entries, rounds up
-    80206bde:	84e6                	mv	s1,s9
-    80206be0:	8566                	mv	a0,s9
-    80206be2:	ffffa097          	auipc	ra,0xffffa
-    80206be6:	d24080e7          	jalr	-732(ra) # 80200906 <strlen>
-    80206bea:	f4a43c23          	sd	a0,-168(s0)
-    80206bee:	00c5071b          	addiw	a4,a0,12
-    80206bf2:	47b5                	li	a5,13
-    80206bf4:	02f747bb          	divw	a5,a4,a5
-    80206bf8:	f4f42823          	sw	a5,-176(s0)
-    80206bfc:	00078d1b          	sext.w	s10,a5
+    80206bfe:	84e6                	mv	s1,s9
+    80206c00:	8566                	mv	a0,s9
+    80206c02:	ffffa097          	auipc	ra,0xffffa
+    80206c06:	d04080e7          	jalr	-764(ra) # 80200906 <strlen>
+    80206c0a:	f4a43c23          	sd	a0,-168(s0)
+    80206c0e:	00c5071b          	addiw	a4,a0,12
+    80206c12:	47b5                	li	a5,13
+    80206c14:	02f747bb          	divw	a5,a4,a5
+    80206c18:	f4f42823          	sw	a5,-176(s0)
+    80206c1c:	00078d1b          	sext.w	s10,a5
         memset(shortname, 0, sizeof(shortname));
-    80206c00:	4631                	li	a2,12
-    80206c02:	4581                	li	a1,0
-    80206c04:	f6040513          	addi	a0,s0,-160
-    80206c08:	ffffa097          	auipc	ra,0xffffa
-    80206c0c:	b82080e7          	jalr	-1150(ra) # 8020078a <memset>
+    80206c20:	4631                	li	a2,12
+    80206c22:	4581                	li	a1,0
+    80206c24:	f6040513          	addi	a0,s0,-160
+    80206c28:	ffffa097          	auipc	ra,0xffffa
+    80206c2c:	b62080e7          	jalr	-1182(ra) # 8020078a <memset>
     for (int j = strlen(name) - 1; j >= 0; j--) {
-    80206c10:	8566                	mv	a0,s9
-    80206c12:	ffffa097          	auipc	ra,0xffffa
-    80206c16:	cf4080e7          	jalr	-780(ra) # 80200906 <strlen>
-    80206c1a:	fff5079b          	addiw	a5,a0,-1
-    80206c1e:	0207cd63          	bltz	a5,80206c58 <emake+0x190>
-    80206c22:	97e6                	add	a5,a5,s9
-    80206c24:	ffec8693          	addi	a3,s9,-2
-    80206c28:	96aa                	add	a3,a3,a0
-    80206c2a:	fff5071b          	addiw	a4,a0,-1
-    80206c2e:	1702                	slli	a4,a4,0x20
-    80206c30:	9301                	srli	a4,a4,0x20
-    80206c32:	8e99                	sub	a3,a3,a4
+    80206c30:	8566                	mv	a0,s9
+    80206c32:	ffffa097          	auipc	ra,0xffffa
+    80206c36:	cd4080e7          	jalr	-812(ra) # 80200906 <strlen>
+    80206c3a:	fff5079b          	addiw	a5,a0,-1
+    80206c3e:	0207cd63          	bltz	a5,80206c78 <emake+0x190>
+    80206c42:	97e6                	add	a5,a5,s9
+    80206c44:	ffec8693          	addi	a3,s9,-2
+    80206c48:	96aa                	add	a3,a3,a0
+    80206c4a:	fff5071b          	addiw	a4,a0,-1
+    80206c4e:	1702                	slli	a4,a4,0x20
+    80206c50:	9301                	srli	a4,a4,0x20
+    80206c52:	8e99                	sub	a3,a3,a4
         if (name[j] == '.') {
-    80206c34:	02e00613          	li	a2,46
-    80206c38:	89be                	mv	s3,a5
-    80206c3a:	0007c703          	lbu	a4,0(a5)
-    80206c3e:	00c70663          	beq	a4,a2,80206c4a <emake+0x182>
+    80206c54:	02e00613          	li	a2,46
+    80206c58:	89be                	mv	s3,a5
+    80206c5a:	0007c703          	lbu	a4,0(a5)
+    80206c5e:	00c70663          	beq	a4,a2,80206c6a <emake+0x182>
     for (int j = strlen(name) - 1; j >= 0; j--) {
-    80206c42:	17fd                	addi	a5,a5,-1
-    80206c44:	fed79ae3          	bne	a5,a3,80206c38 <emake+0x170>
+    80206c62:	17fd                	addi	a5,a5,-1
+    80206c64:	fed79ae3          	bne	a5,a3,80206c58 <emake+0x170>
     char c, *p = name;
-    80206c48:	89e6                	mv	s3,s9
+    80206c68:	89e6                	mv	s3,s9
                 c = '_';
-    80206c4a:	4901                	li	s2,0
+    80206c6a:	4901                	li	s2,0
         if (i == 8 && p) {
-    80206c4c:	4b21                	li	s6,8
+    80206c6c:	4b21                	li	s6,8
         if (c == ' ') { continue; }
-    80206c4e:	02000b93          	li	s7,32
+    80206c6e:	02000b93          	li	s7,32
         if (c == '.') {
-    80206c52:	02e00d93          	li	s11,46
-    80206c56:	a8e5                	j	80206d4e <emake+0x286>
+    80206c72:	02e00d93          	li	s11,46
+    80206c76:	a8e5                	j	80206d6e <emake+0x286>
     char c, *p = name;
-    80206c58:	89e6                	mv	s3,s9
-    80206c5a:	bfc5                	j	80206c4a <emake+0x182>
+    80206c78:	89e6                	mv	s3,s9
+    80206c7a:	bfc5                	j	80206c6a <emake+0x182>
         if (i == 8 && p) {
-    80206c5c:	10098063          	beqz	s3,80206d5c <emake+0x294>
+    80206c7c:	10098063          	beqz	s3,80206d7c <emake+0x294>
             if (p + 1 < name) { break; }            // no '.'
-    80206c60:	0985                	addi	s3,s3,1
-    80206c62:	0959f763          	bgeu	s3,s5,80206cf0 <emake+0x228>
+    80206c80:	0985                	addi	s3,s3,1
+    80206c82:	0959f763          	bgeu	s3,s5,80206d10 <emake+0x228>
     while (i < CHAR_SHORT_NAME) {
-    80206c66:	f6040793          	addi	a5,s0,-160
-    80206c6a:	97ca                	add	a5,a5,s2
-    80206c6c:	f6140713          	addi	a4,s0,-159
-    80206c70:	974a                	add	a4,a4,s2
-    80206c72:	46a9                	li	a3,10
-    80206c74:	412686bb          	subw	a3,a3,s2
-    80206c78:	1682                	slli	a3,a3,0x20
-    80206c7a:	9281                	srli	a3,a3,0x20
-    80206c7c:	9736                	add	a4,a4,a3
+    80206c86:	f6040793          	addi	a5,s0,-160
+    80206c8a:	97ca                	add	a5,a5,s2
+    80206c8c:	f6140713          	addi	a4,s0,-159
+    80206c90:	974a                	add	a4,a4,s2
+    80206c92:	46a9                	li	a3,10
+    80206c94:	412686bb          	subw	a3,a3,s2
+    80206c98:	1682                	slli	a3,a3,0x20
+    80206c9a:	9281                	srli	a3,a3,0x20
+    80206c9c:	9736                	add	a4,a4,a3
         shortname[i++] = ' ';
-    80206c7e:	02000693          	li	a3,32
-    80206c82:	00d78023          	sb	a3,0(a5)
+    80206c9e:	02000693          	li	a3,32
+    80206ca2:	00d78023          	sb	a3,0(a5)
     while (i < CHAR_SHORT_NAME) {
-    80206c86:	0785                	addi	a5,a5,1
-    80206c88:	fee79de3          	bne	a5,a4,80206c82 <emake+0x1ba>
+    80206ca6:	0785                	addi	a5,a5,1
+    80206ca8:	fee79de3          	bne	a5,a4,80206ca2 <emake+0x1ba>
         de.lne.checksum = cal_checksum((uchar *)shortname);
-    80206c8c:	f6040513          	addi	a0,s0,-160
-    80206c90:	00000097          	auipc	ra,0x0
-    80206c94:	e0a080e7          	jalr	-502(ra) # 80206a9a <cal_checksum>
-    80206c98:	f6a40ea3          	sb	a0,-131(s0)
+    80206cac:	f6040513          	addi	a0,s0,-160
+    80206cb0:	00000097          	auipc	ra,0x0
+    80206cb4:	e0a080e7          	jalr	-502(ra) # 80206aba <cal_checksum>
+    80206cb8:	f6a40ea3          	sb	a0,-131(s0)
         de.lne.attr = ATTR_LONG_NAME;
-    80206c9c:	47bd                	li	a5,15
-    80206c9e:	f6f40da3          	sb	a5,-133(s0)
+    80206cbc:	47bd                	li	a5,15
+    80206cbe:	f6f40da3          	sb	a5,-133(s0)
         for (int i = entcnt; i > 0; i--) {
-    80206ca2:	f5843783          	ld	a5,-168(s0)
-    80206ca6:	14f05763          	blez	a5,80206df4 <emake+0x32c>
-    80206caa:	f5042783          	lw	a5,-176(s0)
-    80206cae:	37fd                	addiw	a5,a5,-1
-    80206cb0:	f4f42223          	sw	a5,-188(s0)
-    80206cb4:	00179a9b          	slliw	s5,a5,0x1
-    80206cb8:	00fa8abb          	addw	s5,s5,a5
-    80206cbc:	002a9a9b          	slliw	s5,s5,0x2
-    80206cc0:	00fa8abb          	addw	s5,s5,a5
-    80206cc4:	9ae6                	add	s5,s5,s9
-    80206cc6:	89ea                	mv	s3,s10
-    80206cc8:	8be2                	mv	s7,s8
+    80206cc2:	f5843783          	ld	a5,-168(s0)
+    80206cc6:	14f05763          	blez	a5,80206e14 <emake+0x32c>
+    80206cca:	f5042783          	lw	a5,-176(s0)
+    80206cce:	37fd                	addiw	a5,a5,-1
+    80206cd0:	f4f42223          	sw	a5,-188(s0)
+    80206cd4:	00179a9b          	slliw	s5,a5,0x1
+    80206cd8:	00fa8abb          	addw	s5,s5,a5
+    80206cdc:	002a9a9b          	slliw	s5,s5,0x2
+    80206ce0:	00fa8abb          	addw	s5,s5,a5
+    80206ce4:	9ae6                	add	s5,s5,s9
+    80206ce6:	89ea                	mv	s3,s10
+    80206ce8:	8be2                	mv	s7,s8
             for (int j = 1; j <= CHAR_LONG_NAME; j++) {
-    80206cca:	4b05                	li	s6,1
+    80206cea:	4b05                	li	s6,1
             int end = 0;
-    80206ccc:	4901                	li	s2,0
+    80206cec:	4901                	li	s2,0
             uint8 *w = (uint8 *)de.lne.name1;
-    80206cce:	f7140793          	addi	a5,s0,-143
-    80206cd2:	f4f43423          	sd	a5,-184(s0)
-    80206cd6:	0ff00493          	li	s1,255
+    80206cee:	f7140793          	addi	a5,s0,-143
+    80206cf2:	f4f43423          	sd	a5,-184(s0)
+    80206cf6:	0ff00493          	li	s1,255
                 switch (j) {
-    80206cda:	f7e40793          	addi	a5,s0,-130
-    80206cde:	f4f43c23          	sd	a5,-168(s0)
+    80206cfa:	f7e40793          	addi	a5,s0,-130
+    80206cfe:	f4f43c23          	sd	a5,-168(s0)
                     case 11:    w = (uint8 *)de.lne.name3; break;
-    80206ce2:	f8c40793          	addi	a5,s0,-116
-    80206ce6:	f4f43823          	sd	a5,-176(s0)
+    80206d02:	f8c40793          	addi	a5,s0,-116
+    80206d06:	f4f43823          	sd	a5,-176(s0)
             rw_clus(dp->cur_clus, 1, 0, (uint64)&de, off2, sizeof(de));
-    80206cea:	f7040d93          	addi	s11,s0,-144
-    80206cee:	a8d9                	j	80206dc4 <emake+0x2fc>
+    80206d0a:	f7040d93          	addi	s11,s0,-144
+    80206d0e:	a8d9                	j	80206de4 <emake+0x2fc>
                 name = p + 1, p = 0;
-    80206cf0:	8ace                	mv	s5,s3
-    80206cf2:	4981                	li	s3,0
-    80206cf4:	a019                	j	80206cfa <emake+0x232>
+    80206d10:	8ace                	mv	s5,s3
+    80206d12:	4981                	li	s3,0
+    80206d14:	a019                	j	80206d1a <emake+0x232>
             if (name > p) {                    // last '.'
-    80206cf6:	0159e463          	bltu	s3,s5,80206cfe <emake+0x236>
+    80206d16:	0159e463          	bltu	s3,s5,80206d1e <emake+0x236>
                 c = '_';
-    80206cfa:	87ca                	mv	a5,s2
-    80206cfc:	a0b9                	j	80206d4a <emake+0x282>
+    80206d1a:	87ca                	mv	a5,s2
+    80206d1c:	a0b9                	j	80206d6a <emake+0x282>
                 memset(shortname + i, ' ', 8 - i);
-    80206cfe:	4621                	li	a2,8
-    80206d00:	4126063b          	subw	a2,a2,s2
-    80206d04:	02000593          	li	a1,32
-    80206d08:	f6040513          	addi	a0,s0,-160
-    80206d0c:	954a                	add	a0,a0,s2
-    80206d0e:	ffffa097          	auipc	ra,0xffffa
-    80206d12:	a7c080e7          	jalr	-1412(ra) # 8020078a <memset>
+    80206d1e:	4621                	li	a2,8
+    80206d20:	4126063b          	subw	a2,a2,s2
+    80206d24:	02000593          	li	a1,32
+    80206d28:	f6040513          	addi	a0,s0,-160
+    80206d2c:	954a                	add	a0,a0,s2
+    80206d2e:	ffffa097          	auipc	ra,0xffffa
+    80206d32:	a5c080e7          	jalr	-1444(ra) # 8020078a <memset>
                 i = 8, p = 0;
-    80206d16:	4981                	li	s3,0
-    80206d18:	4921                	li	s2,8
-    80206d1a:	b7c5                	j	80206cfa <emake+0x232>
+    80206d36:	4981                	li	s3,0
+    80206d38:	4921                	li	s2,8
+    80206d3a:	b7c5                	j	80206d1a <emake+0x232>
             if (strchr(illegal, c) != NULL) {
-    80206d1c:	85a6                	mv	a1,s1
-    80206d1e:	0000a517          	auipc	a0,0xa
-    80206d22:	14a50513          	addi	a0,a0,330 # 80210e68 <illegal.0>
-    80206d26:	ffffa097          	auipc	ra,0xffffa
-    80206d2a:	cba080e7          	jalr	-838(ra) # 802009e0 <strchr>
-    80206d2e:	c119                	beqz	a0,80206d34 <emake+0x26c>
+    80206d3c:	85a6                	mv	a1,s1
+    80206d3e:	0000a517          	auipc	a0,0xa
+    80206d42:	12a50513          	addi	a0,a0,298 # 80210e68 <illegal.0>
+    80206d46:	ffffa097          	auipc	ra,0xffffa
+    80206d4a:	c9a080e7          	jalr	-870(ra) # 802009e0 <strchr>
+    80206d4e:	c119                	beqz	a0,80206d54 <emake+0x26c>
                 c = '_';
-    80206d30:	05f00493          	li	s1,95
+    80206d50:	05f00493          	li	s1,95
         shortname[i++] = c;
-    80206d34:	0019079b          	addiw	a5,s2,1
-    80206d38:	f9090713          	addi	a4,s2,-112
-    80206d3c:	00870933          	add	s2,a4,s0
-    80206d40:	fc990823          	sb	s1,-48(s2)
+    80206d54:	0019079b          	addiw	a5,s2,1
+    80206d58:	f9090713          	addi	a4,s2,-112
+    80206d5c:	00870933          	add	s2,a4,s0
+    80206d60:	fc990823          	sb	s1,-48(s2)
     while (i < CHAR_SHORT_NAME && (c = *name++)) {
-    80206d44:	4729                	li	a4,10
-    80206d46:	f4f743e3          	blt	a4,a5,80206c8c <emake+0x1c4>
+    80206d64:	4729                	li	a4,10
+    80206d66:	f4f743e3          	blt	a4,a5,80206cac <emake+0x1c4>
                 c = '_';
-    80206d4a:	84d6                	mv	s1,s5
-    80206d4c:	893e                	mv	s2,a5
+    80206d6a:	84d6                	mv	s1,s5
+    80206d6c:	893e                	mv	s2,a5
     while (i < CHAR_SHORT_NAME && (c = *name++)) {
-    80206d4e:	00148a93          	addi	s5,s1,1
-    80206d52:	0004c483          	lbu	s1,0(s1)
-    80206d56:	d881                	beqz	s1,80206c66 <emake+0x19e>
+    80206d6e:	00148a93          	addi	s5,s1,1
+    80206d72:	0004c483          	lbu	s1,0(s1)
+    80206d76:	d881                	beqz	s1,80206c86 <emake+0x19e>
         if (i == 8 && p) {
-    80206d58:	f16902e3          	beq	s2,s6,80206c5c <emake+0x194>
+    80206d78:	f16902e3          	beq	s2,s6,80206c7c <emake+0x194>
         if (c == ' ') { continue; }
-    80206d5c:	f9748fe3          	beq	s1,s7,80206cfa <emake+0x232>
+    80206d7c:	f9748fe3          	beq	s1,s7,80206d1a <emake+0x232>
         if (c == '.') {
-    80206d60:	f9b48be3          	beq	s1,s11,80206cf6 <emake+0x22e>
+    80206d80:	f9b48be3          	beq	s1,s11,80206d16 <emake+0x22e>
         if (c >= 'a' && c <= 'z') {
-    80206d64:	f9f4879b          	addiw	a5,s1,-97
-    80206d68:	0ff7f793          	zext.b	a5,a5
-    80206d6c:	4765                	li	a4,25
-    80206d6e:	faf767e3          	bltu	a4,a5,80206d1c <emake+0x254>
+    80206d84:	f9f4879b          	addiw	a5,s1,-97
+    80206d88:	0ff7f793          	zext.b	a5,a5
+    80206d8c:	4765                	li	a4,25
+    80206d8e:	faf767e3          	bltu	a4,a5,80206d3c <emake+0x254>
             c += 'A' - 'a';
-    80206d72:	3481                	addiw	s1,s1,-32
-    80206d74:	0ff4f493          	zext.b	s1,s1
-    80206d78:	bf75                	j	80206d34 <emake+0x26c>
+    80206d92:	3481                	addiw	s1,s1,-32
+    80206d94:	0ff4f493          	zext.b	s1,s1
+    80206d98:	bf75                	j	80206d54 <emake+0x26c>
                 de.lne.order |= LAST_LONG_ENTRY;
-    80206d7a:	0407e793          	ori	a5,a5,64
-    80206d7e:	a0b9                	j	80206dcc <emake+0x304>
+    80206d9a:	0407e793          	ori	a5,a5,64
+    80206d9e:	a0b9                	j	80206dec <emake+0x304>
                     if ((*w++ = *p++) == 0) {
-    80206d80:	00054683          	lbu	a3,0(a0)
-    80206d84:	0016b593          	seqz	a1,a3
+    80206da0:	00054683          	lbu	a3,0(a0)
+    80206da4:	0016b593          	seqz	a1,a3
                     *w++ = 0;
-    80206d88:	00270813          	addi	a6,a4,2
+    80206da8:	00270813          	addi	a6,a4,2
                     if ((*w++ = *p++) == 0) {
-    80206d8c:	0505                	addi	a0,a0,1
+    80206dac:	0505                	addi	a0,a0,1
                     *w++ = 0;
-    80206d8e:	864a                	mv	a2,s2
-    80206d90:	a8cd                	j	80206e82 <emake+0x3ba>
+    80206dae:	864a                	mv	a2,s2
+    80206db0:	a8cd                	j	80206ea2 <emake+0x3ba>
             uint off2 = reloc_clus(dp, off, 1);
-    80206d92:	865a                	mv	a2,s6
-    80206d94:	85de                	mv	a1,s7
-    80206d96:	8552                	mv	a0,s4
-    80206d98:	fffff097          	auipc	ra,0xfffff
-    80206d9c:	3dc080e7          	jalr	988(ra) # 80206174 <reloc_clus>
+    80206db2:	865a                	mv	a2,s6
+    80206db4:	85de                	mv	a1,s7
+    80206db6:	8552                	mv	a0,s4
+    80206db8:	fffff097          	auipc	ra,0xfffff
+    80206dbc:	3dc080e7          	jalr	988(ra) # 80206194 <reloc_clus>
             rw_clus(dp->cur_clus, 1, 0, (uint64)&de, off2, sizeof(de));
-    80206da0:	02000793          	li	a5,32
-    80206da4:	0005071b          	sext.w	a4,a0
-    80206da8:	86ee                	mv	a3,s11
-    80206daa:	864a                	mv	a2,s2
-    80206dac:	85da                	mv	a1,s6
-    80206dae:	10ca2503          	lw	a0,268(s4)
-    80206db2:	fffff097          	auipc	ra,0xfffff
-    80206db6:	4d2080e7          	jalr	1234(ra) # 80206284 <rw_clus>
+    80206dc0:	02000793          	li	a5,32
+    80206dc4:	0005071b          	sext.w	a4,a0
+    80206dc8:	86ee                	mv	a3,s11
+    80206dca:	864a                	mv	a2,s2
+    80206dcc:	85da                	mv	a1,s6
+    80206dce:	10ca2503          	lw	a0,268(s4)
+    80206dd2:	fffff097          	auipc	ra,0xfffff
+    80206dd6:	4d2080e7          	jalr	1234(ra) # 802062a4 <rw_clus>
             off += sizeof(de);
-    80206dba:	020b8b9b          	addiw	s7,s7,32
+    80206dda:	020b8b9b          	addiw	s7,s7,32
         for (int i = entcnt; i > 0; i--) {
-    80206dbe:	1acd                	addi	s5,s5,-13
-    80206dc0:	02098263          	beqz	s3,80206de4 <emake+0x31c>
+    80206dde:	1acd                	addi	s5,s5,-13
+    80206de0:	02098263          	beqz	s3,80206e04 <emake+0x31c>
             if ((de.lne.order = i) == entcnt) {
-    80206dc4:	0ff9f793          	zext.b	a5,s3
-    80206dc8:	fba789e3          	beq	a5,s10,80206d7a <emake+0x2b2>
-    80206dcc:	f6f40823          	sb	a5,-144(s0)
+    80206de4:	0ff9f793          	zext.b	a5,s3
+    80206de8:	fba789e3          	beq	a5,s10,80206d9a <emake+0x2b2>
+    80206dec:	f6f40823          	sb	a5,-144(s0)
             char *p = ep->filename + (i - 1) * CHAR_LONG_NAME;
-    80206dd0:	39fd                	addiw	s3,s3,-1
-    80206dd2:	8556                	mv	a0,s5
+    80206df0:	39fd                	addiw	s3,s3,-1
+    80206df2:	8556                	mv	a0,s5
             for (int j = 1; j <= CHAR_LONG_NAME; j++) {
-    80206dd4:	87da                	mv	a5,s6
+    80206df4:	87da                	mv	a5,s6
             int end = 0;
-    80206dd6:	85ca                	mv	a1,s2
+    80206df6:	85ca                	mv	a1,s2
             uint8 *w = (uint8 *)de.lne.name1;
-    80206dd8:	f4843703          	ld	a4,-184(s0)
+    80206df8:	f4843703          	ld	a4,-184(s0)
                 switch (j) {
-    80206ddc:	4895                	li	a7,5
-    80206dde:	432d                	li	t1,11
+    80206dfc:	4895                	li	a7,5
+    80206dfe:	432d                	li	t1,11
             for (int j = 1; j <= CHAR_LONG_NAME; j++) {
-    80206de0:	4e39                	li	t3,14
-    80206de2:	a859                	j	80206e78 <emake+0x3b0>
-    80206de4:	020c0c1b          	addiw	s8,s8,32
-    80206de8:	f4442783          	lw	a5,-188(s0)
-    80206dec:	0057979b          	slliw	a5,a5,0x5
-    80206df0:	01878c3b          	addw	s8,a5,s8
+    80206e00:	4e39                	li	t3,14
+    80206e02:	a859                	j	80206e98 <emake+0x3b0>
+    80206e04:	020c0c1b          	addiw	s8,s8,32
+    80206e08:	f4442783          	lw	a5,-188(s0)
+    80206e0c:	0057979b          	slliw	a5,a5,0x5
+    80206e10:	01878c3b          	addw	s8,a5,s8
         memset(&de, 0, sizeof(de));
-    80206df4:	02000613          	li	a2,32
-    80206df8:	4581                	li	a1,0
-    80206dfa:	f7040493          	addi	s1,s0,-144
-    80206dfe:	8526                	mv	a0,s1
-    80206e00:	ffffa097          	auipc	ra,0xffffa
-    80206e04:	98a080e7          	jalr	-1654(ra) # 8020078a <memset>
+    80206e14:	02000613          	li	a2,32
+    80206e18:	4581                	li	a1,0
+    80206e1a:	f7040493          	addi	s1,s0,-144
+    80206e1e:	8526                	mv	a0,s1
+    80206e20:	ffffa097          	auipc	ra,0xffffa
+    80206e24:	96a080e7          	jalr	-1686(ra) # 8020078a <memset>
         strncpy(de.sne.name, shortname, sizeof(de.sne.name));
-    80206e08:	462d                	li	a2,11
-    80206e0a:	f6040593          	addi	a1,s0,-160
-    80206e0e:	8526                	mv	a0,s1
-    80206e10:	ffffa097          	auipc	ra,0xffffa
-    80206e14:	a88080e7          	jalr	-1400(ra) # 80200898 <strncpy>
+    80206e28:	462d                	li	a2,11
+    80206e2a:	f6040593          	addi	a1,s0,-160
+    80206e2e:	8526                	mv	a0,s1
+    80206e30:	ffffa097          	auipc	ra,0xffffa
+    80206e34:	a68080e7          	jalr	-1432(ra) # 80200898 <strncpy>
         de.sne.attr = ep->attribute;
-    80206e18:	100cc783          	lbu	a5,256(s9)
-    80206e1c:	f6f40da3          	sb	a5,-133(s0)
+    80206e38:	100cc783          	lbu	a5,256(s9)
+    80206e3c:	f6f40da3          	sb	a5,-133(s0)
         de.sne.fst_clus_hi = (uint16)(ep->first_clus >> 16);      // first clus high 16 bits
-    80206e20:	104ca783          	lw	a5,260(s9)
-    80206e24:	0107d71b          	srliw	a4,a5,0x10
-    80206e28:	f8e41223          	sh	a4,-124(s0)
+    80206e40:	104ca783          	lw	a5,260(s9)
+    80206e44:	0107d71b          	srliw	a4,a5,0x10
+    80206e48:	f8e41223          	sh	a4,-124(s0)
         de.sne.fst_clus_lo = (uint16)(ep->first_clus & 0xffff);     // low 16 bits
-    80206e2c:	f8f41523          	sh	a5,-118(s0)
+    80206e4c:	f8f41523          	sh	a5,-118(s0)
         de.sne.file_size = ep->file_size;                         // filesize is updated in eupdate()
-    80206e30:	108ca783          	lw	a5,264(s9)
-    80206e34:	f8f42623          	sw	a5,-116(s0)
+    80206e50:	108ca783          	lw	a5,264(s9)
+    80206e54:	f8f42623          	sw	a5,-116(s0)
         off = reloc_clus(dp, off, 1);
-    80206e38:	4605                	li	a2,1
-    80206e3a:	85e2                	mv	a1,s8
-    80206e3c:	8552                	mv	a0,s4
-    80206e3e:	fffff097          	auipc	ra,0xfffff
-    80206e42:	336080e7          	jalr	822(ra) # 80206174 <reloc_clus>
+    80206e58:	4605                	li	a2,1
+    80206e5a:	85e2                	mv	a1,s8
+    80206e5c:	8552                	mv	a0,s4
+    80206e5e:	fffff097          	auipc	ra,0xfffff
+    80206e62:	336080e7          	jalr	822(ra) # 80206194 <reloc_clus>
         rw_clus(dp->cur_clus, 1, 0, (uint64)&de, off, sizeof(de));
-    80206e46:	02000793          	li	a5,32
-    80206e4a:	0005071b          	sext.w	a4,a0
-    80206e4e:	86a6                	mv	a3,s1
-    80206e50:	4601                	li	a2,0
-    80206e52:	4585                	li	a1,1
-    80206e54:	10ca2503          	lw	a0,268(s4)
-    80206e58:	fffff097          	auipc	ra,0xfffff
-    80206e5c:	42c080e7          	jalr	1068(ra) # 80206284 <rw_clus>
+    80206e66:	02000793          	li	a5,32
+    80206e6a:	0005071b          	sext.w	a4,a0
+    80206e6e:	86a6                	mv	a3,s1
+    80206e70:	4601                	li	a2,0
+    80206e72:	4585                	li	a1,1
+    80206e74:	10ca2503          	lw	a0,268(s4)
+    80206e78:	fffff097          	auipc	ra,0xfffff
+    80206e7c:	42c080e7          	jalr	1068(ra) # 802062a4 <rw_clus>
 }
-    80206e60:	74aa                	ld	s1,168(sp)
-    80206e62:	790a                	ld	s2,160(sp)
-    80206e64:	69ea                	ld	s3,152(sp)
-    80206e66:	6aaa                	ld	s5,136(sp)
-    80206e68:	6b0a                	ld	s6,128(sp)
-    80206e6a:	7be6                	ld	s7,120(sp)
-    80206e6c:	7d06                	ld	s10,96(sp)
-    80206e6e:	6de6                	ld	s11,88(sp)
-    80206e70:	b9cd                	j	80206b62 <emake+0x9a>
+    80206e80:	74aa                	ld	s1,168(sp)
+    80206e82:	790a                	ld	s2,160(sp)
+    80206e84:	69ea                	ld	s3,152(sp)
+    80206e86:	6aaa                	ld	s5,136(sp)
+    80206e88:	6b0a                	ld	s6,128(sp)
+    80206e8a:	7be6                	ld	s7,120(sp)
+    80206e8c:	7d06                	ld	s10,96(sp)
+    80206e8e:	6de6                	ld	s11,88(sp)
+    80206e90:	b9cd                	j	80206b82 <emake+0x9a>
                 switch (j) {
-    80206e72:	f5843703          	ld	a4,-168(s0)
+    80206e92:	f5843703          	ld	a4,-168(s0)
             for (int j = 1; j <= CHAR_LONG_NAME; j++) {
-    80206e76:	2785                	addiw	a5,a5,1
+    80206e96:	2785                	addiw	a5,a5,1
                 if (end) {
-    80206e78:	d581                	beqz	a1,80206d80 <emake+0x2b8>
+    80206e98:	d581                	beqz	a1,80206da0 <emake+0x2b8>
                     *w++ = 0xff;
-    80206e7a:	00270813          	addi	a6,a4,2
-    80206e7e:	86a6                	mv	a3,s1
-    80206e80:	8626                	mv	a2,s1
+    80206e9a:	00270813          	addi	a6,a4,2
+    80206e9e:	86a6                	mv	a3,s1
+    80206ea0:	8626                	mv	a2,s1
                     *w++ = 0xff;            // on k210, unaligned reading is illegal
-    80206e82:	00d70023          	sb	a3,0(a4)
+    80206ea2:	00d70023          	sb	a3,0(a4)
                     *w++ = 0xff;
-    80206e86:	00c700a3          	sb	a2,1(a4)
+    80206ea6:	00c700a3          	sb	a2,1(a4)
                 switch (j) {
-    80206e8a:	ff1784e3          	beq	a5,a7,80206e72 <emake+0x3aa>
-    80206e8e:	00678763          	beq	a5,t1,80206e9c <emake+0x3d4>
+    80206eaa:	ff1784e3          	beq	a5,a7,80206e92 <emake+0x3aa>
+    80206eae:	00678763          	beq	a5,t1,80206ebc <emake+0x3d4>
             for (int j = 1; j <= CHAR_LONG_NAME; j++) {
-    80206e92:	2785                	addiw	a5,a5,1
-    80206e94:	efc78fe3          	beq	a5,t3,80206d92 <emake+0x2ca>
-    80206e98:	8742                	mv	a4,a6
-    80206e9a:	bff9                	j	80206e78 <emake+0x3b0>
+    80206eb2:	2785                	addiw	a5,a5,1
+    80206eb4:	efc78fe3          	beq	a5,t3,80206db2 <emake+0x2ca>
+    80206eb8:	8742                	mv	a4,a6
+    80206eba:	bff9                	j	80206e98 <emake+0x3b0>
                     case 11:    w = (uint8 *)de.lne.name3; break;
-    80206e9c:	f5043703          	ld	a4,-176(s0)
-    80206ea0:	bfd9                	j	80206e76 <emake+0x3ae>
+    80206ebc:	f5043703          	ld	a4,-176(s0)
+    80206ec0:	bfd9                	j	80206e96 <emake+0x3ae>
 
-0000000080206ea2 <edup>:
+0000000080206ec2 <edup>:
 {
-    80206ea2:	1101                	addi	sp,sp,-32
-    80206ea4:	ec06                	sd	ra,24(sp)
-    80206ea6:	e822                	sd	s0,16(sp)
-    80206ea8:	e426                	sd	s1,8(sp)
-    80206eaa:	1000                	addi	s0,sp,32
-    80206eac:	84aa                	mv	s1,a0
+    80206ec2:	1101                	addi	sp,sp,-32
+    80206ec4:	ec06                	sd	ra,24(sp)
+    80206ec6:	e822                	sd	s0,16(sp)
+    80206ec8:	e426                	sd	s1,8(sp)
+    80206eca:	1000                	addi	s0,sp,32
+    80206ecc:	84aa                	mv	s1,a0
     if (entry != 0) {
-    80206eae:	c515                	beqz	a0,80206eda <edup+0x38>
+    80206ece:	c515                	beqz	a0,80206efa <edup+0x38>
         acquire(&ecache.lock);
-    80206eb0:	00026517          	auipc	a0,0x26
-    80206eb4:	d0850513          	addi	a0,a0,-760 # 8022cbb8 <ecache>
-    80206eb8:	ffffa097          	auipc	ra,0xffffa
-    80206ebc:	836080e7          	jalr	-1994(ra) # 802006ee <acquire>
+    80206ed0:	00026517          	auipc	a0,0x26
+    80206ed4:	ce850513          	addi	a0,a0,-792 # 8022cbb8 <ecache>
+    80206ed8:	ffffa097          	auipc	ra,0xffffa
+    80206edc:	816080e7          	jalr	-2026(ra) # 802006ee <acquire>
         entry->ref++;
-    80206ec0:	1184a783          	lw	a5,280(s1)
-    80206ec4:	2785                	addiw	a5,a5,1
-    80206ec6:	10f4ac23          	sw	a5,280(s1)
+    80206ee0:	1184a783          	lw	a5,280(s1)
+    80206ee4:	2785                	addiw	a5,a5,1
+    80206ee6:	10f4ac23          	sw	a5,280(s1)
         release(&ecache.lock);
-    80206eca:	00026517          	auipc	a0,0x26
-    80206ece:	cee50513          	addi	a0,a0,-786 # 8022cbb8 <ecache>
-    80206ed2:	ffffa097          	auipc	ra,0xffffa
-    80206ed6:	870080e7          	jalr	-1936(ra) # 80200742 <release>
+    80206eea:	00026517          	auipc	a0,0x26
+    80206eee:	cce50513          	addi	a0,a0,-818 # 8022cbb8 <ecache>
+    80206ef2:	ffffa097          	auipc	ra,0xffffa
+    80206ef6:	850080e7          	jalr	-1968(ra) # 80200742 <release>
 }
-    80206eda:	8526                	mv	a0,s1
-    80206edc:	60e2                	ld	ra,24(sp)
-    80206ede:	6442                	ld	s0,16(sp)
-    80206ee0:	64a2                	ld	s1,8(sp)
-    80206ee2:	6105                	addi	sp,sp,32
-    80206ee4:	8082                	ret
+    80206efa:	8526                	mv	a0,s1
+    80206efc:	60e2                	ld	ra,24(sp)
+    80206efe:	6442                	ld	s0,16(sp)
+    80206f00:	64a2                	ld	s1,8(sp)
+    80206f02:	6105                	addi	sp,sp,32
+    80206f04:	8082                	ret
 
-0000000080206ee6 <eupdate>:
+0000000080206f06 <eupdate>:
     if (!entry->dirty || entry->valid != 1) { return; }
-    80206ee6:	11554783          	lbu	a5,277(a0)
-    80206eea:	c3e5                	beqz	a5,80206fca <eupdate+0xe4>
+    80206f06:	11554783          	lbu	a5,277(a0)
+    80206f0a:	c3e5                	beqz	a5,80206fea <eupdate+0xe4>
 {
-    80206eec:	711d                	addi	sp,sp,-96
-    80206eee:	ec86                	sd	ra,88(sp)
-    80206ef0:	e8a2                	sd	s0,80(sp)
-    80206ef2:	e4a6                	sd	s1,72(sp)
-    80206ef4:	1080                	addi	s0,sp,96
-    80206ef6:	84aa                	mv	s1,a0
+    80206f0c:	711d                	addi	sp,sp,-96
+    80206f0e:	ec86                	sd	ra,88(sp)
+    80206f10:	e8a2                	sd	s0,80(sp)
+    80206f12:	e4a6                	sd	s1,72(sp)
+    80206f14:	1080                	addi	s0,sp,96
+    80206f16:	84aa                	mv	s1,a0
     if (!entry->dirty || entry->valid != 1) { return; }
-    80206ef8:	11651703          	lh	a4,278(a0)
-    80206efc:	4785                	li	a5,1
-    80206efe:	00f70763          	beq	a4,a5,80206f0c <eupdate+0x26>
+    80206f18:	11651703          	lh	a4,278(a0)
+    80206f1c:	4785                	li	a5,1
+    80206f1e:	00f70763          	beq	a4,a5,80206f2c <eupdate+0x26>
 }
-    80206f02:	60e6                	ld	ra,88(sp)
-    80206f04:	6446                	ld	s0,80(sp)
-    80206f06:	64a6                	ld	s1,72(sp)
-    80206f08:	6125                	addi	sp,sp,96
-    80206f0a:	8082                	ret
-    80206f0c:	e0ca                	sd	s2,64(sp)
-    80206f0e:	fc4e                	sd	s3,56(sp)
+    80206f22:	60e6                	ld	ra,88(sp)
+    80206f24:	6446                	ld	s0,80(sp)
+    80206f26:	64a6                	ld	s1,72(sp)
+    80206f28:	6125                	addi	sp,sp,96
+    80206f2a:	8082                	ret
+    80206f2c:	e0ca                	sd	s2,64(sp)
+    80206f2e:	fc4e                	sd	s3,56(sp)
     uint entcnt = 0;
-    80206f10:	fc042623          	sw	zero,-52(s0)
+    80206f30:	fc042623          	sw	zero,-52(s0)
     uint32 off = reloc_clus(entry->parent, entry->off, 0);
-    80206f14:	4601                	li	a2,0
-    80206f16:	11c52583          	lw	a1,284(a0)
-    80206f1a:	12053503          	ld	a0,288(a0)
-    80206f1e:	fffff097          	auipc	ra,0xfffff
-    80206f22:	256080e7          	jalr	598(ra) # 80206174 <reloc_clus>
-    rw_clus(entry->parent->cur_clus, 0, 0, (uint64) &entcnt, off, 1);
-    80206f26:	1204b803          	ld	a6,288(s1)
-    80206f2a:	4785                	li	a5,1
-    80206f2c:	0005071b          	sext.w	a4,a0
-    80206f30:	fcc40693          	addi	a3,s0,-52
     80206f34:	4601                	li	a2,0
-    80206f36:	4581                	li	a1,0
-    80206f38:	10c82503          	lw	a0,268(a6)
-    80206f3c:	fffff097          	auipc	ra,0xfffff
-    80206f40:	348080e7          	jalr	840(ra) # 80206284 <rw_clus>
+    80206f36:	11c52583          	lw	a1,284(a0)
+    80206f3a:	12053503          	ld	a0,288(a0)
+    80206f3e:	fffff097          	auipc	ra,0xfffff
+    80206f42:	256080e7          	jalr	598(ra) # 80206194 <reloc_clus>
+    rw_clus(entry->parent->cur_clus, 0, 0, (uint64) &entcnt, off, 1);
+    80206f46:	1204b803          	ld	a6,288(s1)
+    80206f4a:	4785                	li	a5,1
+    80206f4c:	0005071b          	sext.w	a4,a0
+    80206f50:	fcc40693          	addi	a3,s0,-52
+    80206f54:	4601                	li	a2,0
+    80206f56:	4581                	li	a1,0
+    80206f58:	10c82503          	lw	a0,268(a6)
+    80206f5c:	fffff097          	auipc	ra,0xfffff
+    80206f60:	348080e7          	jalr	840(ra) # 802062a4 <rw_clus>
     entcnt &= ~LAST_LONG_ENTRY;
-    80206f44:	fcc42583          	lw	a1,-52(s0)
-    80206f48:	fbf5f593          	andi	a1,a1,-65
-    80206f4c:	fcb42623          	sw	a1,-52(s0)
+    80206f64:	fcc42583          	lw	a1,-52(s0)
+    80206f68:	fbf5f593          	andi	a1,a1,-65
+    80206f6c:	fcb42623          	sw	a1,-52(s0)
     off = reloc_clus(entry->parent, entry->off + (entcnt << 5), 0);
-    80206f50:	0055959b          	slliw	a1,a1,0x5
-    80206f54:	11c4a783          	lw	a5,284(s1)
-    80206f58:	4601                	li	a2,0
-    80206f5a:	9dbd                	addw	a1,a1,a5
-    80206f5c:	1204b503          	ld	a0,288(s1)
-    80206f60:	fffff097          	auipc	ra,0xfffff
-    80206f64:	214080e7          	jalr	532(ra) # 80206174 <reloc_clus>
-    80206f68:	0005099b          	sext.w	s3,a0
+    80206f70:	0055959b          	slliw	a1,a1,0x5
+    80206f74:	11c4a783          	lw	a5,284(s1)
+    80206f78:	4601                	li	a2,0
+    80206f7a:	9dbd                	addw	a1,a1,a5
+    80206f7c:	1204b503          	ld	a0,288(s1)
+    80206f80:	fffff097          	auipc	ra,0xfffff
+    80206f84:	214080e7          	jalr	532(ra) # 80206194 <reloc_clus>
+    80206f88:	0005099b          	sext.w	s3,a0
     rw_clus(entry->parent->cur_clus, 0, 0, (uint64)&de, off, sizeof(de));
-    80206f6c:	1204b503          	ld	a0,288(s1)
-    80206f70:	02000793          	li	a5,32
-    80206f74:	874e                	mv	a4,s3
-    80206f76:	fa840913          	addi	s2,s0,-88
-    80206f7a:	86ca                	mv	a3,s2
-    80206f7c:	4601                	li	a2,0
-    80206f7e:	4581                	li	a1,0
-    80206f80:	10c52503          	lw	a0,268(a0)
-    80206f84:	fffff097          	auipc	ra,0xfffff
-    80206f88:	300080e7          	jalr	768(ra) # 80206284 <rw_clus>
+    80206f8c:	1204b503          	ld	a0,288(s1)
+    80206f90:	02000793          	li	a5,32
+    80206f94:	874e                	mv	a4,s3
+    80206f96:	fa840913          	addi	s2,s0,-88
+    80206f9a:	86ca                	mv	a3,s2
+    80206f9c:	4601                	li	a2,0
+    80206f9e:	4581                	li	a1,0
+    80206fa0:	10c52503          	lw	a0,268(a0)
+    80206fa4:	fffff097          	auipc	ra,0xfffff
+    80206fa8:	300080e7          	jalr	768(ra) # 802062a4 <rw_clus>
     de.sne.fst_clus_hi = (uint16)(entry->first_clus >> 16);
-    80206f8c:	1044a783          	lw	a5,260(s1)
-    80206f90:	0107d71b          	srliw	a4,a5,0x10
-    80206f94:	fae41e23          	sh	a4,-68(s0)
+    80206fac:	1044a783          	lw	a5,260(s1)
+    80206fb0:	0107d71b          	srliw	a4,a5,0x10
+    80206fb4:	fae41e23          	sh	a4,-68(s0)
     de.sne.fst_clus_lo = (uint16)(entry->first_clus & 0xffff);
-    80206f98:	fcf41123          	sh	a5,-62(s0)
+    80206fb8:	fcf41123          	sh	a5,-62(s0)
     de.sne.file_size = entry->file_size;
-    80206f9c:	1084a783          	lw	a5,264(s1)
-    80206fa0:	fcf42223          	sw	a5,-60(s0)
+    80206fbc:	1084a783          	lw	a5,264(s1)
+    80206fc0:	fcf42223          	sw	a5,-60(s0)
     rw_clus(entry->parent->cur_clus, 1, 0, (uint64)&de, off, sizeof(de));
-    80206fa4:	1204b503          	ld	a0,288(s1)
-    80206fa8:	02000793          	li	a5,32
-    80206fac:	874e                	mv	a4,s3
-    80206fae:	86ca                	mv	a3,s2
-    80206fb0:	4601                	li	a2,0
-    80206fb2:	4585                	li	a1,1
-    80206fb4:	10c52503          	lw	a0,268(a0)
-    80206fb8:	fffff097          	auipc	ra,0xfffff
-    80206fbc:	2cc080e7          	jalr	716(ra) # 80206284 <rw_clus>
+    80206fc4:	1204b503          	ld	a0,288(s1)
+    80206fc8:	02000793          	li	a5,32
+    80206fcc:	874e                	mv	a4,s3
+    80206fce:	86ca                	mv	a3,s2
+    80206fd0:	4601                	li	a2,0
+    80206fd2:	4585                	li	a1,1
+    80206fd4:	10c52503          	lw	a0,268(a0)
+    80206fd8:	fffff097          	auipc	ra,0xfffff
+    80206fdc:	2cc080e7          	jalr	716(ra) # 802062a4 <rw_clus>
     entry->dirty = 0;
-    80206fc0:	10048aa3          	sb	zero,277(s1)
-    80206fc4:	6906                	ld	s2,64(sp)
-    80206fc6:	79e2                	ld	s3,56(sp)
-    80206fc8:	bf2d                	j	80206f02 <eupdate+0x1c>
-    80206fca:	8082                	ret
+    80206fe0:	10048aa3          	sb	zero,277(s1)
+    80206fe4:	6906                	ld	s2,64(sp)
+    80206fe6:	79e2                	ld	s3,56(sp)
+    80206fe8:	bf2d                	j	80206f22 <eupdate+0x1c>
+    80206fea:	8082                	ret
 
-0000000080206fcc <eremove>:
+0000000080206fec <eremove>:
     if (entry->valid != 1) { return; }
-    80206fcc:	11651703          	lh	a4,278(a0)
-    80206fd0:	4785                	li	a5,1
-    80206fd2:	00f70363          	beq	a4,a5,80206fd8 <eremove+0xc>
-    80206fd6:	8082                	ret
+    80206fec:	11651703          	lh	a4,278(a0)
+    80206ff0:	4785                	li	a5,1
+    80206ff2:	00f70363          	beq	a4,a5,80206ff8 <eremove+0xc>
+    80206ff6:	8082                	ret
 {
-    80206fd8:	715d                	addi	sp,sp,-80
-    80206fda:	e486                	sd	ra,72(sp)
-    80206fdc:	e0a2                	sd	s0,64(sp)
-    80206fde:	fc26                	sd	s1,56(sp)
-    80206fe0:	f84a                	sd	s2,48(sp)
-    80206fe2:	f44e                	sd	s3,40(sp)
-    80206fe4:	f052                	sd	s4,32(sp)
-    80206fe6:	ec56                	sd	s5,24(sp)
-    80206fe8:	0880                	addi	s0,sp,80
-    80206fea:	89aa                	mv	s3,a0
+    80206ff8:	715d                	addi	sp,sp,-80
+    80206ffa:	e486                	sd	ra,72(sp)
+    80206ffc:	e0a2                	sd	s0,64(sp)
+    80206ffe:	fc26                	sd	s1,56(sp)
+    80207000:	f84a                	sd	s2,48(sp)
+    80207002:	f44e                	sd	s3,40(sp)
+    80207004:	f052                	sd	s4,32(sp)
+    80207006:	ec56                	sd	s5,24(sp)
+    80207008:	0880                	addi	s0,sp,80
+    8020700a:	89aa                	mv	s3,a0
     uint entcnt = 0;
-    80206fec:	fa042e23          	sw	zero,-68(s0)
+    8020700c:	fa042e23          	sw	zero,-68(s0)
     uint32 off = entry->off;
-    80206ff0:	11c52a03          	lw	s4,284(a0)
+    80207010:	11c52a03          	lw	s4,284(a0)
     uint32 off2 = reloc_clus(entry->parent, off, 0);
-    80206ff4:	4601                	li	a2,0
-    80206ff6:	85d2                	mv	a1,s4
-    80206ff8:	12053503          	ld	a0,288(a0)
-    80206ffc:	fffff097          	auipc	ra,0xfffff
-    80207000:	178080e7          	jalr	376(ra) # 80206174 <reloc_clus>
-    80207004:	0005049b          	sext.w	s1,a0
-    rw_clus(entry->parent->cur_clus, 0, 0, (uint64) &entcnt, off2, 1);
-    80207008:	1209b503          	ld	a0,288(s3)
-    8020700c:	4785                	li	a5,1
-    8020700e:	8726                	mv	a4,s1
-    80207010:	fbc40693          	addi	a3,s0,-68
     80207014:	4601                	li	a2,0
-    80207016:	4581                	li	a1,0
-    80207018:	10c52503          	lw	a0,268(a0)
+    80207016:	85d2                	mv	a1,s4
+    80207018:	12053503          	ld	a0,288(a0)
     8020701c:	fffff097          	auipc	ra,0xfffff
-    80207020:	268080e7          	jalr	616(ra) # 80206284 <rw_clus>
+    80207020:	178080e7          	jalr	376(ra) # 80206194 <reloc_clus>
+    80207024:	0005049b          	sext.w	s1,a0
+    rw_clus(entry->parent->cur_clus, 0, 0, (uint64) &entcnt, off2, 1);
+    80207028:	1209b503          	ld	a0,288(s3)
+    8020702c:	4785                	li	a5,1
+    8020702e:	8726                	mv	a4,s1
+    80207030:	fbc40693          	addi	a3,s0,-68
+    80207034:	4601                	li	a2,0
+    80207036:	4581                	li	a1,0
+    80207038:	10c52503          	lw	a0,268(a0)
+    8020703c:	fffff097          	auipc	ra,0xfffff
+    80207040:	268080e7          	jalr	616(ra) # 802062a4 <rw_clus>
     entcnt &= ~LAST_LONG_ENTRY;
-    80207024:	fbc42783          	lw	a5,-68(s0)
-    80207028:	fbf7f793          	andi	a5,a5,-65
-    8020702c:	faf42e23          	sw	a5,-68(s0)
+    80207044:	fbc42783          	lw	a5,-68(s0)
+    80207048:	fbf7f793          	andi	a5,a5,-65
+    8020704c:	faf42e23          	sw	a5,-68(s0)
     uint8 flag = EMPTY_ENTRY;
-    80207030:	5795                	li	a5,-27
-    80207032:	faf40da3          	sb	a5,-69(s0)
+    80207050:	5795                	li	a5,-27
+    80207052:	faf40da3          	sb	a5,-69(s0)
     for (int i = 0; i <= entcnt; i++) {
-    80207036:	4901                	li	s2,0
+    80207056:	4901                	li	s2,0
         rw_clus(entry->parent->cur_clus, 1, 0, (uint64) &flag, off2, 1);
-    80207038:	fbb40a93          	addi	s5,s0,-69
-    8020703c:	1209b503          	ld	a0,288(s3)
-    80207040:	4785                	li	a5,1
-    80207042:	8726                	mv	a4,s1
-    80207044:	86d6                	mv	a3,s5
-    80207046:	4601                	li	a2,0
-    80207048:	4585                	li	a1,1
-    8020704a:	10c52503          	lw	a0,268(a0)
-    8020704e:	fffff097          	auipc	ra,0xfffff
-    80207052:	236080e7          	jalr	566(ra) # 80206284 <rw_clus>
+    80207058:	fbb40a93          	addi	s5,s0,-69
+    8020705c:	1209b503          	ld	a0,288(s3)
+    80207060:	4785                	li	a5,1
+    80207062:	8726                	mv	a4,s1
+    80207064:	86d6                	mv	a3,s5
+    80207066:	4601                	li	a2,0
+    80207068:	4585                	li	a1,1
+    8020706a:	10c52503          	lw	a0,268(a0)
+    8020706e:	fffff097          	auipc	ra,0xfffff
+    80207072:	236080e7          	jalr	566(ra) # 802062a4 <rw_clus>
         off += 32;
-    80207056:	020a0a1b          	addiw	s4,s4,32
+    80207076:	020a0a1b          	addiw	s4,s4,32
         off2 = reloc_clus(entry->parent, off, 0);
-    8020705a:	4601                	li	a2,0
-    8020705c:	85d2                	mv	a1,s4
-    8020705e:	1209b503          	ld	a0,288(s3)
-    80207062:	fffff097          	auipc	ra,0xfffff
-    80207066:	112080e7          	jalr	274(ra) # 80206174 <reloc_clus>
-    8020706a:	0005049b          	sext.w	s1,a0
+    8020707a:	4601                	li	a2,0
+    8020707c:	85d2                	mv	a1,s4
+    8020707e:	1209b503          	ld	a0,288(s3)
+    80207082:	fffff097          	auipc	ra,0xfffff
+    80207086:	112080e7          	jalr	274(ra) # 80206194 <reloc_clus>
+    8020708a:	0005049b          	sext.w	s1,a0
     for (int i = 0; i <= entcnt; i++) {
-    8020706e:	0019079b          	addiw	a5,s2,1
-    80207072:	0007891b          	sext.w	s2,a5
-    80207076:	fbc42703          	lw	a4,-68(s0)
-    8020707a:	fd2771e3          	bgeu	a4,s2,8020703c <eremove+0x70>
+    8020708e:	0019079b          	addiw	a5,s2,1
+    80207092:	0007891b          	sext.w	s2,a5
+    80207096:	fbc42703          	lw	a4,-68(s0)
+    8020709a:	fd2771e3          	bgeu	a4,s2,8020705c <eremove+0x70>
     entry->valid = -1;
-    8020707e:	57fd                	li	a5,-1
-    80207080:	10f99b23          	sh	a5,278(s3)
+    8020709e:	57fd                	li	a5,-1
+    802070a0:	10f99b23          	sh	a5,278(s3)
 }
-    80207084:	60a6                	ld	ra,72(sp)
-    80207086:	6406                	ld	s0,64(sp)
-    80207088:	74e2                	ld	s1,56(sp)
-    8020708a:	7942                	ld	s2,48(sp)
-    8020708c:	79a2                	ld	s3,40(sp)
-    8020708e:	7a02                	ld	s4,32(sp)
-    80207090:	6ae2                	ld	s5,24(sp)
-    80207092:	6161                	addi	sp,sp,80
-    80207094:	8082                	ret
+    802070a4:	60a6                	ld	ra,72(sp)
+    802070a6:	6406                	ld	s0,64(sp)
+    802070a8:	74e2                	ld	s1,56(sp)
+    802070aa:	7942                	ld	s2,48(sp)
+    802070ac:	79a2                	ld	s3,40(sp)
+    802070ae:	7a02                	ld	s4,32(sp)
+    802070b0:	6ae2                	ld	s5,24(sp)
+    802070b2:	6161                	addi	sp,sp,80
+    802070b4:	8082                	ret
 
-0000000080207096 <etrunc>:
+00000000802070b6 <etrunc>:
 {
-    80207096:	7179                	addi	sp,sp,-48
-    80207098:	f406                	sd	ra,40(sp)
-    8020709a:	f022                	sd	s0,32(sp)
-    8020709c:	ec26                	sd	s1,24(sp)
-    8020709e:	e052                	sd	s4,0(sp)
-    802070a0:	1800                	addi	s0,sp,48
-    802070a2:	8a2a                	mv	s4,a0
+    802070b6:	7179                	addi	sp,sp,-48
+    802070b8:	f406                	sd	ra,40(sp)
+    802070ba:	f022                	sd	s0,32(sp)
+    802070bc:	ec26                	sd	s1,24(sp)
+    802070be:	e052                	sd	s4,0(sp)
+    802070c0:	1800                	addi	s0,sp,48
+    802070c2:	8a2a                	mv	s4,a0
     for (uint32 clus = entry->first_clus; clus >= 2 && clus < FAT32_EOC; ) {
-    802070a4:	10452483          	lw	s1,260(a0)
-    802070a8:	ffe4871b          	addiw	a4,s1,-2
-    802070ac:	100007b7          	lui	a5,0x10000
-    802070b0:	17d5                	addi	a5,a5,-11 # ffffff5 <_entry-0x7020000b>
-    802070b2:	02e7ea63          	bltu	a5,a4,802070e6 <etrunc+0x50>
-    802070b6:	e84a                	sd	s2,16(sp)
-    802070b8:	e44e                	sd	s3,8(sp)
-    802070ba:	89be                	mv	s3,a5
+    802070c4:	10452483          	lw	s1,260(a0)
+    802070c8:	ffe4871b          	addiw	a4,s1,-2
+    802070cc:	100007b7          	lui	a5,0x10000
+    802070d0:	17d5                	addi	a5,a5,-11 # ffffff5 <_entry-0x7020000b>
+    802070d2:	02e7ea63          	bltu	a5,a4,80207106 <etrunc+0x50>
+    802070d6:	e84a                	sd	s2,16(sp)
+    802070d8:	e44e                	sd	s3,8(sp)
+    802070da:	89be                	mv	s3,a5
         uint32 next = read_fat(clus);
-    802070bc:	0004891b          	sext.w	s2,s1
-    802070c0:	8526                	mv	a0,s1
-    802070c2:	fffff097          	auipc	ra,0xfffff
-    802070c6:	e7c080e7          	jalr	-388(ra) # 80205f3e <read_fat>
-    802070ca:	0005049b          	sext.w	s1,a0
+    802070dc:	0004891b          	sext.w	s2,s1
+    802070e0:	8526                	mv	a0,s1
+    802070e2:	fffff097          	auipc	ra,0xfffff
+    802070e6:	e7c080e7          	jalr	-388(ra) # 80205f5e <read_fat>
+    802070ea:	0005049b          	sext.w	s1,a0
     write_fat(cluster, 0);
-    802070ce:	4581                	li	a1,0
-    802070d0:	854a                	mv	a0,s2
-    802070d2:	fffff097          	auipc	ra,0xfffff
-    802070d6:	022080e7          	jalr	34(ra) # 802060f4 <write_fat>
+    802070ee:	4581                	li	a1,0
+    802070f0:	854a                	mv	a0,s2
+    802070f2:	fffff097          	auipc	ra,0xfffff
+    802070f6:	022080e7          	jalr	34(ra) # 80206114 <write_fat>
     for (uint32 clus = entry->first_clus; clus >= 2 && clus < FAT32_EOC; ) {
-    802070da:	ffe4879b          	addiw	a5,s1,-2
-    802070de:	fcf9ffe3          	bgeu	s3,a5,802070bc <etrunc+0x26>
-    802070e2:	6942                	ld	s2,16(sp)
-    802070e4:	69a2                	ld	s3,8(sp)
+    802070fa:	ffe4879b          	addiw	a5,s1,-2
+    802070fe:	fcf9ffe3          	bgeu	s3,a5,802070dc <etrunc+0x26>
+    80207102:	6942                	ld	s2,16(sp)
+    80207104:	69a2                	ld	s3,8(sp)
     entry->file_size = 0;
-    802070e6:	100a2423          	sw	zero,264(s4)
+    80207106:	100a2423          	sw	zero,264(s4)
     entry->first_clus = 0;
-    802070ea:	100a2223          	sw	zero,260(s4)
+    8020710a:	100a2223          	sw	zero,260(s4)
     entry->dirty = 1;
-    802070ee:	4785                	li	a5,1
-    802070f0:	10fa0aa3          	sb	a5,277(s4)
+    8020710e:	4785                	li	a5,1
+    80207110:	10fa0aa3          	sb	a5,277(s4)
 }
-    802070f4:	70a2                	ld	ra,40(sp)
-    802070f6:	7402                	ld	s0,32(sp)
-    802070f8:	64e2                	ld	s1,24(sp)
-    802070fa:	6a02                	ld	s4,0(sp)
-    802070fc:	6145                	addi	sp,sp,48
-    802070fe:	8082                	ret
+    80207114:	70a2                	ld	ra,40(sp)
+    80207116:	7402                	ld	s0,32(sp)
+    80207118:	64e2                	ld	s1,24(sp)
+    8020711a:	6a02                	ld	s4,0(sp)
+    8020711c:	6145                	addi	sp,sp,48
+    8020711e:	8082                	ret
 
-0000000080207100 <elock>:
+0000000080207120 <elock>:
 {
-    80207100:	1141                	addi	sp,sp,-16
-    80207102:	e406                	sd	ra,8(sp)
-    80207104:	e022                	sd	s0,0(sp)
-    80207106:	0800                	addi	s0,sp,16
+    80207120:	1141                	addi	sp,sp,-16
+    80207122:	e406                	sd	ra,8(sp)
+    80207124:	e022                	sd	s0,0(sp)
+    80207126:	0800                	addi	s0,sp,16
     if (entry == 0 || entry->ref < 1)
-    80207108:	cd19                	beqz	a0,80207126 <elock+0x26>
-    8020710a:	11852783          	lw	a5,280(a0)
-    8020710e:	00f05c63          	blez	a5,80207126 <elock+0x26>
+    80207128:	cd19                	beqz	a0,80207146 <elock+0x26>
+    8020712a:	11852783          	lw	a5,280(a0)
+    8020712e:	00f05c63          	blez	a5,80207146 <elock+0x26>
     acquiresleep(&entry->lock);
-    80207112:	13850513          	addi	a0,a0,312
-    80207116:	ffffd097          	auipc	ra,0xffffd
-    8020711a:	f38080e7          	jalr	-200(ra) # 8020404e <acquiresleep>
+    80207132:	13850513          	addi	a0,a0,312
+    80207136:	ffffd097          	auipc	ra,0xffffd
+    8020713a:	f18080e7          	jalr	-232(ra) # 8020404e <acquiresleep>
 }
-    8020711e:	60a2                	ld	ra,8(sp)
-    80207120:	6402                	ld	s0,0(sp)
-    80207122:	0141                	addi	sp,sp,16
-    80207124:	8082                	ret
+    8020713e:	60a2                	ld	ra,8(sp)
+    80207140:	6402                	ld	s0,0(sp)
+    80207142:	0141                	addi	sp,sp,16
+    80207144:	8082                	ret
         panic("elock");
-    80207126:	00004517          	auipc	a0,0x4
-    8020712a:	bf250513          	addi	a0,a0,-1038 # 8020ad18 <etext+0xd18>
-    8020712e:	ffff9097          	auipc	ra,0xffff9
-    80207132:	016080e7          	jalr	22(ra) # 80200144 <panic>
+    80207146:	00004517          	auipc	a0,0x4
+    8020714a:	bd250513          	addi	a0,a0,-1070 # 8020ad18 <etext+0xd18>
+    8020714e:	ffff9097          	auipc	ra,0xffff9
+    80207152:	ff6080e7          	jalr	-10(ra) # 80200144 <panic>
 
-0000000080207136 <eunlock>:
+0000000080207156 <eunlock>:
 {
-    80207136:	1101                	addi	sp,sp,-32
-    80207138:	ec06                	sd	ra,24(sp)
-    8020713a:	e822                	sd	s0,16(sp)
-    8020713c:	e426                	sd	s1,8(sp)
-    8020713e:	e04a                	sd	s2,0(sp)
-    80207140:	1000                	addi	s0,sp,32
+    80207156:	1101                	addi	sp,sp,-32
+    80207158:	ec06                	sd	ra,24(sp)
+    8020715a:	e822                	sd	s0,16(sp)
+    8020715c:	e426                	sd	s1,8(sp)
+    8020715e:	e04a                	sd	s2,0(sp)
+    80207160:	1000                	addi	s0,sp,32
     if (entry == 0 || !holdingsleep(&entry->lock) || entry->ref < 1)
-    80207142:	c90d                	beqz	a0,80207174 <eunlock+0x3e>
-    80207144:	84aa                	mv	s1,a0
-    80207146:	13850913          	addi	s2,a0,312
-    8020714a:	854a                	mv	a0,s2
-    8020714c:	ffffd097          	auipc	ra,0xffffd
-    80207150:	f9c080e7          	jalr	-100(ra) # 802040e8 <holdingsleep>
-    80207154:	c105                	beqz	a0,80207174 <eunlock+0x3e>
-    80207156:	1184a783          	lw	a5,280(s1)
-    8020715a:	00f05d63          	blez	a5,80207174 <eunlock+0x3e>
+    80207162:	c90d                	beqz	a0,80207194 <eunlock+0x3e>
+    80207164:	84aa                	mv	s1,a0
+    80207166:	13850913          	addi	s2,a0,312
+    8020716a:	854a                	mv	a0,s2
+    8020716c:	ffffd097          	auipc	ra,0xffffd
+    80207170:	f7c080e7          	jalr	-132(ra) # 802040e8 <holdingsleep>
+    80207174:	c105                	beqz	a0,80207194 <eunlock+0x3e>
+    80207176:	1184a783          	lw	a5,280(s1)
+    8020717a:	00f05d63          	blez	a5,80207194 <eunlock+0x3e>
     releasesleep(&entry->lock);
-    8020715e:	854a                	mv	a0,s2
-    80207160:	ffffd097          	auipc	ra,0xffffd
-    80207164:	f44080e7          	jalr	-188(ra) # 802040a4 <releasesleep>
+    8020717e:	854a                	mv	a0,s2
+    80207180:	ffffd097          	auipc	ra,0xffffd
+    80207184:	f24080e7          	jalr	-220(ra) # 802040a4 <releasesleep>
 }
-    80207168:	60e2                	ld	ra,24(sp)
-    8020716a:	6442                	ld	s0,16(sp)
-    8020716c:	64a2                	ld	s1,8(sp)
-    8020716e:	6902                	ld	s2,0(sp)
-    80207170:	6105                	addi	sp,sp,32
-    80207172:	8082                	ret
+    80207188:	60e2                	ld	ra,24(sp)
+    8020718a:	6442                	ld	s0,16(sp)
+    8020718c:	64a2                	ld	s1,8(sp)
+    8020718e:	6902                	ld	s2,0(sp)
+    80207190:	6105                	addi	sp,sp,32
+    80207192:	8082                	ret
         panic("eunlock");
-    80207174:	00004517          	auipc	a0,0x4
-    80207178:	bac50513          	addi	a0,a0,-1108 # 8020ad20 <etext+0xd20>
-    8020717c:	ffff9097          	auipc	ra,0xffff9
-    80207180:	fc8080e7          	jalr	-56(ra) # 80200144 <panic>
+    80207194:	00004517          	auipc	a0,0x4
+    80207198:	b8c50513          	addi	a0,a0,-1140 # 8020ad20 <etext+0xd20>
+    8020719c:	ffff9097          	auipc	ra,0xffff9
+    802071a0:	fa8080e7          	jalr	-88(ra) # 80200144 <panic>
 
-0000000080207184 <eput>:
+00000000802071a4 <eput>:
 {
-    80207184:	1101                	addi	sp,sp,-32
-    80207186:	ec06                	sd	ra,24(sp)
-    80207188:	e822                	sd	s0,16(sp)
-    8020718a:	e426                	sd	s1,8(sp)
-    8020718c:	1000                	addi	s0,sp,32
-    8020718e:	84aa                	mv	s1,a0
+    802071a4:	1101                	addi	sp,sp,-32
+    802071a6:	ec06                	sd	ra,24(sp)
+    802071a8:	e822                	sd	s0,16(sp)
+    802071aa:	e426                	sd	s1,8(sp)
+    802071ac:	1000                	addi	s0,sp,32
+    802071ae:	84aa                	mv	s1,a0
     acquire(&ecache.lock);
-    80207190:	00026517          	auipc	a0,0x26
-    80207194:	a2850513          	addi	a0,a0,-1496 # 8022cbb8 <ecache>
-    80207198:	ffff9097          	auipc	ra,0xffff9
-    8020719c:	556080e7          	jalr	1366(ra) # 802006ee <acquire>
+    802071b0:	00026517          	auipc	a0,0x26
+    802071b4:	a0850513          	addi	a0,a0,-1528 # 8022cbb8 <ecache>
+    802071b8:	ffff9097          	auipc	ra,0xffff9
+    802071bc:	536080e7          	jalr	1334(ra) # 802006ee <acquire>
     if (entry != &root && entry->valid != 0 && entry->ref == 1) {
-    802071a0:	00026797          	auipc	a5,0x26
-    802071a4:	8b078793          	addi	a5,a5,-1872 # 8022ca50 <root>
-    802071a8:	00f48a63          	beq	s1,a5,802071bc <eput+0x38>
-    802071ac:	11649783          	lh	a5,278(s1)
-    802071b0:	c791                	beqz	a5,802071bc <eput+0x38>
-    802071b2:	1184a703          	lw	a4,280(s1)
-    802071b6:	4785                	li	a5,1
-    802071b8:	02f70463          	beq	a4,a5,802071e0 <eput+0x5c>
+    802071c0:	00026797          	auipc	a5,0x26
+    802071c4:	89078793          	addi	a5,a5,-1904 # 8022ca50 <root>
+    802071c8:	00f48a63          	beq	s1,a5,802071dc <eput+0x38>
+    802071cc:	11649783          	lh	a5,278(s1)
+    802071d0:	c791                	beqz	a5,802071dc <eput+0x38>
+    802071d2:	1184a703          	lw	a4,280(s1)
+    802071d6:	4785                	li	a5,1
+    802071d8:	02f70463          	beq	a4,a5,80207200 <eput+0x5c>
     entry->ref--;
-    802071bc:	1184a783          	lw	a5,280(s1)
-    802071c0:	37fd                	addiw	a5,a5,-1
-    802071c2:	10f4ac23          	sw	a5,280(s1)
+    802071dc:	1184a783          	lw	a5,280(s1)
+    802071e0:	37fd                	addiw	a5,a5,-1
+    802071e2:	10f4ac23          	sw	a5,280(s1)
     release(&ecache.lock);
-    802071c6:	00026517          	auipc	a0,0x26
-    802071ca:	9f250513          	addi	a0,a0,-1550 # 8022cbb8 <ecache>
-    802071ce:	ffff9097          	auipc	ra,0xffff9
-    802071d2:	574080e7          	jalr	1396(ra) # 80200742 <release>
+    802071e6:	00026517          	auipc	a0,0x26
+    802071ea:	9d250513          	addi	a0,a0,-1582 # 8022cbb8 <ecache>
+    802071ee:	ffff9097          	auipc	ra,0xffff9
+    802071f2:	554080e7          	jalr	1364(ra) # 80200742 <release>
 }
-    802071d6:	60e2                	ld	ra,24(sp)
-    802071d8:	6442                	ld	s0,16(sp)
-    802071da:	64a2                	ld	s1,8(sp)
-    802071dc:	6105                	addi	sp,sp,32
-    802071de:	8082                	ret
-    802071e0:	e04a                	sd	s2,0(sp)
+    802071f6:	60e2                	ld	ra,24(sp)
+    802071f8:	6442                	ld	s0,16(sp)
+    802071fa:	64a2                	ld	s1,8(sp)
+    802071fc:	6105                	addi	sp,sp,32
+    802071fe:	8082                	ret
+    80207200:	e04a                	sd	s2,0(sp)
         acquiresleep(&entry->lock);
-    802071e2:	13848913          	addi	s2,s1,312
-    802071e6:	854a                	mv	a0,s2
-    802071e8:	ffffd097          	auipc	ra,0xffffd
-    802071ec:	e66080e7          	jalr	-410(ra) # 8020404e <acquiresleep>
+    80207202:	13848913          	addi	s2,s1,312
+    80207206:	854a                	mv	a0,s2
+    80207208:	ffffd097          	auipc	ra,0xffffd
+    8020720c:	e46080e7          	jalr	-442(ra) # 8020404e <acquiresleep>
         entry->next->prev = entry->prev;
-    802071f0:	1284b703          	ld	a4,296(s1)
-    802071f4:	1304b783          	ld	a5,304(s1)
-    802071f8:	12f73823          	sd	a5,304(a4)
+    80207210:	1284b703          	ld	a4,296(s1)
+    80207214:	1304b783          	ld	a5,304(s1)
+    80207218:	12f73823          	sd	a5,304(a4)
         entry->prev->next = entry->next;
-    802071fc:	1284b703          	ld	a4,296(s1)
-    80207200:	12e7b423          	sd	a4,296(a5)
+    8020721c:	1284b703          	ld	a4,296(s1)
+    80207220:	12e7b423          	sd	a4,296(a5)
         entry->next = root.next;
-    80207204:	00026797          	auipc	a5,0x26
-    80207208:	82478793          	addi	a5,a5,-2012 # 8022ca28 <fat>
-    8020720c:	1507b703          	ld	a4,336(a5)
-    80207210:	12e4b423          	sd	a4,296(s1)
+    80207224:	00026797          	auipc	a5,0x26
+    80207228:	80478793          	addi	a5,a5,-2044 # 8022ca28 <fat>
+    8020722c:	1507b703          	ld	a4,336(a5)
+    80207230:	12e4b423          	sd	a4,296(s1)
         entry->prev = &root;
-    80207214:	00026697          	auipc	a3,0x26
-    80207218:	83c68693          	addi	a3,a3,-1988 # 8022ca50 <root>
-    8020721c:	12d4b823          	sd	a3,304(s1)
+    80207234:	00026697          	auipc	a3,0x26
+    80207238:	81c68693          	addi	a3,a3,-2020 # 8022ca50 <root>
+    8020723c:	12d4b823          	sd	a3,304(s1)
         root.next->prev = entry;
-    80207220:	12973823          	sd	s1,304(a4)
+    80207240:	12973823          	sd	s1,304(a4)
         root.next = entry;
-    80207224:	1497b823          	sd	s1,336(a5)
+    80207244:	1497b823          	sd	s1,336(a5)
         release(&ecache.lock);
-    80207228:	00026517          	auipc	a0,0x26
-    8020722c:	99050513          	addi	a0,a0,-1648 # 8022cbb8 <ecache>
-    80207230:	ffff9097          	auipc	ra,0xffff9
-    80207234:	512080e7          	jalr	1298(ra) # 80200742 <release>
+    80207248:	00026517          	auipc	a0,0x26
+    8020724c:	97050513          	addi	a0,a0,-1680 # 8022cbb8 <ecache>
+    80207250:	ffff9097          	auipc	ra,0xffff9
+    80207254:	4f2080e7          	jalr	1266(ra) # 80200742 <release>
         if (entry->valid == -1) {       // this means some one has called eremove()
-    80207238:	11649703          	lh	a4,278(s1)
-    8020723c:	57fd                	li	a5,-1
-    8020723e:	06f70463          	beq	a4,a5,802072a6 <eput+0x122>
+    80207258:	11649703          	lh	a4,278(s1)
+    8020725c:	57fd                	li	a5,-1
+    8020725e:	06f70463          	beq	a4,a5,802072c6 <eput+0x122>
             elock(entry->parent);
-    80207242:	1204b503          	ld	a0,288(s1)
-    80207246:	00000097          	auipc	ra,0x0
-    8020724a:	eba080e7          	jalr	-326(ra) # 80207100 <elock>
+    80207262:	1204b503          	ld	a0,288(s1)
+    80207266:	00000097          	auipc	ra,0x0
+    8020726a:	eba080e7          	jalr	-326(ra) # 80207120 <elock>
             eupdate(entry);
-    8020724e:	8526                	mv	a0,s1
-    80207250:	00000097          	auipc	ra,0x0
-    80207254:	c96080e7          	jalr	-874(ra) # 80206ee6 <eupdate>
+    8020726e:	8526                	mv	a0,s1
+    80207270:	00000097          	auipc	ra,0x0
+    80207274:	c96080e7          	jalr	-874(ra) # 80206f06 <eupdate>
             eunlock(entry->parent);
-    80207258:	1204b503          	ld	a0,288(s1)
-    8020725c:	00000097          	auipc	ra,0x0
-    80207260:	eda080e7          	jalr	-294(ra) # 80207136 <eunlock>
+    80207278:	1204b503          	ld	a0,288(s1)
+    8020727c:	00000097          	auipc	ra,0x0
+    80207280:	eda080e7          	jalr	-294(ra) # 80207156 <eunlock>
         releasesleep(&entry->lock);
-    80207264:	854a                	mv	a0,s2
-    80207266:	ffffd097          	auipc	ra,0xffffd
-    8020726a:	e3e080e7          	jalr	-450(ra) # 802040a4 <releasesleep>
+    80207284:	854a                	mv	a0,s2
+    80207286:	ffffd097          	auipc	ra,0xffffd
+    8020728a:	e1e080e7          	jalr	-482(ra) # 802040a4 <releasesleep>
         struct dirent *eparent = entry->parent;
-    8020726e:	1204b903          	ld	s2,288(s1)
+    8020728e:	1204b903          	ld	s2,288(s1)
         acquire(&ecache.lock);
-    80207272:	00026517          	auipc	a0,0x26
-    80207276:	94650513          	addi	a0,a0,-1722 # 8022cbb8 <ecache>
-    8020727a:	ffff9097          	auipc	ra,0xffff9
-    8020727e:	474080e7          	jalr	1140(ra) # 802006ee <acquire>
+    80207292:	00026517          	auipc	a0,0x26
+    80207296:	92650513          	addi	a0,a0,-1754 # 8022cbb8 <ecache>
+    8020729a:	ffff9097          	auipc	ra,0xffff9
+    8020729e:	454080e7          	jalr	1108(ra) # 802006ee <acquire>
         entry->ref--;
-    80207282:	1184a783          	lw	a5,280(s1)
-    80207286:	37fd                	addiw	a5,a5,-1
-    80207288:	10f4ac23          	sw	a5,280(s1)
+    802072a2:	1184a783          	lw	a5,280(s1)
+    802072a6:	37fd                	addiw	a5,a5,-1
+    802072a8:	10f4ac23          	sw	a5,280(s1)
         release(&ecache.lock);
-    8020728c:	00026517          	auipc	a0,0x26
-    80207290:	92c50513          	addi	a0,a0,-1748 # 8022cbb8 <ecache>
-    80207294:	ffff9097          	auipc	ra,0xffff9
-    80207298:	4ae080e7          	jalr	1198(ra) # 80200742 <release>
+    802072ac:	00026517          	auipc	a0,0x26
+    802072b0:	90c50513          	addi	a0,a0,-1780 # 8022cbb8 <ecache>
+    802072b4:	ffff9097          	auipc	ra,0xffff9
+    802072b8:	48e080e7          	jalr	1166(ra) # 80200742 <release>
         if (entry->ref == 0) {
-    8020729c:	1184a783          	lw	a5,280(s1)
-    802072a0:	cb89                	beqz	a5,802072b2 <eput+0x12e>
-    802072a2:	6902                	ld	s2,0(sp)
-    802072a4:	bf0d                	j	802071d6 <eput+0x52>
+    802072bc:	1184a783          	lw	a5,280(s1)
+    802072c0:	cb89                	beqz	a5,802072d2 <eput+0x12e>
+    802072c2:	6902                	ld	s2,0(sp)
+    802072c4:	bf0d                	j	802071f6 <eput+0x52>
             etrunc(entry);
-    802072a6:	8526                	mv	a0,s1
-    802072a8:	00000097          	auipc	ra,0x0
-    802072ac:	dee080e7          	jalr	-530(ra) # 80207096 <etrunc>
-    802072b0:	bf55                	j	80207264 <eput+0xe0>
+    802072c6:	8526                	mv	a0,s1
+    802072c8:	00000097          	auipc	ra,0x0
+    802072cc:	dee080e7          	jalr	-530(ra) # 802070b6 <etrunc>
+    802072d0:	bf55                	j	80207284 <eput+0xe0>
             eput(eparent);
-    802072b2:	854a                	mv	a0,s2
-    802072b4:	00000097          	auipc	ra,0x0
-    802072b8:	ed0080e7          	jalr	-304(ra) # 80207184 <eput>
-    802072bc:	6902                	ld	s2,0(sp)
-    802072be:	bf21                	j	802071d6 <eput+0x52>
+    802072d2:	854a                	mv	a0,s2
+    802072d4:	00000097          	auipc	ra,0x0
+    802072d8:	ed0080e7          	jalr	-304(ra) # 802071a4 <eput>
+    802072dc:	6902                	ld	s2,0(sp)
+    802072de:	bf21                	j	802071f6 <eput+0x52>
 
-00000000802072c0 <estat>:
+00000000802072e0 <estat>:
 {
-    802072c0:	1141                	addi	sp,sp,-16
-    802072c2:	e422                	sd	s0,8(sp)
-    802072c4:	0800                	addi	s0,sp,16
+    802072e0:	1141                	addi	sp,sp,-16
+    802072e2:	e422                	sd	s0,8(sp)
+    802072e4:	0800                	addi	s0,sp,16
   st->dev = de->dev;
-    802072c6:	11454783          	lbu	a5,276(a0)
-    802072ca:	e19c                	sd	a5,0(a1)
+    802072e6:	11454783          	lbu	a5,276(a0)
+    802072ea:	e19c                	sd	a5,0(a1)
   st->ino = 0;
-    802072cc:	0005b423          	sd	zero,8(a1)
+    802072ec:	0005b423          	sd	zero,8(a1)
   st->type = (de->attribute & ATTR_DIRECTORY) ? T_DIR : T_FILE;
-    802072d0:	10054783          	lbu	a5,256(a0)
-    802072d4:	8bc1                	andi	a5,a5,16
-    802072d6:	0017b793          	seqz	a5,a5
-    802072da:	0785                	addi	a5,a5,1
-    802072dc:	c99c                	sw	a5,16(a1)
+    802072f0:	10054783          	lbu	a5,256(a0)
+    802072f4:	8bc1                	andi	a5,a5,16
+    802072f6:	0017b793          	seqz	a5,a5
+    802072fa:	0785                	addi	a5,a5,1
+    802072fc:	c99c                	sw	a5,16(a1)
   st->nlink = 1;
-    802072de:	4785                	li	a5,1
-    802072e0:	c9dc                	sw	a5,20(a1)
+    802072fe:	4785                	li	a5,1
+    80207300:	c9dc                	sw	a5,20(a1)
   st->size = de->file_size;
-    802072e2:	10856783          	lwu	a5,264(a0)
-    802072e6:	f99c                	sd	a5,48(a1)
+    80207302:	10856783          	lwu	a5,264(a0)
+    80207306:	f99c                	sd	a5,48(a1)
 }
-    802072e8:	6422                	ld	s0,8(sp)
-    802072ea:	0141                	addi	sp,sp,16
-    802072ec:	8082                	ret
+    80207308:	6422                	ld	s0,8(sp)
+    8020730a:	0141                	addi	sp,sp,16
+    8020730c:	8082                	ret
 
-00000000802072ee <enext>:
+000000008020730e <enext>:
  * @return  -1      meet the end of dir
  *          0       find empty slots
  *          1       find a file with all its entries
  */
 int enext(struct dirent *dp, struct dirent *ep, uint off, int *count)
 {
-    802072ee:	7119                	addi	sp,sp,-128
-    802072f0:	fc86                	sd	ra,120(sp)
-    802072f2:	f8a2                	sd	s0,112(sp)
-    802072f4:	0100                	addi	s0,sp,128
+    8020730e:	7119                	addi	sp,sp,-128
+    80207310:	fc86                	sd	ra,120(sp)
+    80207312:	f8a2                	sd	s0,112(sp)
+    80207314:	0100                	addi	s0,sp,128
     if (!(dp->attribute & ATTR_DIRECTORY))
-    802072f6:	10054783          	lbu	a5,256(a0)
-    802072fa:	8bc1                	andi	a5,a5,16
-    802072fc:	cf8d                	beqz	a5,80207336 <enext+0x48>
-    802072fe:	f4a6                	sd	s1,104(sp)
-    80207300:	f0ca                	sd	s2,96(sp)
-    80207302:	ecce                	sd	s3,88(sp)
-    80207304:	e4d6                	sd	s5,72(sp)
-    80207306:	892a                	mv	s2,a0
-    80207308:	89ae                	mv	s3,a1
-    8020730a:	84b2                	mv	s1,a2
-    8020730c:	8ab6                	mv	s5,a3
+    80207316:	10054783          	lbu	a5,256(a0)
+    8020731a:	8bc1                	andi	a5,a5,16
+    8020731c:	cf8d                	beqz	a5,80207356 <enext+0x48>
+    8020731e:	f4a6                	sd	s1,104(sp)
+    80207320:	f0ca                	sd	s2,96(sp)
+    80207322:	ecce                	sd	s3,88(sp)
+    80207324:	e4d6                	sd	s5,72(sp)
+    80207326:	892a                	mv	s2,a0
+    80207328:	89ae                	mv	s3,a1
+    8020732a:	84b2                	mv	s1,a2
+    8020732c:	8ab6                	mv	s5,a3
         panic("enext not dir");
     if (ep->valid)
-    8020730e:	11659783          	lh	a5,278(a1)
-    80207312:	e3b9                	bnez	a5,80207358 <enext+0x6a>
+    8020732e:	11659783          	lh	a5,278(a1)
+    80207332:	e3b9                	bnez	a5,80207378 <enext+0x6a>
         panic("enext ep valid");
     if (off % 32)
-    80207314:	01f67793          	andi	a5,a2,31
-    80207318:	efa9                	bnez	a5,80207372 <enext+0x84>
+    80207334:	01f67793          	andi	a5,a2,31
+    80207338:	efa9                	bnez	a5,80207392 <enext+0x84>
         panic("enext not align");
     if (dp->valid != 1) { return -1; }
-    8020731a:	11651703          	lh	a4,278(a0)
-    8020731e:	4785                	li	a5,1
-    80207320:	557d                	li	a0,-1
-    80207322:	06f70563          	beq	a4,a5,8020738c <enext+0x9e>
+    8020733a:	11651703          	lh	a4,278(a0)
+    8020733e:	4785                	li	a5,1
+    80207340:	557d                	li	a0,-1
+    80207342:	06f70563          	beq	a4,a5,802073ac <enext+0x9e>
             read_entry_info(ep, &de);
             return 1;
         }
     }
     return -1;
 }
-    80207326:	74a6                	ld	s1,104(sp)
-    80207328:	7906                	ld	s2,96(sp)
-    8020732a:	69e6                	ld	s3,88(sp)
-    8020732c:	6aa6                	ld	s5,72(sp)
-    8020732e:	70e6                	ld	ra,120(sp)
-    80207330:	7446                	ld	s0,112(sp)
-    80207332:	6109                	addi	sp,sp,128
-    80207334:	8082                	ret
-    80207336:	f4a6                	sd	s1,104(sp)
-    80207338:	f0ca                	sd	s2,96(sp)
-    8020733a:	ecce                	sd	s3,88(sp)
-    8020733c:	e8d2                	sd	s4,80(sp)
-    8020733e:	e4d6                	sd	s5,72(sp)
-    80207340:	e0da                	sd	s6,64(sp)
-    80207342:	fc5e                	sd	s7,56(sp)
-    80207344:	f862                	sd	s8,48(sp)
-    80207346:	f466                	sd	s9,40(sp)
+    80207346:	74a6                	ld	s1,104(sp)
+    80207348:	7906                	ld	s2,96(sp)
+    8020734a:	69e6                	ld	s3,88(sp)
+    8020734c:	6aa6                	ld	s5,72(sp)
+    8020734e:	70e6                	ld	ra,120(sp)
+    80207350:	7446                	ld	s0,112(sp)
+    80207352:	6109                	addi	sp,sp,128
+    80207354:	8082                	ret
+    80207356:	f4a6                	sd	s1,104(sp)
+    80207358:	f0ca                	sd	s2,96(sp)
+    8020735a:	ecce                	sd	s3,88(sp)
+    8020735c:	e8d2                	sd	s4,80(sp)
+    8020735e:	e4d6                	sd	s5,72(sp)
+    80207360:	e0da                	sd	s6,64(sp)
+    80207362:	fc5e                	sd	s7,56(sp)
+    80207364:	f862                	sd	s8,48(sp)
+    80207366:	f466                	sd	s9,40(sp)
         panic("enext not dir");
-    80207348:	00004517          	auipc	a0,0x4
-    8020734c:	9e050513          	addi	a0,a0,-1568 # 8020ad28 <etext+0xd28>
-    80207350:	ffff9097          	auipc	ra,0xffff9
-    80207354:	df4080e7          	jalr	-524(ra) # 80200144 <panic>
-    80207358:	e8d2                	sd	s4,80(sp)
-    8020735a:	e0da                	sd	s6,64(sp)
-    8020735c:	fc5e                	sd	s7,56(sp)
-    8020735e:	f862                	sd	s8,48(sp)
-    80207360:	f466                	sd	s9,40(sp)
+    80207368:	00004517          	auipc	a0,0x4
+    8020736c:	9c050513          	addi	a0,a0,-1600 # 8020ad28 <etext+0xd28>
+    80207370:	ffff9097          	auipc	ra,0xffff9
+    80207374:	dd4080e7          	jalr	-556(ra) # 80200144 <panic>
+    80207378:	e8d2                	sd	s4,80(sp)
+    8020737a:	e0da                	sd	s6,64(sp)
+    8020737c:	fc5e                	sd	s7,56(sp)
+    8020737e:	f862                	sd	s8,48(sp)
+    80207380:	f466                	sd	s9,40(sp)
         panic("enext ep valid");
-    80207362:	00004517          	auipc	a0,0x4
-    80207366:	9d650513          	addi	a0,a0,-1578 # 8020ad38 <etext+0xd38>
-    8020736a:	ffff9097          	auipc	ra,0xffff9
-    8020736e:	dda080e7          	jalr	-550(ra) # 80200144 <panic>
-    80207372:	e8d2                	sd	s4,80(sp)
-    80207374:	e0da                	sd	s6,64(sp)
-    80207376:	fc5e                	sd	s7,56(sp)
-    80207378:	f862                	sd	s8,48(sp)
-    8020737a:	f466                	sd	s9,40(sp)
+    80207382:	00004517          	auipc	a0,0x4
+    80207386:	9b650513          	addi	a0,a0,-1610 # 8020ad38 <etext+0xd38>
+    8020738a:	ffff9097          	auipc	ra,0xffff9
+    8020738e:	dba080e7          	jalr	-582(ra) # 80200144 <panic>
+    80207392:	e8d2                	sd	s4,80(sp)
+    80207394:	e0da                	sd	s6,64(sp)
+    80207396:	fc5e                	sd	s7,56(sp)
+    80207398:	f862                	sd	s8,48(sp)
+    8020739a:	f466                	sd	s9,40(sp)
         panic("enext not align");
-    8020737c:	00004517          	auipc	a0,0x4
-    80207380:	9cc50513          	addi	a0,a0,-1588 # 8020ad48 <etext+0xd48>
-    80207384:	ffff9097          	auipc	ra,0xffff9
-    80207388:	dc0080e7          	jalr	-576(ra) # 80200144 <panic>
-    8020738c:	e8d2                	sd	s4,80(sp)
-    8020738e:	e0da                	sd	s6,64(sp)
-    80207390:	fc5e                	sd	s7,56(sp)
-    80207392:	f862                	sd	s8,48(sp)
-    80207394:	f466                	sd	s9,40(sp)
+    8020739c:	00004517          	auipc	a0,0x4
+    802073a0:	9ac50513          	addi	a0,a0,-1620 # 8020ad48 <etext+0xd48>
+    802073a4:	ffff9097          	auipc	ra,0xffff9
+    802073a8:	da0080e7          	jalr	-608(ra) # 80200144 <panic>
+    802073ac:	e8d2                	sd	s4,80(sp)
+    802073ae:	e0da                	sd	s6,64(sp)
+    802073b0:	fc5e                	sd	s7,56(sp)
+    802073b2:	f862                	sd	s8,48(sp)
+    802073b4:	f466                	sd	s9,40(sp)
     memset(ep->filename, 0, FAT32_MAX_FILENAME + 1);
-    80207396:	10000613          	li	a2,256
-    8020739a:	4581                	li	a1,0
-    8020739c:	854e                	mv	a0,s3
-    8020739e:	ffff9097          	auipc	ra,0xffff9
-    802073a2:	3ec080e7          	jalr	1004(ra) # 8020078a <memset>
+    802073b6:	10000613          	li	a2,256
+    802073ba:	4581                	li	a1,0
+    802073bc:	854e                	mv	a0,s3
+    802073be:	ffff9097          	auipc	ra,0xffff9
+    802073c2:	3cc080e7          	jalr	972(ra) # 8020078a <memset>
     int cnt = 0;
-    802073a6:	4b01                	li	s6,0
+    802073c6:	4b01                	li	s6,0
     for (int off2; (off2 = reloc_clus(dp, off, 0)) != -1; off += 32) {
-    802073a8:	5bfd                	li	s7,-1
+    802073c8:	5bfd                	li	s7,-1
         if (rw_clus(dp->cur_clus, 0, 0, (uint64)&de, off2, 32) != 32 || de.lne.order == END_OF_ENTRY) {
-    802073aa:	f8040a13          	addi	s4,s0,-128
+    802073ca:	f8040a13          	addi	s4,s0,-128
         if (de.lne.order == EMPTY_ENTRY) {
-    802073ae:	0e500c13          	li	s8,229
+    802073ce:	0e500c13          	li	s8,229
         if (de.lne.attr == ATTR_LONG_NAME) {
-    802073b2:	4cbd                	li	s9,15
+    802073d2:	4cbd                	li	s9,15
     for (int off2; (off2 = reloc_clus(dp, off, 0)) != -1; off += 32) {
-    802073b4:	a825                	j	802073ec <enext+0xfe>
+    802073d4:	a825                	j	8020740c <enext+0xfe>
             cnt++;
-    802073b6:	2b05                	addiw	s6,s6,1
+    802073d6:	2b05                	addiw	s6,s6,1
             continue;
-    802073b8:	a805                	j	802073e8 <enext+0xfa>
+    802073d8:	a805                	j	80207408 <enext+0xfa>
             *count = cnt;
-    802073ba:	016aa023          	sw	s6,0(s5)
+    802073da:	016aa023          	sw	s6,0(s5)
             return 0;
-    802073be:	4501                	li	a0,0
-    802073c0:	6a46                	ld	s4,80(sp)
-    802073c2:	6b06                	ld	s6,64(sp)
-    802073c4:	7be2                	ld	s7,56(sp)
-    802073c6:	7c42                	ld	s8,48(sp)
-    802073c8:	7ca2                	ld	s9,40(sp)
-    802073ca:	bfb1                	j	80207326 <enext+0x38>
+    802073de:	4501                	li	a0,0
+    802073e0:	6a46                	ld	s4,80(sp)
+    802073e2:	6b06                	ld	s6,64(sp)
+    802073e4:	7be2                	ld	s7,56(sp)
+    802073e6:	7c42                	ld	s8,48(sp)
+    802073e8:	7ca2                	ld	s9,40(sp)
+    802073ea:	bfb1                	j	80207346 <enext+0x38>
             read_entry_name(ep->filename + (lcnt - 1) * CHAR_LONG_NAME, &de);
-    802073cc:	fff7079b          	addiw	a5,a4,-1
-    802073d0:	0017951b          	slliw	a0,a5,0x1
-    802073d4:	9d3d                	addw	a0,a0,a5
-    802073d6:	0025151b          	slliw	a0,a0,0x2
-    802073da:	9d3d                	addw	a0,a0,a5
-    802073dc:	85d2                	mv	a1,s4
-    802073de:	954e                	add	a0,a0,s3
-    802073e0:	fffff097          	auipc	ra,0xfffff
-    802073e4:	134080e7          	jalr	308(ra) # 80206514 <read_entry_name>
+    802073ec:	fff7079b          	addiw	a5,a4,-1
+    802073f0:	0017951b          	slliw	a0,a5,0x1
+    802073f4:	9d3d                	addw	a0,a0,a5
+    802073f6:	0025151b          	slliw	a0,a0,0x2
+    802073fa:	9d3d                	addw	a0,a0,a5
+    802073fc:	85d2                	mv	a1,s4
+    802073fe:	954e                	add	a0,a0,s3
+    80207400:	fffff097          	auipc	ra,0xfffff
+    80207404:	134080e7          	jalr	308(ra) # 80206534 <read_entry_name>
     for (int off2; (off2 = reloc_clus(dp, off, 0)) != -1; off += 32) {
-    802073e8:	0204849b          	addiw	s1,s1,32
-    802073ec:	4601                	li	a2,0
-    802073ee:	85a6                	mv	a1,s1
-    802073f0:	854a                	mv	a0,s2
-    802073f2:	fffff097          	auipc	ra,0xfffff
-    802073f6:	d82080e7          	jalr	-638(ra) # 80206174 <reloc_clus>
-    802073fa:	0b750363          	beq	a0,s7,802074a0 <enext+0x1b2>
+    80207408:	0204849b          	addiw	s1,s1,32
+    8020740c:	4601                	li	a2,0
+    8020740e:	85a6                	mv	a1,s1
+    80207410:	854a                	mv	a0,s2
+    80207412:	fffff097          	auipc	ra,0xfffff
+    80207416:	d82080e7          	jalr	-638(ra) # 80206194 <reloc_clus>
+    8020741a:	0b750363          	beq	a0,s7,802074c0 <enext+0x1b2>
         if (rw_clus(dp->cur_clus, 0, 0, (uint64)&de, off2, 32) != 32 || de.lne.order == END_OF_ENTRY) {
-    802073fe:	02000793          	li	a5,32
-    80207402:	0005071b          	sext.w	a4,a0
-    80207406:	86d2                	mv	a3,s4
-    80207408:	4601                	li	a2,0
-    8020740a:	4581                	li	a1,0
-    8020740c:	10c92503          	lw	a0,268(s2)
-    80207410:	fffff097          	auipc	ra,0xfffff
-    80207414:	e74080e7          	jalr	-396(ra) # 80206284 <rw_clus>
-    80207418:	2501                	sext.w	a0,a0
-    8020741a:	02000793          	li	a5,32
-    8020741e:	08f51763          	bne	a0,a5,802074ac <enext+0x1be>
-    80207422:	f8044783          	lbu	a5,-128(s0)
-    80207426:	cbd1                	beqz	a5,802074ba <enext+0x1cc>
+    8020741e:	02000793          	li	a5,32
+    80207422:	0005071b          	sext.w	a4,a0
+    80207426:	86d2                	mv	a3,s4
+    80207428:	4601                	li	a2,0
+    8020742a:	4581                	li	a1,0
+    8020742c:	10c92503          	lw	a0,268(s2)
+    80207430:	fffff097          	auipc	ra,0xfffff
+    80207434:	e74080e7          	jalr	-396(ra) # 802062a4 <rw_clus>
+    80207438:	2501                	sext.w	a0,a0
+    8020743a:	02000793          	li	a5,32
+    8020743e:	08f51763          	bne	a0,a5,802074cc <enext+0x1be>
+    80207442:	f8044783          	lbu	a5,-128(s0)
+    80207446:	cbd1                	beqz	a5,802074da <enext+0x1cc>
         if (de.lne.order == EMPTY_ENTRY) {
-    80207428:	f98787e3          	beq	a5,s8,802073b6 <enext+0xc8>
+    80207448:	f98787e3          	beq	a5,s8,802073d6 <enext+0xc8>
         } else if (cnt) {
-    8020742c:	f80b17e3          	bnez	s6,802073ba <enext+0xcc>
+    8020744c:	f80b17e3          	bnez	s6,802073da <enext+0xcc>
         if (de.lne.attr == ATTR_LONG_NAME) {
-    80207430:	f8b44703          	lbu	a4,-117(s0)
-    80207434:	01971d63          	bne	a4,s9,8020744e <enext+0x160>
+    80207450:	f8b44703          	lbu	a4,-117(s0)
+    80207454:	01971d63          	bne	a4,s9,8020746e <enext+0x160>
             int lcnt = de.lne.order & ~LAST_LONG_ENTRY;
-    80207438:	0bf7f713          	andi	a4,a5,191
+    80207458:	0bf7f713          	andi	a4,a5,191
             if (de.lne.order & LAST_LONG_ENTRY) {
-    8020743c:	0407f793          	andi	a5,a5,64
-    80207440:	d7d1                	beqz	a5,802073cc <enext+0xde>
+    8020745c:	0407f793          	andi	a5,a5,64
+    80207460:	d7d1                	beqz	a5,802073ec <enext+0xde>
                 *count = lcnt + 1;                              // plus the s-n-e;
-    80207442:	0017079b          	addiw	a5,a4,1
-    80207446:	00faa023          	sw	a5,0(s5)
+    80207462:	0017079b          	addiw	a5,a4,1
+    80207466:	00faa023          	sw	a5,0(s5)
                 count = 0;
-    8020744a:	4a81                	li	s5,0
-    8020744c:	b741                	j	802073cc <enext+0xde>
+    8020746a:	4a81                	li	s5,0
+    8020746c:	b741                	j	802073ec <enext+0xde>
             if (count) {
-    8020744e:	000a8c63          	beqz	s5,80207466 <enext+0x178>
+    8020746e:	000a8c63          	beqz	s5,80207486 <enext+0x178>
                 *count = 1;
-    80207452:	4785                	li	a5,1
-    80207454:	00faa023          	sw	a5,0(s5)
+    80207472:	4785                	li	a5,1
+    80207474:	00faa023          	sw	a5,0(s5)
                 read_entry_name(ep->filename, &de);
-    80207458:	f8040593          	addi	a1,s0,-128
-    8020745c:	854e                	mv	a0,s3
-    8020745e:	fffff097          	auipc	ra,0xfffff
-    80207462:	0b6080e7          	jalr	182(ra) # 80206514 <read_entry_name>
+    80207478:	f8040593          	addi	a1,s0,-128
+    8020747c:	854e                	mv	a0,s3
+    8020747e:	fffff097          	auipc	ra,0xfffff
+    80207482:	0b6080e7          	jalr	182(ra) # 80206534 <read_entry_name>
     entry->attribute = d->sne.attr;
-    80207466:	f8b44783          	lbu	a5,-117(s0)
-    8020746a:	10f98023          	sb	a5,256(s3)
+    80207486:	f8b44783          	lbu	a5,-117(s0)
+    8020748a:	10f98023          	sb	a5,256(s3)
     entry->first_clus = ((uint32)d->sne.fst_clus_hi << 16) | d->sne.fst_clus_lo;
-    8020746e:	f9445783          	lhu	a5,-108(s0)
-    80207472:	0107979b          	slliw	a5,a5,0x10
-    80207476:	f9a45703          	lhu	a4,-102(s0)
-    8020747a:	8fd9                	or	a5,a5,a4
-    8020747c:	2781                	sext.w	a5,a5
-    8020747e:	10f9a223          	sw	a5,260(s3)
+    8020748e:	f9445783          	lhu	a5,-108(s0)
+    80207492:	0107979b          	slliw	a5,a5,0x10
+    80207496:	f9a45703          	lhu	a4,-102(s0)
+    8020749a:	8fd9                	or	a5,a5,a4
+    8020749c:	2781                	sext.w	a5,a5
+    8020749e:	10f9a223          	sw	a5,260(s3)
     entry->file_size = d->sne.file_size;
-    80207482:	f9c42703          	lw	a4,-100(s0)
-    80207486:	10e9a423          	sw	a4,264(s3)
+    802074a2:	f9c42703          	lw	a4,-100(s0)
+    802074a6:	10e9a423          	sw	a4,264(s3)
     entry->cur_clus = entry->first_clus;
-    8020748a:	10f9a623          	sw	a5,268(s3)
+    802074aa:	10f9a623          	sw	a5,268(s3)
     entry->clus_cnt = 0;
-    8020748e:	1009a823          	sw	zero,272(s3)
+    802074ae:	1009a823          	sw	zero,272(s3)
             return 1;
-    80207492:	4505                	li	a0,1
+    802074b2:	4505                	li	a0,1
 }
-    80207494:	6a46                	ld	s4,80(sp)
-    80207496:	6b06                	ld	s6,64(sp)
-    80207498:	7be2                	ld	s7,56(sp)
-    8020749a:	7c42                	ld	s8,48(sp)
-    8020749c:	7ca2                	ld	s9,40(sp)
-    8020749e:	b561                	j	80207326 <enext+0x38>
-    802074a0:	6a46                	ld	s4,80(sp)
-    802074a2:	6b06                	ld	s6,64(sp)
-    802074a4:	7be2                	ld	s7,56(sp)
-    802074a6:	7c42                	ld	s8,48(sp)
-    802074a8:	7ca2                	ld	s9,40(sp)
-    802074aa:	bdb5                	j	80207326 <enext+0x38>
+    802074b4:	6a46                	ld	s4,80(sp)
+    802074b6:	6b06                	ld	s6,64(sp)
+    802074b8:	7be2                	ld	s7,56(sp)
+    802074ba:	7c42                	ld	s8,48(sp)
+    802074bc:	7ca2                	ld	s9,40(sp)
+    802074be:	b561                	j	80207346 <enext+0x38>
+    802074c0:	6a46                	ld	s4,80(sp)
+    802074c2:	6b06                	ld	s6,64(sp)
+    802074c4:	7be2                	ld	s7,56(sp)
+    802074c6:	7c42                	ld	s8,48(sp)
+    802074c8:	7ca2                	ld	s9,40(sp)
+    802074ca:	bdb5                	j	80207346 <enext+0x38>
             return -1;
-    802074ac:	557d                	li	a0,-1
-    802074ae:	6a46                	ld	s4,80(sp)
-    802074b0:	6b06                	ld	s6,64(sp)
-    802074b2:	7be2                	ld	s7,56(sp)
-    802074b4:	7c42                	ld	s8,48(sp)
-    802074b6:	7ca2                	ld	s9,40(sp)
-    802074b8:	b5bd                	j	80207326 <enext+0x38>
-    802074ba:	557d                	li	a0,-1
-    802074bc:	6a46                	ld	s4,80(sp)
-    802074be:	6b06                	ld	s6,64(sp)
-    802074c0:	7be2                	ld	s7,56(sp)
-    802074c2:	7c42                	ld	s8,48(sp)
-    802074c4:	7ca2                	ld	s9,40(sp)
-    802074c6:	b585                	j	80207326 <enext+0x38>
+    802074cc:	557d                	li	a0,-1
+    802074ce:	6a46                	ld	s4,80(sp)
+    802074d0:	6b06                	ld	s6,64(sp)
+    802074d2:	7be2                	ld	s7,56(sp)
+    802074d4:	7c42                	ld	s8,48(sp)
+    802074d6:	7ca2                	ld	s9,40(sp)
+    802074d8:	b5bd                	j	80207346 <enext+0x38>
+    802074da:	557d                	li	a0,-1
+    802074dc:	6a46                	ld	s4,80(sp)
+    802074de:	6b06                	ld	s6,64(sp)
+    802074e0:	7be2                	ld	s7,56(sp)
+    802074e2:	7c42                	ld	s8,48(sp)
+    802074e4:	7ca2                	ld	s9,40(sp)
+    802074e6:	b585                	j	80207346 <enext+0x38>
 
-00000000802074c8 <dirlookup>:
+00000000802074e8 <dirlookup>:
  * @param   dp          entry of a directory file
  * @param   filename    target filename
  * @param   poff        offset of proper empty entry slots from the beginning of the dir
  */
 struct dirent *dirlookup(struct dirent *dp, char *filename, uint *poff)
 {
-    802074c8:	711d                	addi	sp,sp,-96
-    802074ca:	ec86                	sd	ra,88(sp)
-    802074cc:	e8a2                	sd	s0,80(sp)
-    802074ce:	e4a6                	sd	s1,72(sp)
-    802074d0:	e0ca                	sd	s2,64(sp)
-    802074d2:	fc4e                	sd	s3,56(sp)
-    802074d4:	f456                	sd	s5,40(sp)
-    802074d6:	1080                	addi	s0,sp,96
+    802074e8:	711d                	addi	sp,sp,-96
+    802074ea:	ec86                	sd	ra,88(sp)
+    802074ec:	e8a2                	sd	s0,80(sp)
+    802074ee:	e4a6                	sd	s1,72(sp)
+    802074f0:	e0ca                	sd	s2,64(sp)
+    802074f2:	fc4e                	sd	s3,56(sp)
+    802074f4:	f456                	sd	s5,40(sp)
+    802074f6:	1080                	addi	s0,sp,96
     if (!(dp->attribute & ATTR_DIRECTORY))
-    802074d8:	10054783          	lbu	a5,256(a0)
-    802074dc:	8bc1                	andi	a5,a5,16
-    802074de:	cbb1                	beqz	a5,80207532 <dirlookup+0x6a>
-    802074e0:	84aa                	mv	s1,a0
-    802074e2:	89ae                	mv	s3,a1
-    802074e4:	8ab2                	mv	s5,a2
+    802074f8:	10054783          	lbu	a5,256(a0)
+    802074fc:	8bc1                	andi	a5,a5,16
+    802074fe:	cbb1                	beqz	a5,80207552 <dirlookup+0x6a>
+    80207500:	84aa                	mv	s1,a0
+    80207502:	89ae                	mv	s3,a1
+    80207504:	8ab2                	mv	s5,a2
         panic("dirlookup not DIR");
     if (strncmp(filename, ".", FAT32_MAX_FILENAME) == 0) {
-    802074e6:	0ff00613          	li	a2,255
-    802074ea:	00004597          	auipc	a1,0x4
-    802074ee:	88658593          	addi	a1,a1,-1914 # 8020ad70 <etext+0xd70>
-    802074f2:	854e                	mv	a0,s3
-    802074f4:	ffff9097          	auipc	ra,0xffff9
-    802074f8:	36e080e7          	jalr	878(ra) # 80200862 <strncmp>
-    802074fc:	c531                	beqz	a0,80207548 <dirlookup+0x80>
+    80207506:	0ff00613          	li	a2,255
+    8020750a:	00004597          	auipc	a1,0x4
+    8020750e:	86658593          	addi	a1,a1,-1946 # 8020ad70 <etext+0xd70>
+    80207512:	854e                	mv	a0,s3
+    80207514:	ffff9097          	auipc	ra,0xffff9
+    80207518:	34e080e7          	jalr	846(ra) # 80200862 <strncmp>
+    8020751c:	c531                	beqz	a0,80207568 <dirlookup+0x80>
         return edup(dp);
     } else if (strncmp(filename, "..", FAT32_MAX_FILENAME) == 0) {
-    802074fe:	0ff00613          	li	a2,255
-    80207502:	00004597          	auipc	a1,0x4
-    80207506:	87658593          	addi	a1,a1,-1930 # 8020ad78 <etext+0xd78>
-    8020750a:	854e                	mv	a0,s3
-    8020750c:	ffff9097          	auipc	ra,0xffff9
-    80207510:	356080e7          	jalr	854(ra) # 80200862 <strncmp>
-    80207514:	e125                	bnez	a0,80207574 <dirlookup+0xac>
+    8020751e:	0ff00613          	li	a2,255
+    80207522:	00004597          	auipc	a1,0x4
+    80207526:	85658593          	addi	a1,a1,-1962 # 8020ad78 <etext+0xd78>
+    8020752a:	854e                	mv	a0,s3
+    8020752c:	ffff9097          	auipc	ra,0xffff9
+    80207530:	336080e7          	jalr	822(ra) # 80200862 <strncmp>
+    80207534:	e125                	bnez	a0,80207594 <dirlookup+0xac>
         if (dp == &root) {
-    80207516:	00025797          	auipc	a5,0x25
-    8020751a:	53a78793          	addi	a5,a5,1338 # 8022ca50 <root>
-    8020751e:	04f48463          	beq	s1,a5,80207566 <dirlookup+0x9e>
+    80207536:	00025797          	auipc	a5,0x25
+    8020753a:	51a78793          	addi	a5,a5,1306 # 8022ca50 <root>
+    8020753e:	04f48463          	beq	s1,a5,80207586 <dirlookup+0x9e>
             return edup(&root);
         }
         return edup(dp->parent);
-    80207522:	1204b503          	ld	a0,288(s1)
-    80207526:	00000097          	auipc	ra,0x0
-    8020752a:	97c080e7          	jalr	-1668(ra) # 80206ea2 <edup>
-    8020752e:	892a                	mv	s2,a0
-    80207530:	a015                	j	80207554 <dirlookup+0x8c>
-    80207532:	f852                	sd	s4,48(sp)
-    80207534:	f05a                	sd	s6,32(sp)
-    80207536:	ec5e                	sd	s7,24(sp)
+    80207542:	1204b503          	ld	a0,288(s1)
+    80207546:	00000097          	auipc	ra,0x0
+    8020754a:	97c080e7          	jalr	-1668(ra) # 80206ec2 <edup>
+    8020754e:	892a                	mv	s2,a0
+    80207550:	a015                	j	80207574 <dirlookup+0x8c>
+    80207552:	f852                	sd	s4,48(sp)
+    80207554:	f05a                	sd	s6,32(sp)
+    80207556:	ec5e                	sd	s7,24(sp)
         panic("dirlookup not DIR");
-    80207538:	00004517          	auipc	a0,0x4
-    8020753c:	82050513          	addi	a0,a0,-2016 # 8020ad58 <etext+0xd58>
-    80207540:	ffff9097          	auipc	ra,0xffff9
-    80207544:	c04080e7          	jalr	-1020(ra) # 80200144 <panic>
+    80207558:	00004517          	auipc	a0,0x4
+    8020755c:	80050513          	addi	a0,a0,-2048 # 8020ad58 <etext+0xd58>
+    80207560:	ffff9097          	auipc	ra,0xffff9
+    80207564:	be4080e7          	jalr	-1052(ra) # 80200144 <panic>
         return edup(dp);
-    80207548:	8526                	mv	a0,s1
-    8020754a:	00000097          	auipc	ra,0x0
-    8020754e:	958080e7          	jalr	-1704(ra) # 80206ea2 <edup>
-    80207552:	892a                	mv	s2,a0
+    80207568:	8526                	mv	a0,s1
+    8020756a:	00000097          	auipc	ra,0x0
+    8020756e:	958080e7          	jalr	-1704(ra) # 80206ec2 <edup>
+    80207572:	892a                	mv	s2,a0
     if (poff) {
         *poff = off;
     }
     eput(ep);
     return NULL;
 }
-    80207554:	854a                	mv	a0,s2
-    80207556:	60e6                	ld	ra,88(sp)
-    80207558:	6446                	ld	s0,80(sp)
-    8020755a:	64a6                	ld	s1,72(sp)
-    8020755c:	6906                	ld	s2,64(sp)
-    8020755e:	79e2                	ld	s3,56(sp)
-    80207560:	7aa2                	ld	s5,40(sp)
-    80207562:	6125                	addi	sp,sp,96
-    80207564:	8082                	ret
+    80207574:	854a                	mv	a0,s2
+    80207576:	60e6                	ld	ra,88(sp)
+    80207578:	6446                	ld	s0,80(sp)
+    8020757a:	64a6                	ld	s1,72(sp)
+    8020757c:	6906                	ld	s2,64(sp)
+    8020757e:	79e2                	ld	s3,56(sp)
+    80207580:	7aa2                	ld	s5,40(sp)
+    80207582:	6125                	addi	sp,sp,96
+    80207584:	8082                	ret
             return edup(&root);
-    80207566:	853e                	mv	a0,a5
-    80207568:	00000097          	auipc	ra,0x0
-    8020756c:	93a080e7          	jalr	-1734(ra) # 80206ea2 <edup>
-    80207570:	892a                	mv	s2,a0
-    80207572:	b7cd                	j	80207554 <dirlookup+0x8c>
+    80207586:	853e                	mv	a0,a5
+    80207588:	00000097          	auipc	ra,0x0
+    8020758c:	93a080e7          	jalr	-1734(ra) # 80206ec2 <edup>
+    80207590:	892a                	mv	s2,a0
+    80207592:	b7cd                	j	80207574 <dirlookup+0x8c>
     if (dp->valid != 1) {
-    80207574:	11649703          	lh	a4,278(s1)
-    80207578:	4785                	li	a5,1
+    80207594:	11649703          	lh	a4,278(s1)
+    80207598:	4785                	li	a5,1
         return NULL;
-    8020757a:	4901                	li	s2,0
+    8020759a:	4901                	li	s2,0
     if (dp->valid != 1) {
-    8020757c:	fcf71ce3          	bne	a4,a5,80207554 <dirlookup+0x8c>
+    8020759c:	fcf71ce3          	bne	a4,a5,80207574 <dirlookup+0x8c>
     struct dirent *ep = eget(dp, filename);
-    80207580:	85ce                	mv	a1,s3
-    80207582:	8526                	mv	a0,s1
-    80207584:	fffff097          	auipc	ra,0xfffff
-    80207588:	e7a080e7          	jalr	-390(ra) # 802063fe <eget>
-    8020758c:	892a                	mv	s2,a0
+    802075a0:	85ce                	mv	a1,s3
+    802075a2:	8526                	mv	a0,s1
+    802075a4:	fffff097          	auipc	ra,0xfffff
+    802075a8:	e7a080e7          	jalr	-390(ra) # 8020641e <eget>
+    802075ac:	892a                	mv	s2,a0
     if (ep->valid == 1) { return ep; }                               // ecache hits
-    8020758e:	11651703          	lh	a4,278(a0)
-    80207592:	4785                	li	a5,1
-    80207594:	fcf700e3          	beq	a4,a5,80207554 <dirlookup+0x8c>
-    80207598:	f852                	sd	s4,48(sp)
-    8020759a:	f05a                	sd	s6,32(sp)
-    8020759c:	ec5e                	sd	s7,24(sp)
+    802075ae:	11651703          	lh	a4,278(a0)
+    802075b2:	4785                	li	a5,1
+    802075b4:	fcf700e3          	beq	a4,a5,80207574 <dirlookup+0x8c>
+    802075b8:	f852                	sd	s4,48(sp)
+    802075ba:	f05a                	sd	s6,32(sp)
+    802075bc:	ec5e                	sd	s7,24(sp)
     int len = strlen(filename);
-    8020759e:	854e                	mv	a0,s3
-    802075a0:	ffff9097          	auipc	ra,0xffff9
-    802075a4:	366080e7          	jalr	870(ra) # 80200906 <strlen>
+    802075be:	854e                	mv	a0,s3
+    802075c0:	ffff9097          	auipc	ra,0xffff9
+    802075c4:	346080e7          	jalr	838(ra) # 80200906 <strlen>
     int count = 0;
-    802075a8:	fa042623          	sw	zero,-84(s0)
+    802075c8:	fa042623          	sw	zero,-84(s0)
     reloc_clus(dp, 0, 0);
-    802075ac:	4601                	li	a2,0
-    802075ae:	4581                	li	a1,0
-    802075b0:	8526                	mv	a0,s1
-    802075b2:	fffff097          	auipc	ra,0xfffff
-    802075b6:	bc2080e7          	jalr	-1086(ra) # 80206174 <reloc_clus>
+    802075cc:	4601                	li	a2,0
+    802075ce:	4581                	li	a1,0
+    802075d0:	8526                	mv	a0,s1
+    802075d2:	fffff097          	auipc	ra,0xfffff
+    802075d6:	bc2080e7          	jalr	-1086(ra) # 80206194 <reloc_clus>
     uint off = 0;
-    802075ba:	4a01                	li	s4,0
+    802075da:	4a01                	li	s4,0
     while ((type = enext(dp, ep, off, &count) != -1)) {
-    802075bc:	fac40b93          	addi	s7,s0,-84
-    802075c0:	5b7d                	li	s6,-1
-    802075c2:	86de                	mv	a3,s7
-    802075c4:	8652                	mv	a2,s4
-    802075c6:	85ca                	mv	a1,s2
-    802075c8:	8526                	mv	a0,s1
-    802075ca:	00000097          	auipc	ra,0x0
-    802075ce:	d24080e7          	jalr	-732(ra) # 802072ee <enext>
-    802075d2:	05650263          	beq	a0,s6,80207616 <dirlookup+0x14e>
+    802075dc:	fac40b93          	addi	s7,s0,-84
+    802075e0:	5b7d                	li	s6,-1
+    802075e2:	86de                	mv	a3,s7
+    802075e4:	8652                	mv	a2,s4
+    802075e6:	85ca                	mv	a1,s2
+    802075e8:	8526                	mv	a0,s1
+    802075ea:	00000097          	auipc	ra,0x0
+    802075ee:	d24080e7          	jalr	-732(ra) # 8020730e <enext>
+    802075f2:	05650263          	beq	a0,s6,80207636 <dirlookup+0x14e>
         } else if (strncmp(filename, ep->filename, FAT32_MAX_FILENAME) == 0) {
-    802075d6:	0ff00613          	li	a2,255
-    802075da:	85ca                	mv	a1,s2
-    802075dc:	854e                	mv	a0,s3
-    802075de:	ffff9097          	auipc	ra,0xffff9
-    802075e2:	284080e7          	jalr	644(ra) # 80200862 <strncmp>
-    802075e6:	c901                	beqz	a0,802075f6 <dirlookup+0x12e>
+    802075f6:	0ff00613          	li	a2,255
+    802075fa:	85ca                	mv	a1,s2
+    802075fc:	854e                	mv	a0,s3
+    802075fe:	ffff9097          	auipc	ra,0xffff9
+    80207602:	264080e7          	jalr	612(ra) # 80200862 <strncmp>
+    80207606:	c901                	beqz	a0,80207616 <dirlookup+0x12e>
         off += count << 5;
-    802075e8:	fac42783          	lw	a5,-84(s0)
-    802075ec:	0057979b          	slliw	a5,a5,0x5
-    802075f0:	01478a3b          	addw	s4,a5,s4
-    802075f4:	b7f9                	j	802075c2 <dirlookup+0xfa>
+    80207608:	fac42783          	lw	a5,-84(s0)
+    8020760c:	0057979b          	slliw	a5,a5,0x5
+    80207610:	01478a3b          	addw	s4,a5,s4
+    80207614:	b7f9                	j	802075e2 <dirlookup+0xfa>
             ep->parent = edup(dp);
-    802075f6:	8526                	mv	a0,s1
-    802075f8:	00000097          	auipc	ra,0x0
-    802075fc:	8aa080e7          	jalr	-1878(ra) # 80206ea2 <edup>
-    80207600:	12a93023          	sd	a0,288(s2)
+    80207616:	8526                	mv	a0,s1
+    80207618:	00000097          	auipc	ra,0x0
+    8020761c:	8aa080e7          	jalr	-1878(ra) # 80206ec2 <edup>
+    80207620:	12a93023          	sd	a0,288(s2)
             ep->off = off;
-    80207604:	11492e23          	sw	s4,284(s2)
+    80207624:	11492e23          	sw	s4,284(s2)
             ep->valid = 1;
-    80207608:	4785                	li	a5,1
-    8020760a:	10f91b23          	sh	a5,278(s2)
+    80207628:	4785                	li	a5,1
+    8020762a:	10f91b23          	sh	a5,278(s2)
             return ep;
-    8020760e:	7a42                	ld	s4,48(sp)
-    80207610:	7b02                	ld	s6,32(sp)
-    80207612:	6be2                	ld	s7,24(sp)
-    80207614:	b781                	j	80207554 <dirlookup+0x8c>
+    8020762e:	7a42                	ld	s4,48(sp)
+    80207630:	7b02                	ld	s6,32(sp)
+    80207632:	6be2                	ld	s7,24(sp)
+    80207634:	b781                	j	80207574 <dirlookup+0x8c>
     if (poff) {
-    80207616:	000a8463          	beqz	s5,8020761e <dirlookup+0x156>
+    80207636:	000a8463          	beqz	s5,8020763e <dirlookup+0x156>
         *poff = off;
-    8020761a:	014aa023          	sw	s4,0(s5)
+    8020763a:	014aa023          	sw	s4,0(s5)
     eput(ep);
-    8020761e:	854a                	mv	a0,s2
-    80207620:	00000097          	auipc	ra,0x0
-    80207624:	b64080e7          	jalr	-1180(ra) # 80207184 <eput>
+    8020763e:	854a                	mv	a0,s2
+    80207640:	00000097          	auipc	ra,0x0
+    80207644:	b64080e7          	jalr	-1180(ra) # 802071a4 <eput>
     return NULL;
-    80207628:	4901                	li	s2,0
-    8020762a:	7a42                	ld	s4,48(sp)
-    8020762c:	7b02                	ld	s6,32(sp)
-    8020762e:	6be2                	ld	s7,24(sp)
-    80207630:	b715                	j	80207554 <dirlookup+0x8c>
+    80207648:	4901                	li	s2,0
+    8020764a:	7a42                	ld	s4,48(sp)
+    8020764c:	7b02                	ld	s6,32(sp)
+    8020764e:	6be2                	ld	s7,24(sp)
+    80207650:	b715                	j	80207574 <dirlookup+0x8c>
 
-0000000080207632 <ealloc>:
+0000000080207652 <ealloc>:
 {
-    80207632:	715d                	addi	sp,sp,-80
-    80207634:	e486                	sd	ra,72(sp)
-    80207636:	e0a2                	sd	s0,64(sp)
-    80207638:	f84a                	sd	s2,48(sp)
-    8020763a:	0880                	addi	s0,sp,80
-    8020763c:	892a                	mv	s2,a0
+    80207652:	715d                	addi	sp,sp,-80
+    80207654:	e486                	sd	ra,72(sp)
+    80207656:	e0a2                	sd	s0,64(sp)
+    80207658:	f84a                	sd	s2,48(sp)
+    8020765a:	0880                	addi	s0,sp,80
+    8020765c:	892a                	mv	s2,a0
     if (!(dp->attribute & ATTR_DIRECTORY)) {
-    8020763e:	10054783          	lbu	a5,256(a0)
-    80207642:	8bc1                	andi	a5,a5,16
-    80207644:	cba1                	beqz	a5,80207694 <ealloc+0x62>
-    80207646:	fc26                	sd	s1,56(sp)
-    80207648:	f052                	sd	s4,32(sp)
-    8020764a:	852e                	mv	a0,a1
-    8020764c:	8a32                	mv	s4,a2
+    8020765e:	10054783          	lbu	a5,256(a0)
+    80207662:	8bc1                	andi	a5,a5,16
+    80207664:	cba1                	beqz	a5,802076b4 <ealloc+0x62>
+    80207666:	fc26                	sd	s1,56(sp)
+    80207668:	f052                	sd	s4,32(sp)
+    8020766a:	852e                	mv	a0,a1
+    8020766c:	8a32                	mv	s4,a2
     if (dp->valid != 1 || !(name = formatname(name))) {        // detect illegal character
-    8020764e:	11691703          	lh	a4,278(s2)
-    80207652:	4785                	li	a5,1
+    8020766e:	11691703          	lh	a4,278(s2)
+    80207672:	4785                	li	a5,1
         return NULL;
-    80207654:	4481                	li	s1,0
+    80207674:	4481                	li	s1,0
     if (dp->valid != 1 || !(name = formatname(name))) {        // detect illegal character
-    80207656:	02f71763          	bne	a4,a5,80207684 <ealloc+0x52>
-    8020765a:	f44e                	sd	s3,40(sp)
-    8020765c:	fffff097          	auipc	ra,0xfffff
-    80207660:	3ac080e7          	jalr	940(ra) # 80206a08 <formatname>
-    80207664:	89aa                	mv	s3,a0
-    80207666:	10050c63          	beqz	a0,8020777e <ealloc+0x14c>
+    80207676:	02f71763          	bne	a4,a5,802076a4 <ealloc+0x52>
+    8020767a:	f44e                	sd	s3,40(sp)
+    8020767c:	fffff097          	auipc	ra,0xfffff
+    80207680:	3ac080e7          	jalr	940(ra) # 80206a28 <formatname>
+    80207684:	89aa                	mv	s3,a0
+    80207686:	10050c63          	beqz	a0,8020779e <ealloc+0x14c>
     uint off = 0;
-    8020766a:	fa042e23          	sw	zero,-68(s0)
+    8020768a:	fa042e23          	sw	zero,-68(s0)
     if ((ep = dirlookup(dp, name, &off)) != 0) {      // entry exists
-    8020766e:	fbc40613          	addi	a2,s0,-68
-    80207672:	85aa                	mv	a1,a0
-    80207674:	854a                	mv	a0,s2
-    80207676:	00000097          	auipc	ra,0x0
-    8020767a:	e52080e7          	jalr	-430(ra) # 802074c8 <dirlookup>
-    8020767e:	84aa                	mv	s1,a0
-    80207680:	c515                	beqz	a0,802076ac <ealloc+0x7a>
-    80207682:	79a2                	ld	s3,40(sp)
+    8020768e:	fbc40613          	addi	a2,s0,-68
+    80207692:	85aa                	mv	a1,a0
+    80207694:	854a                	mv	a0,s2
+    80207696:	00000097          	auipc	ra,0x0
+    8020769a:	e52080e7          	jalr	-430(ra) # 802074e8 <dirlookup>
+    8020769e:	84aa                	mv	s1,a0
+    802076a0:	c515                	beqz	a0,802076cc <ealloc+0x7a>
+    802076a2:	79a2                	ld	s3,40(sp)
 }
-    80207684:	8526                	mv	a0,s1
-    80207686:	74e2                	ld	s1,56(sp)
-    80207688:	7a02                	ld	s4,32(sp)
-    8020768a:	60a6                	ld	ra,72(sp)
-    8020768c:	6406                	ld	s0,64(sp)
-    8020768e:	7942                	ld	s2,48(sp)
-    80207690:	6161                	addi	sp,sp,80
-    80207692:	8082                	ret
-    80207694:	fc26                	sd	s1,56(sp)
-    80207696:	f44e                	sd	s3,40(sp)
-    80207698:	f052                	sd	s4,32(sp)
-    8020769a:	ec56                	sd	s5,24(sp)
+    802076a4:	8526                	mv	a0,s1
+    802076a6:	74e2                	ld	s1,56(sp)
+    802076a8:	7a02                	ld	s4,32(sp)
+    802076aa:	60a6                	ld	ra,72(sp)
+    802076ac:	6406                	ld	s0,64(sp)
+    802076ae:	7942                	ld	s2,48(sp)
+    802076b0:	6161                	addi	sp,sp,80
+    802076b2:	8082                	ret
+    802076b4:	fc26                	sd	s1,56(sp)
+    802076b6:	f44e                	sd	s3,40(sp)
+    802076b8:	f052                	sd	s4,32(sp)
+    802076ba:	ec56                	sd	s5,24(sp)
         panic("ealloc not dir");
-    8020769c:	00003517          	auipc	a0,0x3
-    802076a0:	6e450513          	addi	a0,a0,1764 # 8020ad80 <etext+0xd80>
-    802076a4:	ffff9097          	auipc	ra,0xffff9
-    802076a8:	aa0080e7          	jalr	-1376(ra) # 80200144 <panic>
-    802076ac:	ec56                	sd	s5,24(sp)
+    802076bc:	00003517          	auipc	a0,0x3
+    802076c0:	6c450513          	addi	a0,a0,1732 # 8020ad80 <etext+0xd80>
+    802076c4:	ffff9097          	auipc	ra,0xffff9
+    802076c8:	a80080e7          	jalr	-1408(ra) # 80200144 <panic>
+    802076cc:	ec56                	sd	s5,24(sp)
     ep = eget(dp, name);
-    802076ae:	85ce                	mv	a1,s3
-    802076b0:	854a                	mv	a0,s2
-    802076b2:	fffff097          	auipc	ra,0xfffff
-    802076b6:	d4c080e7          	jalr	-692(ra) # 802063fe <eget>
-    802076ba:	84aa                	mv	s1,a0
-    elock(ep);
-    802076bc:	00000097          	auipc	ra,0x0
-    802076c0:	a44080e7          	jalr	-1468(ra) # 80207100 <elock>
-    ep->attribute = attr;
-    802076c4:	11448023          	sb	s4,256(s1)
-    ep->file_size = 0;
-    802076c8:	1004a423          	sw	zero,264(s1)
-    ep->first_clus = 0;
-    802076cc:	1004a223          	sw	zero,260(s1)
-    ep->parent = edup(dp);
+    802076ce:	85ce                	mv	a1,s3
     802076d0:	854a                	mv	a0,s2
     802076d2:	fffff097          	auipc	ra,0xfffff
-    802076d6:	7d0080e7          	jalr	2000(ra) # 80206ea2 <edup>
-    802076da:	12a4b023          	sd	a0,288(s1)
+    802076d6:	d4c080e7          	jalr	-692(ra) # 8020641e <eget>
+    802076da:	84aa                	mv	s1,a0
+    elock(ep);
+    802076dc:	00000097          	auipc	ra,0x0
+    802076e0:	a44080e7          	jalr	-1468(ra) # 80207120 <elock>
+    ep->attribute = attr;
+    802076e4:	11448023          	sb	s4,256(s1)
+    ep->file_size = 0;
+    802076e8:	1004a423          	sw	zero,264(s1)
+    ep->first_clus = 0;
+    802076ec:	1004a223          	sw	zero,260(s1)
+    ep->parent = edup(dp);
+    802076f0:	854a                	mv	a0,s2
+    802076f2:	fffff097          	auipc	ra,0xfffff
+    802076f6:	7d0080e7          	jalr	2000(ra) # 80206ec2 <edup>
+    802076fa:	12a4b023          	sd	a0,288(s1)
     ep->off = off;
-    802076de:	fbc42a83          	lw	s5,-68(s0)
-    802076e2:	1154ae23          	sw	s5,284(s1)
+    802076fe:	fbc42a83          	lw	s5,-68(s0)
+    80207702:	1154ae23          	sw	s5,284(s1)
     ep->clus_cnt = 0;
-    802076e6:	1004a823          	sw	zero,272(s1)
+    80207706:	1004a823          	sw	zero,272(s1)
     ep->cur_clus = 0;
-    802076ea:	1004a623          	sw	zero,268(s1)
+    8020770a:	1004a623          	sw	zero,268(s1)
     ep->dirty = 0;
-    802076ee:	10048aa3          	sb	zero,277(s1)
+    8020770e:	10048aa3          	sb	zero,277(s1)
     strncpy(ep->filename, name, FAT32_MAX_FILENAME);
-    802076f2:	0ff00613          	li	a2,255
-    802076f6:	85ce                	mv	a1,s3
-    802076f8:	8526                	mv	a0,s1
-    802076fa:	ffff9097          	auipc	ra,0xffff9
-    802076fe:	19e080e7          	jalr	414(ra) # 80200898 <strncpy>
+    80207712:	0ff00613          	li	a2,255
+    80207716:	85ce                	mv	a1,s3
+    80207718:	8526                	mv	a0,s1
+    8020771a:	ffff9097          	auipc	ra,0xffff9
+    8020771e:	17e080e7          	jalr	382(ra) # 80200898 <strncpy>
     ep->filename[FAT32_MAX_FILENAME] = '\0';
-    80207702:	0e048fa3          	sb	zero,255(s1)
+    80207722:	0e048fa3          	sb	zero,255(s1)
     if (attr == ATTR_DIRECTORY) {    // generate "." and ".." for ep
-    80207706:	47c1                	li	a5,16
-    80207708:	02fa0a63          	beq	s4,a5,8020773c <ealloc+0x10a>
+    80207726:	47c1                	li	a5,16
+    80207728:	02fa0a63          	beq	s4,a5,8020775c <ealloc+0x10a>
         ep->attribute |= ATTR_ARCHIVE;
-    8020770c:	1004c783          	lbu	a5,256(s1)
-    80207710:	0207e793          	ori	a5,a5,32
-    80207714:	10f48023          	sb	a5,256(s1)
+    8020772c:	1004c783          	lbu	a5,256(s1)
+    80207730:	0207e793          	ori	a5,a5,32
+    80207734:	10f48023          	sb	a5,256(s1)
     emake(dp, ep, off);
-    80207718:	8656                	mv	a2,s5
-    8020771a:	85a6                	mv	a1,s1
-    8020771c:	854a                	mv	a0,s2
-    8020771e:	fffff097          	auipc	ra,0xfffff
-    80207722:	3aa080e7          	jalr	938(ra) # 80206ac8 <emake>
+    80207738:	8656                	mv	a2,s5
+    8020773a:	85a6                	mv	a1,s1
+    8020773c:	854a                	mv	a0,s2
+    8020773e:	fffff097          	auipc	ra,0xfffff
+    80207742:	3aa080e7          	jalr	938(ra) # 80206ae8 <emake>
     ep->valid = 1;
-    80207726:	4785                	li	a5,1
-    80207728:	10f49b23          	sh	a5,278(s1)
+    80207746:	4785                	li	a5,1
+    80207748:	10f49b23          	sh	a5,278(s1)
     eunlock(ep);
-    8020772c:	8526                	mv	a0,s1
-    8020772e:	00000097          	auipc	ra,0x0
-    80207732:	a08080e7          	jalr	-1528(ra) # 80207136 <eunlock>
+    8020774c:	8526                	mv	a0,s1
+    8020774e:	00000097          	auipc	ra,0x0
+    80207752:	a08080e7          	jalr	-1528(ra) # 80207156 <eunlock>
     return ep;
-    80207736:	79a2                	ld	s3,40(sp)
-    80207738:	6ae2                	ld	s5,24(sp)
-    8020773a:	b7a9                	j	80207684 <ealloc+0x52>
+    80207756:	79a2                	ld	s3,40(sp)
+    80207758:	6ae2                	ld	s5,24(sp)
+    8020775a:	b7a9                	j	802076a4 <ealloc+0x52>
         ep->attribute |= ATTR_DIRECTORY;
-    8020773c:	1004c783          	lbu	a5,256(s1)
-    80207740:	0107e793          	ori	a5,a5,16
-    80207744:	10f48023          	sb	a5,256(s1)
+    8020775c:	1004c783          	lbu	a5,256(s1)
+    80207760:	0107e793          	ori	a5,a5,16
+    80207764:	10f48023          	sb	a5,256(s1)
         ep->cur_clus = ep->first_clus = alloc_clus(dp->dev);
-    80207748:	11494503          	lbu	a0,276(s2)
-    8020774c:	fffff097          	auipc	ra,0xfffff
-    80207750:	868080e7          	jalr	-1944(ra) # 80205fb4 <alloc_clus>
-    80207754:	2501                	sext.w	a0,a0
-    80207756:	10a4a223          	sw	a0,260(s1)
-    8020775a:	10a4a623          	sw	a0,268(s1)
+    80207768:	11494503          	lbu	a0,276(s2)
+    8020776c:	fffff097          	auipc	ra,0xfffff
+    80207770:	868080e7          	jalr	-1944(ra) # 80205fd4 <alloc_clus>
+    80207774:	2501                	sext.w	a0,a0
+    80207776:	10a4a223          	sw	a0,260(s1)
+    8020777a:	10a4a623          	sw	a0,268(s1)
         emake(ep, ep, 0);
-    8020775e:	4601                	li	a2,0
-    80207760:	85a6                	mv	a1,s1
-    80207762:	8526                	mv	a0,s1
-    80207764:	fffff097          	auipc	ra,0xfffff
-    80207768:	364080e7          	jalr	868(ra) # 80206ac8 <emake>
+    8020777e:	4601                	li	a2,0
+    80207780:	85a6                	mv	a1,s1
+    80207782:	8526                	mv	a0,s1
+    80207784:	fffff097          	auipc	ra,0xfffff
+    80207788:	364080e7          	jalr	868(ra) # 80206ae8 <emake>
         emake(ep, dp, 32);
-    8020776c:	02000613          	li	a2,32
-    80207770:	85ca                	mv	a1,s2
-    80207772:	8526                	mv	a0,s1
-    80207774:	fffff097          	auipc	ra,0xfffff
-    80207778:	354080e7          	jalr	852(ra) # 80206ac8 <emake>
-    8020777c:	bf71                	j	80207718 <ealloc+0xe6>
+    8020778c:	02000613          	li	a2,32
+    80207790:	85ca                	mv	a1,s2
+    80207792:	8526                	mv	a0,s1
+    80207794:	fffff097          	auipc	ra,0xfffff
+    80207798:	354080e7          	jalr	852(ra) # 80206ae8 <emake>
+    8020779c:	bf71                	j	80207738 <ealloc+0xe6>
         return NULL;
-    8020777e:	84aa                	mv	s1,a0
-    80207780:	79a2                	ld	s3,40(sp)
-    80207782:	b709                	j	80207684 <ealloc+0x52>
+    8020779e:	84aa                	mv	s1,a0
+    802077a0:	79a2                	ld	s3,40(sp)
+    802077a2:	b709                	j	802076a4 <ealloc+0x52>
 
-0000000080207784 <lookup_path>:
+00000000802077a4 <lookup_path>:
     return path;
 }
 
 // FAT32 version of namex in xv6's original file system.
 static struct dirent *lookup_path(char *path, int parent, char *name)
 {
-    80207784:	715d                	addi	sp,sp,-80
-    80207786:	e486                	sd	ra,72(sp)
-    80207788:	e0a2                	sd	s0,64(sp)
-    8020778a:	fc26                	sd	s1,56(sp)
-    8020778c:	f44e                	sd	s3,40(sp)
-    8020778e:	ec56                	sd	s5,24(sp)
-    80207790:	e85a                	sd	s6,16(sp)
-    80207792:	0880                	addi	s0,sp,80
-    80207794:	84aa                	mv	s1,a0
-    80207796:	8b2e                	mv	s6,a1
-    80207798:	8ab2                	mv	s5,a2
+    802077a4:	715d                	addi	sp,sp,-80
+    802077a6:	e486                	sd	ra,72(sp)
+    802077a8:	e0a2                	sd	s0,64(sp)
+    802077aa:	fc26                	sd	s1,56(sp)
+    802077ac:	f44e                	sd	s3,40(sp)
+    802077ae:	ec56                	sd	s5,24(sp)
+    802077b0:	e85a                	sd	s6,16(sp)
+    802077b2:	0880                	addi	s0,sp,80
+    802077b4:	84aa                	mv	s1,a0
+    802077b6:	8b2e                	mv	s6,a1
+    802077b8:	8ab2                	mv	s5,a2
     struct dirent *entry, *next;
     if (*path == '/') {
-    8020779a:	00054783          	lbu	a5,0(a0)
-    8020779e:	02f00713          	li	a4,47
-    802077a2:	02e78a63          	beq	a5,a4,802077d6 <lookup_path+0x52>
+    802077ba:	00054783          	lbu	a5,0(a0)
+    802077be:	02f00713          	li	a4,47
+    802077c2:	02e78a63          	beq	a5,a4,802077f6 <lookup_path+0x52>
         entry = edup(&root);
     } else if (*path != '\0') {
         entry = edup(myproc()->cwd);
     } else {
         return NULL;
-    802077a6:	4981                	li	s3,0
+    802077c6:	4981                	li	s3,0
     } else if (*path != '\0') {
-    802077a8:	c7a5                	beqz	a5,80207810 <lookup_path+0x8c>
-    802077aa:	f84a                	sd	s2,48(sp)
-    802077ac:	f052                	sd	s4,32(sp)
-    802077ae:	e45e                	sd	s7,8(sp)
-    802077b0:	e062                	sd	s8,0(sp)
+    802077c8:	c7a5                	beqz	a5,80207830 <lookup_path+0x8c>
+    802077ca:	f84a                	sd	s2,48(sp)
+    802077cc:	f052                	sd	s4,32(sp)
+    802077ce:	e45e                	sd	s7,8(sp)
+    802077d0:	e062                	sd	s8,0(sp)
         entry = edup(myproc()->cwd);
-    802077b2:	ffffa097          	auipc	ra,0xffffa
-    802077b6:	456080e7          	jalr	1110(ra) # 80201c08 <myproc>
-    802077ba:	15853503          	ld	a0,344(a0)
-    802077be:	fffff097          	auipc	ra,0xfffff
-    802077c2:	6e4080e7          	jalr	1764(ra) # 80206ea2 <edup>
-    802077c6:	89aa                	mv	s3,a0
+    802077d2:	ffffa097          	auipc	ra,0xffffa
+    802077d6:	436080e7          	jalr	1078(ra) # 80201c08 <myproc>
+    802077da:	15853503          	ld	a0,344(a0)
+    802077de:	fffff097          	auipc	ra,0xfffff
+    802077e2:	6e4080e7          	jalr	1764(ra) # 80206ec2 <edup>
+    802077e6:	89aa                	mv	s3,a0
     while (*path == '/') {
-    802077c8:	02f00913          	li	s2,47
+    802077e8:	02f00913          	li	s2,47
     if (len > FAT32_MAX_FILENAME) {
-    802077cc:	0ff00b93          	li	s7,255
-    802077d0:	0ff00c13          	li	s8,255
-    802077d4:	a8f5                	j	802078d0 <lookup_path+0x14c>
-    802077d6:	f84a                	sd	s2,48(sp)
-    802077d8:	f052                	sd	s4,32(sp)
-    802077da:	e45e                	sd	s7,8(sp)
-    802077dc:	e062                	sd	s8,0(sp)
+    802077ec:	0ff00b93          	li	s7,255
+    802077f0:	0ff00c13          	li	s8,255
+    802077f4:	a8f5                	j	802078f0 <lookup_path+0x14c>
+    802077f6:	f84a                	sd	s2,48(sp)
+    802077f8:	f052                	sd	s4,32(sp)
+    802077fa:	e45e                	sd	s7,8(sp)
+    802077fc:	e062                	sd	s8,0(sp)
         entry = edup(&root);
-    802077de:	00025517          	auipc	a0,0x25
-    802077e2:	27250513          	addi	a0,a0,626 # 8022ca50 <root>
-    802077e6:	fffff097          	auipc	ra,0xfffff
-    802077ea:	6bc080e7          	jalr	1724(ra) # 80206ea2 <edup>
-    802077ee:	89aa                	mv	s3,a0
-    802077f0:	bfe1                	j	802077c8 <lookup_path+0x44>
+    802077fe:	00025517          	auipc	a0,0x25
+    80207802:	25250513          	addi	a0,a0,594 # 8022ca50 <root>
+    80207806:	fffff097          	auipc	ra,0xfffff
+    8020780a:	6bc080e7          	jalr	1724(ra) # 80206ec2 <edup>
+    8020780e:	89aa                	mv	s3,a0
+    80207810:	bfe1                	j	802077e8 <lookup_path+0x44>
     }
     while ((path = skipelem(path, name)) != 0) {
         elock(entry);
         if (!(entry->attribute & ATTR_DIRECTORY)) {
             eunlock(entry);
-    802077f2:	854e                	mv	a0,s3
-    802077f4:	00000097          	auipc	ra,0x0
-    802077f8:	942080e7          	jalr	-1726(ra) # 80207136 <eunlock>
+    80207812:	854e                	mv	a0,s3
+    80207814:	00000097          	auipc	ra,0x0
+    80207818:	942080e7          	jalr	-1726(ra) # 80207156 <eunlock>
             eput(entry);
-    802077fc:	854e                	mv	a0,s3
-    802077fe:	00000097          	auipc	ra,0x0
-    80207802:	986080e7          	jalr	-1658(ra) # 80207184 <eput>
+    8020781c:	854e                	mv	a0,s3
+    8020781e:	00000097          	auipc	ra,0x0
+    80207822:	986080e7          	jalr	-1658(ra) # 802071a4 <eput>
             return NULL;
-    80207806:	4981                	li	s3,0
-    80207808:	7942                	ld	s2,48(sp)
-    8020780a:	7a02                	ld	s4,32(sp)
-    8020780c:	6ba2                	ld	s7,8(sp)
-    8020780e:	6c02                	ld	s8,0(sp)
+    80207826:	4981                	li	s3,0
+    80207828:	7942                	ld	s2,48(sp)
+    8020782a:	7a02                	ld	s4,32(sp)
+    8020782c:	6ba2                	ld	s7,8(sp)
+    8020782e:	6c02                	ld	s8,0(sp)
     if (parent) {
         eput(entry);
         return NULL;
     }
     return entry;
 }
-    80207810:	854e                	mv	a0,s3
-    80207812:	60a6                	ld	ra,72(sp)
-    80207814:	6406                	ld	s0,64(sp)
-    80207816:	74e2                	ld	s1,56(sp)
-    80207818:	79a2                	ld	s3,40(sp)
-    8020781a:	6ae2                	ld	s5,24(sp)
-    8020781c:	6b42                	ld	s6,16(sp)
-    8020781e:	6161                	addi	sp,sp,80
-    80207820:	8082                	ret
+    80207830:	854e                	mv	a0,s3
+    80207832:	60a6                	ld	ra,72(sp)
+    80207834:	6406                	ld	s0,64(sp)
+    80207836:	74e2                	ld	s1,56(sp)
+    80207838:	79a2                	ld	s3,40(sp)
+    8020783a:	6ae2                	ld	s5,24(sp)
+    8020783c:	6b42                	ld	s6,16(sp)
+    8020783e:	6161                	addi	sp,sp,80
+    80207840:	8082                	ret
             eunlock(entry);
-    80207822:	854e                	mv	a0,s3
-    80207824:	00000097          	auipc	ra,0x0
-    80207828:	912080e7          	jalr	-1774(ra) # 80207136 <eunlock>
+    80207842:	854e                	mv	a0,s3
+    80207844:	00000097          	auipc	ra,0x0
+    80207848:	912080e7          	jalr	-1774(ra) # 80207156 <eunlock>
             return entry;
-    8020782c:	7942                	ld	s2,48(sp)
-    8020782e:	7a02                	ld	s4,32(sp)
-    80207830:	6ba2                	ld	s7,8(sp)
-    80207832:	6c02                	ld	s8,0(sp)
-    80207834:	bff1                	j	80207810 <lookup_path+0x8c>
-            eunlock(entry);
-    80207836:	854e                	mv	a0,s3
-    80207838:	00000097          	auipc	ra,0x0
-    8020783c:	8fe080e7          	jalr	-1794(ra) # 80207136 <eunlock>
-            eput(entry);
-    80207840:	854e                	mv	a0,s3
-    80207842:	00000097          	auipc	ra,0x0
-    80207846:	942080e7          	jalr	-1726(ra) # 80207184 <eput>
-            return NULL;
-    8020784a:	89d2                	mv	s3,s4
     8020784c:	7942                	ld	s2,48(sp)
     8020784e:	7a02                	ld	s4,32(sp)
     80207850:	6ba2                	ld	s7,8(sp)
     80207852:	6c02                	ld	s8,0(sp)
-    80207854:	bf75                	j	80207810 <lookup_path+0x8c>
+    80207854:	bff1                	j	80207830 <lookup_path+0x8c>
+            eunlock(entry);
+    80207856:	854e                	mv	a0,s3
+    80207858:	00000097          	auipc	ra,0x0
+    8020785c:	8fe080e7          	jalr	-1794(ra) # 80207156 <eunlock>
+            eput(entry);
+    80207860:	854e                	mv	a0,s3
+    80207862:	00000097          	auipc	ra,0x0
+    80207866:	942080e7          	jalr	-1726(ra) # 802071a4 <eput>
+            return NULL;
+    8020786a:	89d2                	mv	s3,s4
+    8020786c:	7942                	ld	s2,48(sp)
+    8020786e:	7a02                	ld	s4,32(sp)
+    80207870:	6ba2                	ld	s7,8(sp)
+    80207872:	6c02                	ld	s8,0(sp)
+    80207874:	bf75                	j	80207830 <lookup_path+0x8c>
     int len = path - s;
-    80207856:	40b487b3          	sub	a5,s1,a1
-    8020785a:	863e                	mv	a2,a5
+    80207876:	40b487b3          	sub	a5,s1,a1
+    8020787a:	863e                	mv	a2,a5
     if (len > FAT32_MAX_FILENAME) {
-    8020785c:	2781                	sext.w	a5,a5
-    8020785e:	00fbd363          	bge	s7,a5,80207864 <lookup_path+0xe0>
-    80207862:	8662                	mv	a2,s8
-    80207864:	0006079b          	sext.w	a5,a2
+    8020787c:	2781                	sext.w	a5,a5
+    8020787e:	00fbd363          	bge	s7,a5,80207884 <lookup_path+0xe0>
+    80207882:	8662                	mv	a2,s8
+    80207884:	0006079b          	sext.w	a5,a2
     name[len] = 0;
-    80207868:	97d6                	add	a5,a5,s5
-    8020786a:	00078023          	sb	zero,0(a5)
+    80207888:	97d6                	add	a5,a5,s5
+    8020788a:	00078023          	sb	zero,0(a5)
     memmove(name, s, len);
-    8020786e:	2601                	sext.w	a2,a2
-    80207870:	8556                	mv	a0,s5
-    80207872:	ffff9097          	auipc	ra,0xffff9
-    80207876:	f74080e7          	jalr	-140(ra) # 802007e6 <memmove>
+    8020788e:	2601                	sext.w	a2,a2
+    80207890:	8556                	mv	a0,s5
+    80207892:	ffff9097          	auipc	ra,0xffff9
+    80207896:	f54080e7          	jalr	-172(ra) # 802007e6 <memmove>
     while (*path == '/') {
-    8020787a:	0004c783          	lbu	a5,0(s1)
-    8020787e:	01279763          	bne	a5,s2,8020788c <lookup_path+0x108>
+    8020789a:	0004c783          	lbu	a5,0(s1)
+    8020789e:	01279763          	bne	a5,s2,802078ac <lookup_path+0x108>
         path++;
-    80207882:	0485                	addi	s1,s1,1
+    802078a2:	0485                	addi	s1,s1,1
     while (*path == '/') {
-    80207884:	0004c783          	lbu	a5,0(s1)
-    80207888:	ff278de3          	beq	a5,s2,80207882 <lookup_path+0xfe>
+    802078a4:	0004c783          	lbu	a5,0(s1)
+    802078a8:	ff278de3          	beq	a5,s2,802078a2 <lookup_path+0xfe>
         elock(entry);
-    8020788c:	854e                	mv	a0,s3
-    8020788e:	00000097          	auipc	ra,0x0
-    80207892:	872080e7          	jalr	-1934(ra) # 80207100 <elock>
-        if (!(entry->attribute & ATTR_DIRECTORY)) {
-    80207896:	1009c783          	lbu	a5,256(s3)
-    8020789a:	8bc1                	andi	a5,a5,16
-    8020789c:	dbb9                	beqz	a5,802077f2 <lookup_path+0x6e>
-        if (parent && *path == '\0') {
-    8020789e:	000b0563          	beqz	s6,802078a8 <lookup_path+0x124>
-    802078a2:	0004c783          	lbu	a5,0(s1)
-    802078a6:	dfb5                	beqz	a5,80207822 <lookup_path+0x9e>
-        if ((next = dirlookup(entry, name, 0)) == 0) {
-    802078a8:	4601                	li	a2,0
-    802078aa:	85d6                	mv	a1,s5
     802078ac:	854e                	mv	a0,s3
     802078ae:	00000097          	auipc	ra,0x0
-    802078b2:	c1a080e7          	jalr	-998(ra) # 802074c8 <dirlookup>
-    802078b6:	8a2a                	mv	s4,a0
-    802078b8:	dd3d                	beqz	a0,80207836 <lookup_path+0xb2>
+    802078b2:	872080e7          	jalr	-1934(ra) # 80207120 <elock>
+        if (!(entry->attribute & ATTR_DIRECTORY)) {
+    802078b6:	1009c783          	lbu	a5,256(s3)
+    802078ba:	8bc1                	andi	a5,a5,16
+    802078bc:	dbb9                	beqz	a5,80207812 <lookup_path+0x6e>
+        if (parent && *path == '\0') {
+    802078be:	000b0563          	beqz	s6,802078c8 <lookup_path+0x124>
+    802078c2:	0004c783          	lbu	a5,0(s1)
+    802078c6:	dfb5                	beqz	a5,80207842 <lookup_path+0x9e>
+        if ((next = dirlookup(entry, name, 0)) == 0) {
+    802078c8:	4601                	li	a2,0
+    802078ca:	85d6                	mv	a1,s5
+    802078cc:	854e                	mv	a0,s3
+    802078ce:	00000097          	auipc	ra,0x0
+    802078d2:	c1a080e7          	jalr	-998(ra) # 802074e8 <dirlookup>
+    802078d6:	8a2a                	mv	s4,a0
+    802078d8:	dd3d                	beqz	a0,80207856 <lookup_path+0xb2>
         eunlock(entry);
-    802078ba:	854e                	mv	a0,s3
-    802078bc:	00000097          	auipc	ra,0x0
-    802078c0:	87a080e7          	jalr	-1926(ra) # 80207136 <eunlock>
+    802078da:	854e                	mv	a0,s3
+    802078dc:	00000097          	auipc	ra,0x0
+    802078e0:	87a080e7          	jalr	-1926(ra) # 80207156 <eunlock>
         eput(entry);
-    802078c4:	854e                	mv	a0,s3
-    802078c6:	00000097          	auipc	ra,0x0
-    802078ca:	8be080e7          	jalr	-1858(ra) # 80207184 <eput>
+    802078e4:	854e                	mv	a0,s3
+    802078e6:	00000097          	auipc	ra,0x0
+    802078ea:	8be080e7          	jalr	-1858(ra) # 802071a4 <eput>
         entry = next;
-    802078ce:	89d2                	mv	s3,s4
+    802078ee:	89d2                	mv	s3,s4
     while (*path == '/') {
-    802078d0:	0004c783          	lbu	a5,0(s1)
-    802078d4:	05279463          	bne	a5,s2,8020791c <lookup_path+0x198>
+    802078f0:	0004c783          	lbu	a5,0(s1)
+    802078f4:	05279463          	bne	a5,s2,8020793c <lookup_path+0x198>
         path++;
-    802078d8:	0485                	addi	s1,s1,1
+    802078f8:	0485                	addi	s1,s1,1
     while (*path == '/') {
-    802078da:	0004c783          	lbu	a5,0(s1)
-    802078de:	ff278de3          	beq	a5,s2,802078d8 <lookup_path+0x154>
+    802078fa:	0004c783          	lbu	a5,0(s1)
+    802078fe:	ff278de3          	beq	a5,s2,802078f8 <lookup_path+0x154>
     if (*path == 0) { return NULL; }
-    802078e2:	cb99                	beqz	a5,802078f8 <lookup_path+0x174>
+    80207902:	cb99                	beqz	a5,80207918 <lookup_path+0x174>
     while (*path != '/' && *path != 0) {
-    802078e4:	85a6                	mv	a1,s1
-    802078e6:	f72788e3          	beq	a5,s2,80207856 <lookup_path+0xd2>
-    802078ea:	d7b5                	beqz	a5,80207856 <lookup_path+0xd2>
+    80207904:	85a6                	mv	a1,s1
+    80207906:	f72788e3          	beq	a5,s2,80207876 <lookup_path+0xd2>
+    8020790a:	d7b5                	beqz	a5,80207876 <lookup_path+0xd2>
         path++;
-    802078ec:	0485                	addi	s1,s1,1
+    8020790c:	0485                	addi	s1,s1,1
     while (*path != '/' && *path != 0) {
-    802078ee:	0004c783          	lbu	a5,0(s1)
-    802078f2:	ff279ce3          	bne	a5,s2,802078ea <lookup_path+0x166>
-    802078f6:	b785                	j	80207856 <lookup_path+0xd2>
+    8020790e:	0004c783          	lbu	a5,0(s1)
+    80207912:	ff279ce3          	bne	a5,s2,8020790a <lookup_path+0x166>
+    80207916:	b785                	j	80207876 <lookup_path+0xd2>
     if (parent) {
-    802078f8:	000b1763          	bnez	s6,80207906 <lookup_path+0x182>
-    802078fc:	7942                	ld	s2,48(sp)
-    802078fe:	7a02                	ld	s4,32(sp)
-    80207900:	6ba2                	ld	s7,8(sp)
-    80207902:	6c02                	ld	s8,0(sp)
-    80207904:	b731                	j	80207810 <lookup_path+0x8c>
+    80207918:	000b1763          	bnez	s6,80207926 <lookup_path+0x182>
+    8020791c:	7942                	ld	s2,48(sp)
+    8020791e:	7a02                	ld	s4,32(sp)
+    80207920:	6ba2                	ld	s7,8(sp)
+    80207922:	6c02                	ld	s8,0(sp)
+    80207924:	b731                	j	80207830 <lookup_path+0x8c>
         eput(entry);
-    80207906:	854e                	mv	a0,s3
-    80207908:	00000097          	auipc	ra,0x0
-    8020790c:	87c080e7          	jalr	-1924(ra) # 80207184 <eput>
+    80207926:	854e                	mv	a0,s3
+    80207928:	00000097          	auipc	ra,0x0
+    8020792c:	87c080e7          	jalr	-1924(ra) # 802071a4 <eput>
         return NULL;
-    80207910:	4981                	li	s3,0
-    80207912:	7942                	ld	s2,48(sp)
-    80207914:	7a02                	ld	s4,32(sp)
-    80207916:	6ba2                	ld	s7,8(sp)
-    80207918:	6c02                	ld	s8,0(sp)
-    8020791a:	bddd                	j	80207810 <lookup_path+0x8c>
+    80207930:	4981                	li	s3,0
+    80207932:	7942                	ld	s2,48(sp)
+    80207934:	7a02                	ld	s4,32(sp)
+    80207936:	6ba2                	ld	s7,8(sp)
+    80207938:	6c02                	ld	s8,0(sp)
+    8020793a:	bddd                	j	80207830 <lookup_path+0x8c>
     if (*path == 0) { return NULL; }
-    8020791c:	dff1                	beqz	a5,802078f8 <lookup_path+0x174>
+    8020793c:	dff1                	beqz	a5,80207918 <lookup_path+0x174>
     while (*path != '/' && *path != 0) {
-    8020791e:	0004c783          	lbu	a5,0(s1)
-    80207922:	85a6                	mv	a1,s1
-    80207924:	b7d9                	j	802078ea <lookup_path+0x166>
+    8020793e:	0004c783          	lbu	a5,0(s1)
+    80207942:	85a6                	mv	a1,s1
+    80207944:	b7d9                	j	8020790a <lookup_path+0x166>
 
-0000000080207926 <ename>:
+0000000080207946 <ename>:
 
 struct dirent *ename(char *path)
 {
-    80207926:	716d                	addi	sp,sp,-272
-    80207928:	e606                	sd	ra,264(sp)
-    8020792a:	e222                	sd	s0,256(sp)
-    8020792c:	0a00                	addi	s0,sp,272
+    80207946:	716d                	addi	sp,sp,-272
+    80207948:	e606                	sd	ra,264(sp)
+    8020794a:	e222                	sd	s0,256(sp)
+    8020794c:	0a00                	addi	s0,sp,272
     char name[FAT32_MAX_FILENAME + 1];
     return lookup_path(path, 0, name);
-    8020792e:	ef040613          	addi	a2,s0,-272
-    80207932:	4581                	li	a1,0
-    80207934:	00000097          	auipc	ra,0x0
-    80207938:	e50080e7          	jalr	-432(ra) # 80207784 <lookup_path>
+    8020794e:	ef040613          	addi	a2,s0,-272
+    80207952:	4581                	li	a1,0
+    80207954:	00000097          	auipc	ra,0x0
+    80207958:	e50080e7          	jalr	-432(ra) # 802077a4 <lookup_path>
 }
-    8020793c:	60b2                	ld	ra,264(sp)
-    8020793e:	6412                	ld	s0,256(sp)
-    80207940:	6151                	addi	sp,sp,272
-    80207942:	8082                	ret
+    8020795c:	60b2                	ld	ra,264(sp)
+    8020795e:	6412                	ld	s0,256(sp)
+    80207960:	6151                	addi	sp,sp,272
+    80207962:	8082                	ret
 
-0000000080207944 <enameparent>:
+0000000080207964 <enameparent>:
 
 struct dirent *enameparent(char *path, char *name)
 {
-    80207944:	1141                	addi	sp,sp,-16
-    80207946:	e406                	sd	ra,8(sp)
-    80207948:	e022                	sd	s0,0(sp)
-    8020794a:	0800                	addi	s0,sp,16
-    8020794c:	862e                	mv	a2,a1
+    80207964:	1141                	addi	sp,sp,-16
+    80207966:	e406                	sd	ra,8(sp)
+    80207968:	e022                	sd	s0,0(sp)
+    8020796a:	0800                	addi	s0,sp,16
+    8020796c:	862e                	mv	a2,a1
     return lookup_path(path, 1, name);
-    8020794e:	4585                	li	a1,1
-    80207950:	00000097          	auipc	ra,0x0
-    80207954:	e34080e7          	jalr	-460(ra) # 80207784 <lookup_path>
+    8020796e:	4585                	li	a1,1
+    80207970:	00000097          	auipc	ra,0x0
+    80207974:	e34080e7          	jalr	-460(ra) # 802077a4 <lookup_path>
 }
-    80207958:	60a2                	ld	ra,8(sp)
-    8020795a:	6402                	ld	s0,0(sp)
-    8020795c:	0141                	addi	sp,sp,16
-    8020795e:	8082                	ret
+    80207978:	60a2                	ld	ra,8(sp)
+    8020797a:	6402                	ld	s0,0(sp)
+    8020797c:	0141                	addi	sp,sp,16
+    8020797e:	8082                	ret
 
-0000000080207960 <plicinit>:
+0000000080207980 <plicinit>:
 
 //
 // the riscv Platform Level Interrupt Controller (PLIC).
 //
 
 void plicinit(void) {
-    80207960:	1141                	addi	sp,sp,-16
-    80207962:	e422                	sd	s0,8(sp)
-    80207964:	0800                	addi	s0,sp,16
+    80207980:	1141                	addi	sp,sp,-16
+    80207982:	e422                	sd	s0,8(sp)
+    80207984:	0800                	addi	s0,sp,16
 	writed(1, PLIC_V + DISK_IRQ * sizeof(uint32));
-    80207966:	00fc37b7          	lui	a5,0xfc3
-    8020796a:	07ba                	slli	a5,a5,0xe
-    8020796c:	4705                	li	a4,1
-    8020796e:	c3d8                	sw	a4,4(a5)
+    80207986:	00fc37b7          	lui	a5,0xfc3
+    8020798a:	07ba                	slli	a5,a5,0xe
+    8020798c:	4705                	li	a4,1
+    8020798e:	c3d8                	sw	a4,4(a5)
 	writed(1, PLIC_V + UART_IRQ * sizeof(uint32));
-    80207970:	00fc37b7          	lui	a5,0xfc3
-    80207974:	07ba                	slli	a5,a5,0xe
-    80207976:	d798                	sw	a4,40(a5)
+    80207990:	00fc37b7          	lui	a5,0xfc3
+    80207994:	07ba                	slli	a5,a5,0xe
+    80207996:	d798                	sw	a4,40(a5)
 
 	#ifdef DEBUG 
 	printf("plicinit\n");
 	#endif 
 }
-    80207978:	6422                	ld	s0,8(sp)
-    8020797a:	0141                	addi	sp,sp,16
-    8020797c:	8082                	ret
+    80207998:	6422                	ld	s0,8(sp)
+    8020799a:	0141                	addi	sp,sp,16
+    8020799c:	8082                	ret
 
-000000008020797e <plicinithart>:
+000000008020799e <plicinithart>:
 
 void
 plicinithart(void)
 {
-    8020797e:	1141                	addi	sp,sp,-16
-    80207980:	e406                	sd	ra,8(sp)
-    80207982:	e022                	sd	s0,0(sp)
-    80207984:	0800                	addi	s0,sp,16
+    8020799e:	1141                	addi	sp,sp,-16
+    802079a0:	e406                	sd	ra,8(sp)
+    802079a2:	e022                	sd	s0,0(sp)
+    802079a4:	0800                	addi	s0,sp,16
   int hart = cpuid();
-    80207986:	ffffa097          	auipc	ra,0xffffa
-    8020798a:	256080e7          	jalr	598(ra) # 80201bdc <cpuid>
+    802079a6:	ffffa097          	auipc	ra,0xffffa
+    802079aa:	236080e7          	jalr	566(ra) # 80201bdc <cpuid>
   #ifdef QEMU
   // set uart's enable bit for this hart's S-mode. 
   *(uint32*)PLIC_SENABLE(hart)= (1 << UART_IRQ) | (1 << DISK_IRQ);
-    8020798e:	0085171b          	slliw	a4,a0,0x8
-    80207992:	01f867b7          	lui	a5,0x1f86
-    80207996:	0785                	addi	a5,a5,1 # 1f86001 <_entry-0x7e279fff>
-    80207998:	07b6                	slli	a5,a5,0xd
-    8020799a:	97ba                	add	a5,a5,a4
-    8020799c:	40200713          	li	a4,1026
-    802079a0:	08e7a023          	sw	a4,128(a5)
+    802079ae:	0085171b          	slliw	a4,a0,0x8
+    802079b2:	01f867b7          	lui	a5,0x1f86
+    802079b6:	0785                	addi	a5,a5,1 # 1f86001 <_entry-0x7e279fff>
+    802079b8:	07b6                	slli	a5,a5,0xd
+    802079ba:	97ba                	add	a5,a5,a4
+    802079bc:	40200713          	li	a4,1026
+    802079c0:	08e7a023          	sw	a4,128(a5)
   // set this hart's S-mode priority threshold to 0.
   *(uint32*)PLIC_SPRIORITY(hart) = 0;
-    802079a4:	00d5151b          	slliw	a0,a0,0xd
-    802079a8:	03f0c7b7          	lui	a5,0x3f0c
-    802079ac:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
-    802079b0:	07b2                	slli	a5,a5,0xc
-    802079b2:	97aa                	add	a5,a5,a0
-    802079b4:	0007a023          	sw	zero,0(a5)
+    802079c4:	00d5151b          	slliw	a0,a0,0xd
+    802079c8:	03f0c7b7          	lui	a5,0x3f0c
+    802079cc:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
+    802079d0:	07b2                	slli	a5,a5,0xc
+    802079d2:	97aa                	add	a5,a5,a0
+    802079d4:	0007a023          	sw	zero,0(a5)
   *(hart0_m_int_enable_hi) = readd(hart0_m_int_enable_hi) | (1 << (UART_IRQ % 32));
   #endif
   #ifdef DEBUG
   printf("plicinithart\n");
   #endif
 }
-    802079b8:	60a2                	ld	ra,8(sp)
-    802079ba:	6402                	ld	s0,0(sp)
-    802079bc:	0141                	addi	sp,sp,16
-    802079be:	8082                	ret
+    802079d8:	60a2                	ld	ra,8(sp)
+    802079da:	6402                	ld	s0,0(sp)
+    802079dc:	0141                	addi	sp,sp,16
+    802079de:	8082                	ret
 
-00000000802079c0 <plic_claim>:
+00000000802079e0 <plic_claim>:
 
 // ask the PLIC what interrupt we should serve.
 int
 plic_claim(void)
 {
-    802079c0:	1141                	addi	sp,sp,-16
-    802079c2:	e406                	sd	ra,8(sp)
-    802079c4:	e022                	sd	s0,0(sp)
-    802079c6:	0800                	addi	s0,sp,16
+    802079e0:	1141                	addi	sp,sp,-16
+    802079e2:	e406                	sd	ra,8(sp)
+    802079e4:	e022                	sd	s0,0(sp)
+    802079e6:	0800                	addi	s0,sp,16
   int hart = cpuid();
-    802079c8:	ffffa097          	auipc	ra,0xffffa
-    802079cc:	214080e7          	jalr	532(ra) # 80201bdc <cpuid>
+    802079e8:	ffffa097          	auipc	ra,0xffffa
+    802079ec:	1f4080e7          	jalr	500(ra) # 80201bdc <cpuid>
   int irq;
   #ifndef QEMU
   irq = *(uint32*)PLIC_MCLAIM(hart);
   #else
   irq = *(uint32*)PLIC_SCLAIM(hart);
-    802079d0:	00d5151b          	slliw	a0,a0,0xd
-    802079d4:	03f0c7b7          	lui	a5,0x3f0c
-    802079d8:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
-    802079dc:	07b2                	slli	a5,a5,0xc
-    802079de:	97aa                	add	a5,a5,a0
+    802079f0:	00d5151b          	slliw	a0,a0,0xd
+    802079f4:	03f0c7b7          	lui	a5,0x3f0c
+    802079f8:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
+    802079fc:	07b2                	slli	a5,a5,0xc
+    802079fe:	97aa                	add	a5,a5,a0
   #endif
   return irq;
 }
-    802079e0:	43c8                	lw	a0,4(a5)
-    802079e2:	60a2                	ld	ra,8(sp)
-    802079e4:	6402                	ld	s0,0(sp)
-    802079e6:	0141                	addi	sp,sp,16
-    802079e8:	8082                	ret
+    80207a00:	43c8                	lw	a0,4(a5)
+    80207a02:	60a2                	ld	ra,8(sp)
+    80207a04:	6402                	ld	s0,0(sp)
+    80207a06:	0141                	addi	sp,sp,16
+    80207a08:	8082                	ret
 
-00000000802079ea <plic_complete>:
+0000000080207a0a <plic_complete>:
 
 // tell the PLIC we've served this IRQ.
 void
 plic_complete(int irq)
 {
-    802079ea:	1101                	addi	sp,sp,-32
-    802079ec:	ec06                	sd	ra,24(sp)
-    802079ee:	e822                	sd	s0,16(sp)
-    802079f0:	e426                	sd	s1,8(sp)
-    802079f2:	1000                	addi	s0,sp,32
-    802079f4:	84aa                	mv	s1,a0
+    80207a0a:	1101                	addi	sp,sp,-32
+    80207a0c:	ec06                	sd	ra,24(sp)
+    80207a0e:	e822                	sd	s0,16(sp)
+    80207a10:	e426                	sd	s1,8(sp)
+    80207a12:	1000                	addi	s0,sp,32
+    80207a14:	84aa                	mv	s1,a0
   int hart = cpuid();
-    802079f6:	ffffa097          	auipc	ra,0xffffa
-    802079fa:	1e6080e7          	jalr	486(ra) # 80201bdc <cpuid>
+    80207a16:	ffffa097          	auipc	ra,0xffffa
+    80207a1a:	1c6080e7          	jalr	454(ra) # 80201bdc <cpuid>
   #ifndef QEMU
   *(uint32*)PLIC_MCLAIM(hart) = irq;
   #else
   *(uint32*)PLIC_SCLAIM(hart) = irq;
-    802079fe:	00d5151b          	slliw	a0,a0,0xd
-    80207a02:	03f0c7b7          	lui	a5,0x3f0c
-    80207a06:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
-    80207a0a:	07b2                	slli	a5,a5,0xc
-    80207a0c:	97aa                	add	a5,a5,a0
-    80207a0e:	c3c4                	sw	s1,4(a5)
+    80207a1e:	00d5151b          	slliw	a0,a0,0xd
+    80207a22:	03f0c7b7          	lui	a5,0x3f0c
+    80207a26:	20178793          	addi	a5,a5,513 # 3f0c201 <_entry-0x7c2f3dff>
+    80207a2a:	07b2                	slli	a5,a5,0xc
+    80207a2c:	97aa                	add	a5,a5,a0
+    80207a2e:	c3c4                	sw	s1,4(a5)
   #endif
 }
-    80207a10:	60e2                	ld	ra,24(sp)
-    80207a12:	6442                	ld	s0,16(sp)
-    80207a14:	64a2                	ld	s1,8(sp)
-    80207a16:	6105                	addi	sp,sp,32
-    80207a18:	8082                	ret
+    80207a30:	60e2                	ld	ra,24(sp)
+    80207a32:	6442                	ld	s0,16(sp)
+    80207a34:	64a2                	ld	s1,8(sp)
+    80207a36:	6105                	addi	sp,sp,32
+    80207a38:	8082                	ret
 
-0000000080207a1a <consolewrite>:
+0000000080207a3a <consolewrite>:
 //
 // user write()s to the console go here.
 //
 int
 consolewrite(int user_src, uint64 src, int n)
 {
-    80207a1a:	715d                	addi	sp,sp,-80
-    80207a1c:	e486                	sd	ra,72(sp)
-    80207a1e:	e0a2                	sd	s0,64(sp)
-    80207a20:	fc26                	sd	s1,56(sp)
-    80207a22:	f84a                	sd	s2,48(sp)
-    80207a24:	f44e                	sd	s3,40(sp)
-    80207a26:	f052                	sd	s4,32(sp)
-    80207a28:	0880                	addi	s0,sp,80
-    80207a2a:	8a2a                	mv	s4,a0
-    80207a2c:	84ae                	mv	s1,a1
-    80207a2e:	89b2                	mv	s3,a2
+    80207a3a:	715d                	addi	sp,sp,-80
+    80207a3c:	e486                	sd	ra,72(sp)
+    80207a3e:	e0a2                	sd	s0,64(sp)
+    80207a40:	fc26                	sd	s1,56(sp)
+    80207a42:	f84a                	sd	s2,48(sp)
+    80207a44:	f44e                	sd	s3,40(sp)
+    80207a46:	f052                	sd	s4,32(sp)
+    80207a48:	0880                	addi	s0,sp,80
+    80207a4a:	8a2a                	mv	s4,a0
+    80207a4c:	84ae                	mv	s1,a1
+    80207a4e:	89b2                	mv	s3,a2
   int i;
 
   acquire(&cons.lock);
-    80207a30:	00029517          	auipc	a0,0x29
-    80207a34:	7f050513          	addi	a0,a0,2032 # 80231220 <cons>
-    80207a38:	ffff9097          	auipc	ra,0xffff9
-    80207a3c:	cb6080e7          	jalr	-842(ra) # 802006ee <acquire>
+    80207a50:	00029517          	auipc	a0,0x29
+    80207a54:	7d050513          	addi	a0,a0,2000 # 80231220 <cons>
+    80207a58:	ffff9097          	auipc	ra,0xffff9
+    80207a5c:	c96080e7          	jalr	-874(ra) # 802006ee <acquire>
   for(i = 0; i < n; i++){
-    80207a40:	05305263          	blez	s3,80207a84 <consolewrite+0x6a>
-    80207a44:	ec56                	sd	s5,24(sp)
-    80207a46:	e85a                	sd	s6,16(sp)
-    80207a48:	4901                	li	s2,0
+    80207a60:	05305263          	blez	s3,80207aa4 <consolewrite+0x6a>
+    80207a64:	ec56                	sd	s5,24(sp)
+    80207a66:	e85a                	sd	s6,16(sp)
+    80207a68:	4901                	li	s2,0
     char c;
     if(either_copyin(&c, user_src, src+i, 1) == -1)
-    80207a4a:	fbf40b13          	addi	s6,s0,-65
-    80207a4e:	5afd                	li	s5,-1
-    80207a50:	4685                	li	a3,1
-    80207a52:	8626                	mv	a2,s1
-    80207a54:	85d2                	mv	a1,s4
-    80207a56:	855a                	mv	a0,s6
-    80207a58:	ffffb097          	auipc	ra,0xffffb
-    80207a5c:	d4a080e7          	jalr	-694(ra) # 802027a2 <either_copyin>
-    80207a60:	03550463          	beq	a0,s5,80207a88 <consolewrite+0x6e>
+    80207a6a:	fbf40b13          	addi	s6,s0,-65
+    80207a6e:	5afd                	li	s5,-1
+    80207a70:	4685                	li	a3,1
+    80207a72:	8626                	mv	a2,s1
+    80207a74:	85d2                	mv	a1,s4
+    80207a76:	855a                	mv	a0,s6
+    80207a78:	ffffb097          	auipc	ra,0xffffb
+    80207a7c:	d2a080e7          	jalr	-726(ra) # 802027a2 <either_copyin>
+    80207a80:	03550463          	beq	a0,s5,80207aa8 <consolewrite+0x6e>
 	SBI_CALL_1(SBI_CONSOLE_PUTCHAR, ch);
-    80207a64:	fbf44503          	lbu	a0,-65(s0)
-    80207a68:	4581                	li	a1,0
-    80207a6a:	4601                	li	a2,0
-    80207a6c:	4681                	li	a3,0
-    80207a6e:	4885                	li	a7,1
-    80207a70:	00000073          	ecall
+    80207a84:	fbf44503          	lbu	a0,-65(s0)
+    80207a88:	4581                	li	a1,0
+    80207a8a:	4601                	li	a2,0
+    80207a8c:	4681                	li	a3,0
+    80207a8e:	4885                	li	a7,1
+    80207a90:	00000073          	ecall
   for(i = 0; i < n; i++){
-    80207a74:	2905                	addiw	s2,s2,1
-    80207a76:	0485                	addi	s1,s1,1
-    80207a78:	fd299ce3          	bne	s3,s2,80207a50 <consolewrite+0x36>
-    80207a7c:	894e                	mv	s2,s3
-    80207a7e:	6ae2                	ld	s5,24(sp)
-    80207a80:	6b42                	ld	s6,16(sp)
-    80207a82:	a029                	j	80207a8c <consolewrite+0x72>
-    80207a84:	4901                	li	s2,0
-    80207a86:	a019                	j	80207a8c <consolewrite+0x72>
-    80207a88:	6ae2                	ld	s5,24(sp)
-    80207a8a:	6b42                	ld	s6,16(sp)
+    80207a94:	2905                	addiw	s2,s2,1
+    80207a96:	0485                	addi	s1,s1,1
+    80207a98:	fd299ce3          	bne	s3,s2,80207a70 <consolewrite+0x36>
+    80207a9c:	894e                	mv	s2,s3
+    80207a9e:	6ae2                	ld	s5,24(sp)
+    80207aa0:	6b42                	ld	s6,16(sp)
+    80207aa2:	a029                	j	80207aac <consolewrite+0x72>
+    80207aa4:	4901                	li	s2,0
+    80207aa6:	a019                	j	80207aac <consolewrite+0x72>
+    80207aa8:	6ae2                	ld	s5,24(sp)
+    80207aaa:	6b42                	ld	s6,16(sp)
       break;
     sbi_console_putchar(c);
   }
   release(&cons.lock);
-    80207a8c:	00029517          	auipc	a0,0x29
-    80207a90:	79450513          	addi	a0,a0,1940 # 80231220 <cons>
-    80207a94:	ffff9097          	auipc	ra,0xffff9
-    80207a98:	cae080e7          	jalr	-850(ra) # 80200742 <release>
+    80207aac:	00029517          	auipc	a0,0x29
+    80207ab0:	77450513          	addi	a0,a0,1908 # 80231220 <cons>
+    80207ab4:	ffff9097          	auipc	ra,0xffff9
+    80207ab8:	c8e080e7          	jalr	-882(ra) # 80200742 <release>
 
   return i;
 }
-    80207a9c:	854a                	mv	a0,s2
-    80207a9e:	60a6                	ld	ra,72(sp)
-    80207aa0:	6406                	ld	s0,64(sp)
-    80207aa2:	74e2                	ld	s1,56(sp)
-    80207aa4:	7942                	ld	s2,48(sp)
-    80207aa6:	79a2                	ld	s3,40(sp)
-    80207aa8:	7a02                	ld	s4,32(sp)
-    80207aaa:	6161                	addi	sp,sp,80
-    80207aac:	8082                	ret
+    80207abc:	854a                	mv	a0,s2
+    80207abe:	60a6                	ld	ra,72(sp)
+    80207ac0:	6406                	ld	s0,64(sp)
+    80207ac2:	74e2                	ld	s1,56(sp)
+    80207ac4:	7942                	ld	s2,48(sp)
+    80207ac6:	79a2                	ld	s3,40(sp)
+    80207ac8:	7a02                	ld	s4,32(sp)
+    80207aca:	6161                	addi	sp,sp,80
+    80207acc:	8082                	ret
 
-0000000080207aae <consoleread>:
+0000000080207ace <consoleread>:
 // user_dist indicates whether dst is a user
 // or kernel address.
 //
 int
 consoleread(int user_dst, uint64 dst, int n)
 {
-    80207aae:	711d                	addi	sp,sp,-96
-    80207ab0:	ec86                	sd	ra,88(sp)
-    80207ab2:	e8a2                	sd	s0,80(sp)
-    80207ab4:	e4a6                	sd	s1,72(sp)
-    80207ab6:	e0ca                	sd	s2,64(sp)
-    80207ab8:	fc4e                	sd	s3,56(sp)
-    80207aba:	f852                	sd	s4,48(sp)
-    80207abc:	f456                	sd	s5,40(sp)
-    80207abe:	f05a                	sd	s6,32(sp)
-    80207ac0:	1080                	addi	s0,sp,96
-    80207ac2:	8aaa                	mv	s5,a0
-    80207ac4:	8a2e                	mv	s4,a1
-    80207ac6:	89b2                	mv	s3,a2
+    80207ace:	711d                	addi	sp,sp,-96
+    80207ad0:	ec86                	sd	ra,88(sp)
+    80207ad2:	e8a2                	sd	s0,80(sp)
+    80207ad4:	e4a6                	sd	s1,72(sp)
+    80207ad6:	e0ca                	sd	s2,64(sp)
+    80207ad8:	fc4e                	sd	s3,56(sp)
+    80207ada:	f852                	sd	s4,48(sp)
+    80207adc:	f456                	sd	s5,40(sp)
+    80207ade:	f05a                	sd	s6,32(sp)
+    80207ae0:	1080                	addi	s0,sp,96
+    80207ae2:	8aaa                	mv	s5,a0
+    80207ae4:	8a2e                	mv	s4,a1
+    80207ae6:	89b2                	mv	s3,a2
   uint target;
   int c;
   char cbuf;
 
   target = n;
-    80207ac8:	00060b1b          	sext.w	s6,a2
+    80207ae8:	00060b1b          	sext.w	s6,a2
   acquire(&cons.lock);
-    80207acc:	00029517          	auipc	a0,0x29
-    80207ad0:	75450513          	addi	a0,a0,1876 # 80231220 <cons>
-    80207ad4:	ffff9097          	auipc	ra,0xffff9
-    80207ad8:	c1a080e7          	jalr	-998(ra) # 802006ee <acquire>
+    80207aec:	00029517          	auipc	a0,0x29
+    80207af0:	73450513          	addi	a0,a0,1844 # 80231220 <cons>
+    80207af4:	ffff9097          	auipc	ra,0xffff9
+    80207af8:	bfa080e7          	jalr	-1030(ra) # 802006ee <acquire>
   while(n > 0){
     // wait until interrupt handler has put some
     // input into cons.buffer.
     while(cons.r == cons.w){
-    80207adc:	00029497          	auipc	s1,0x29
-    80207ae0:	74448493          	addi	s1,s1,1860 # 80231220 <cons>
+    80207afc:	00029497          	auipc	s1,0x29
+    80207b00:	72448493          	addi	s1,s1,1828 # 80231220 <cons>
       if(myproc()->killed){
         release(&cons.lock);
         return -1;
       }
       sleep(&cons.r, &cons.lock);
-    80207ae4:	00029917          	auipc	s2,0x29
-    80207ae8:	7d490913          	addi	s2,s2,2004 # 802312b8 <cons+0x98>
+    80207b04:	00029917          	auipc	s2,0x29
+    80207b08:	7b490913          	addi	s2,s2,1972 # 802312b8 <cons+0x98>
   while(n > 0){
-    80207aec:	0d305463          	blez	s3,80207bb4 <consoleread+0x106>
+    80207b0c:	0d305463          	blez	s3,80207bd4 <consoleread+0x106>
     while(cons.r == cons.w){
-    80207af0:	0984a783          	lw	a5,152(s1)
-    80207af4:	09c4a703          	lw	a4,156(s1)
-    80207af8:	0af71963          	bne	a4,a5,80207baa <consoleread+0xfc>
+    80207b10:	0984a783          	lw	a5,152(s1)
+    80207b14:	09c4a703          	lw	a4,156(s1)
+    80207b18:	0af71963          	bne	a4,a5,80207bca <consoleread+0xfc>
       if(myproc()->killed){
-    80207afc:	ffffa097          	auipc	ra,0xffffa
-    80207b00:	10c080e7          	jalr	268(ra) # 80201c08 <myproc>
-    80207b04:	591c                	lw	a5,48(a0)
-    80207b06:	e7ad                	bnez	a5,80207b70 <consoleread+0xc2>
+    80207b1c:	ffffa097          	auipc	ra,0xffffa
+    80207b20:	0ec080e7          	jalr	236(ra) # 80201c08 <myproc>
+    80207b24:	591c                	lw	a5,48(a0)
+    80207b26:	e7ad                	bnez	a5,80207b90 <consoleread+0xc2>
       sleep(&cons.r, &cons.lock);
-    80207b08:	85a6                	mv	a1,s1
-    80207b0a:	854a                	mv	a0,s2
-    80207b0c:	ffffb097          	auipc	ra,0xffffb
-    80207b10:	a0a080e7          	jalr	-1526(ra) # 80202516 <sleep>
+    80207b28:	85a6                	mv	a1,s1
+    80207b2a:	854a                	mv	a0,s2
+    80207b2c:	ffffb097          	auipc	ra,0xffffb
+    80207b30:	9ea080e7          	jalr	-1558(ra) # 80202516 <sleep>
     while(cons.r == cons.w){
-    80207b14:	0984a783          	lw	a5,152(s1)
-    80207b18:	09c4a703          	lw	a4,156(s1)
-    80207b1c:	fef700e3          	beq	a4,a5,80207afc <consoleread+0x4e>
-    80207b20:	ec5e                	sd	s7,24(sp)
+    80207b34:	0984a783          	lw	a5,152(s1)
+    80207b38:	09c4a703          	lw	a4,156(s1)
+    80207b3c:	fef700e3          	beq	a4,a5,80207b1c <consoleread+0x4e>
+    80207b40:	ec5e                	sd	s7,24(sp)
     }
 
     c = cons.buf[cons.r++ % INPUT_BUF];
-    80207b22:	00029717          	auipc	a4,0x29
-    80207b26:	6fe70713          	addi	a4,a4,1790 # 80231220 <cons>
-    80207b2a:	0017869b          	addiw	a3,a5,1
-    80207b2e:	08d72c23          	sw	a3,152(a4)
-    80207b32:	07f7f693          	andi	a3,a5,127
-    80207b36:	9736                	add	a4,a4,a3
-    80207b38:	01874703          	lbu	a4,24(a4)
-    80207b3c:	00070b9b          	sext.w	s7,a4
+    80207b42:	00029717          	auipc	a4,0x29
+    80207b46:	6de70713          	addi	a4,a4,1758 # 80231220 <cons>
+    80207b4a:	0017869b          	addiw	a3,a5,1
+    80207b4e:	08d72c23          	sw	a3,152(a4)
+    80207b52:	07f7f693          	andi	a3,a5,127
+    80207b56:	9736                	add	a4,a4,a3
+    80207b58:	01874703          	lbu	a4,24(a4)
+    80207b5c:	00070b9b          	sext.w	s7,a4
 
     if(c == C('D')){  // end-of-file
-    80207b40:	4691                	li	a3,4
-    80207b42:	04db8a63          	beq	s7,a3,80207b96 <consoleread+0xe8>
+    80207b60:	4691                	li	a3,4
+    80207b62:	04db8a63          	beq	s7,a3,80207bb6 <consoleread+0xe8>
       }
       break;
     }
 
     // copy the input byte to the user-space buffer.
     cbuf = c;
-    80207b46:	fae407a3          	sb	a4,-81(s0)
+    80207b66:	fae407a3          	sb	a4,-81(s0)
     if(either_copyout(user_dst, dst, &cbuf, 1) == -1)
-    80207b4a:	4685                	li	a3,1
-    80207b4c:	faf40613          	addi	a2,s0,-81
-    80207b50:	85d2                	mv	a1,s4
-    80207b52:	8556                	mv	a0,s5
-    80207b54:	ffffb097          	auipc	ra,0xffffb
-    80207b58:	c18080e7          	jalr	-1000(ra) # 8020276c <either_copyout>
-    80207b5c:	57fd                	li	a5,-1
-    80207b5e:	04f50a63          	beq	a0,a5,80207bb2 <consoleread+0x104>
+    80207b6a:	4685                	li	a3,1
+    80207b6c:	faf40613          	addi	a2,s0,-81
+    80207b70:	85d2                	mv	a1,s4
+    80207b72:	8556                	mv	a0,s5
+    80207b74:	ffffb097          	auipc	ra,0xffffb
+    80207b78:	bf8080e7          	jalr	-1032(ra) # 8020276c <either_copyout>
+    80207b7c:	57fd                	li	a5,-1
+    80207b7e:	04f50a63          	beq	a0,a5,80207bd2 <consoleread+0x104>
       break;
 
     dst++;
-    80207b62:	0a05                	addi	s4,s4,1
+    80207b82:	0a05                	addi	s4,s4,1
     --n;
-    80207b64:	39fd                	addiw	s3,s3,-1
+    80207b84:	39fd                	addiw	s3,s3,-1
 
     if(c == '\n'){
-    80207b66:	47a9                	li	a5,10
-    80207b68:	06fb8163          	beq	s7,a5,80207bca <consoleread+0x11c>
-    80207b6c:	6be2                	ld	s7,24(sp)
-    80207b6e:	bfbd                	j	80207aec <consoleread+0x3e>
+    80207b86:	47a9                	li	a5,10
+    80207b88:	06fb8163          	beq	s7,a5,80207bea <consoleread+0x11c>
+    80207b8c:	6be2                	ld	s7,24(sp)
+    80207b8e:	bfbd                	j	80207b0c <consoleread+0x3e>
         release(&cons.lock);
-    80207b70:	00029517          	auipc	a0,0x29
-    80207b74:	6b050513          	addi	a0,a0,1712 # 80231220 <cons>
-    80207b78:	ffff9097          	auipc	ra,0xffff9
-    80207b7c:	bca080e7          	jalr	-1078(ra) # 80200742 <release>
+    80207b90:	00029517          	auipc	a0,0x29
+    80207b94:	69050513          	addi	a0,a0,1680 # 80231220 <cons>
+    80207b98:	ffff9097          	auipc	ra,0xffff9
+    80207b9c:	baa080e7          	jalr	-1110(ra) # 80200742 <release>
         return -1;
-    80207b80:	557d                	li	a0,-1
+    80207ba0:	557d                	li	a0,-1
     }
   }
   release(&cons.lock);
 
   return target - n;
 }
-    80207b82:	60e6                	ld	ra,88(sp)
-    80207b84:	6446                	ld	s0,80(sp)
-    80207b86:	64a6                	ld	s1,72(sp)
-    80207b88:	6906                	ld	s2,64(sp)
-    80207b8a:	79e2                	ld	s3,56(sp)
-    80207b8c:	7a42                	ld	s4,48(sp)
-    80207b8e:	7aa2                	ld	s5,40(sp)
-    80207b90:	7b02                	ld	s6,32(sp)
-    80207b92:	6125                	addi	sp,sp,96
-    80207b94:	8082                	ret
+    80207ba2:	60e6                	ld	ra,88(sp)
+    80207ba4:	6446                	ld	s0,80(sp)
+    80207ba6:	64a6                	ld	s1,72(sp)
+    80207ba8:	6906                	ld	s2,64(sp)
+    80207baa:	79e2                	ld	s3,56(sp)
+    80207bac:	7a42                	ld	s4,48(sp)
+    80207bae:	7aa2                	ld	s5,40(sp)
+    80207bb0:	7b02                	ld	s6,32(sp)
+    80207bb2:	6125                	addi	sp,sp,96
+    80207bb4:	8082                	ret
       if(n < target){
-    80207b96:	0009871b          	sext.w	a4,s3
-    80207b9a:	01677a63          	bgeu	a4,s6,80207bae <consoleread+0x100>
+    80207bb6:	0009871b          	sext.w	a4,s3
+    80207bba:	01677a63          	bgeu	a4,s6,80207bce <consoleread+0x100>
         cons.r--;
-    80207b9e:	00029717          	auipc	a4,0x29
-    80207ba2:	70f72d23          	sw	a5,1818(a4) # 802312b8 <cons+0x98>
-    80207ba6:	6be2                	ld	s7,24(sp)
-    80207ba8:	a031                	j	80207bb4 <consoleread+0x106>
-    80207baa:	ec5e                	sd	s7,24(sp)
-    80207bac:	bf9d                	j	80207b22 <consoleread+0x74>
-    80207bae:	6be2                	ld	s7,24(sp)
-    80207bb0:	a011                	j	80207bb4 <consoleread+0x106>
-    80207bb2:	6be2                	ld	s7,24(sp)
+    80207bbe:	00029717          	auipc	a4,0x29
+    80207bc2:	6ef72d23          	sw	a5,1786(a4) # 802312b8 <cons+0x98>
+    80207bc6:	6be2                	ld	s7,24(sp)
+    80207bc8:	a031                	j	80207bd4 <consoleread+0x106>
+    80207bca:	ec5e                	sd	s7,24(sp)
+    80207bcc:	bf9d                	j	80207b42 <consoleread+0x74>
+    80207bce:	6be2                	ld	s7,24(sp)
+    80207bd0:	a011                	j	80207bd4 <consoleread+0x106>
+    80207bd2:	6be2                	ld	s7,24(sp)
   release(&cons.lock);
-    80207bb4:	00029517          	auipc	a0,0x29
-    80207bb8:	66c50513          	addi	a0,a0,1644 # 80231220 <cons>
-    80207bbc:	ffff9097          	auipc	ra,0xffff9
-    80207bc0:	b86080e7          	jalr	-1146(ra) # 80200742 <release>
+    80207bd4:	00029517          	auipc	a0,0x29
+    80207bd8:	64c50513          	addi	a0,a0,1612 # 80231220 <cons>
+    80207bdc:	ffff9097          	auipc	ra,0xffff9
+    80207be0:	b66080e7          	jalr	-1178(ra) # 80200742 <release>
   return target - n;
-    80207bc4:	413b053b          	subw	a0,s6,s3
-    80207bc8:	bf6d                	j	80207b82 <consoleread+0xd4>
-    80207bca:	6be2                	ld	s7,24(sp)
-    80207bcc:	b7e5                	j	80207bb4 <consoleread+0x106>
+    80207be4:	413b053b          	subw	a0,s6,s3
+    80207be8:	bf6d                	j	80207ba2 <consoleread+0xd4>
+    80207bea:	6be2                	ld	s7,24(sp)
+    80207bec:	b7e5                	j	80207bd4 <consoleread+0x106>
 
-0000000080207bce <consputc>:
+0000000080207bee <consputc>:
 void consputc(int c) {
-    80207bce:	1141                	addi	sp,sp,-16
-    80207bd0:	e422                	sd	s0,8(sp)
-    80207bd2:	0800                	addi	s0,sp,16
+    80207bee:	1141                	addi	sp,sp,-16
+    80207bf0:	e422                	sd	s0,8(sp)
+    80207bf2:	0800                	addi	s0,sp,16
   if(c == BACKSPACE){
-    80207bd4:	10000793          	li	a5,256
-    80207bd8:	00f50b63          	beq	a0,a5,80207bee <consputc+0x20>
-    80207bdc:	4581                	li	a1,0
-    80207bde:	4601                	li	a2,0
-    80207be0:	4681                	li	a3,0
-    80207be2:	4885                	li	a7,1
-    80207be4:	00000073          	ecall
+    80207bf4:	10000793          	li	a5,256
+    80207bf8:	00f50b63          	beq	a0,a5,80207c0e <consputc+0x20>
+    80207bfc:	4581                	li	a1,0
+    80207bfe:	4601                	li	a2,0
+    80207c00:	4681                	li	a3,0
+    80207c02:	4885                	li	a7,1
+    80207c04:	00000073          	ecall
 }
-    80207be8:	6422                	ld	s0,8(sp)
-    80207bea:	0141                	addi	sp,sp,16
-    80207bec:	8082                	ret
-    80207bee:	4521                	li	a0,8
-    80207bf0:	4581                	li	a1,0
-    80207bf2:	4601                	li	a2,0
-    80207bf4:	4681                	li	a3,0
-    80207bf6:	4885                	li	a7,1
-    80207bf8:	00000073          	ecall
-    80207bfc:	02000513          	li	a0,32
-    80207c00:	00000073          	ecall
-    80207c04:	4521                	li	a0,8
-    80207c06:	00000073          	ecall
+    80207c08:	6422                	ld	s0,8(sp)
+    80207c0a:	0141                	addi	sp,sp,16
+    80207c0c:	8082                	ret
+    80207c0e:	4521                	li	a0,8
+    80207c10:	4581                	li	a1,0
+    80207c12:	4601                	li	a2,0
+    80207c14:	4681                	li	a3,0
+    80207c16:	4885                	li	a7,1
+    80207c18:	00000073          	ecall
+    80207c1c:	02000513          	li	a0,32
+    80207c20:	00000073          	ecall
+    80207c24:	4521                	li	a0,8
+    80207c26:	00000073          	ecall
 }
-    80207c0a:	bff9                	j	80207be8 <consputc+0x1a>
+    80207c2a:	bff9                	j	80207c08 <consputc+0x1a>
 
-0000000080207c0c <consoleintr>:
+0000000080207c2c <consoleintr>:
 // do erase/kill processing, append to cons.buf,
 // wake up consoleread() if a whole line has arrived.
 //
 void
 consoleintr(int c)
 {
-    80207c0c:	1101                	addi	sp,sp,-32
-    80207c0e:	ec06                	sd	ra,24(sp)
-    80207c10:	e822                	sd	s0,16(sp)
-    80207c12:	e426                	sd	s1,8(sp)
-    80207c14:	1000                	addi	s0,sp,32
-    80207c16:	84aa                	mv	s1,a0
+    80207c2c:	1101                	addi	sp,sp,-32
+    80207c2e:	ec06                	sd	ra,24(sp)
+    80207c30:	e822                	sd	s0,16(sp)
+    80207c32:	e426                	sd	s1,8(sp)
+    80207c34:	1000                	addi	s0,sp,32
+    80207c36:	84aa                	mv	s1,a0
   acquire(&cons.lock);
-    80207c18:	00029517          	auipc	a0,0x29
-    80207c1c:	60850513          	addi	a0,a0,1544 # 80231220 <cons>
-    80207c20:	ffff9097          	auipc	ra,0xffff9
-    80207c24:	ace080e7          	jalr	-1330(ra) # 802006ee <acquire>
+    80207c38:	00029517          	auipc	a0,0x29
+    80207c3c:	5e850513          	addi	a0,a0,1512 # 80231220 <cons>
+    80207c40:	ffff9097          	auipc	ra,0xffff9
+    80207c44:	aae080e7          	jalr	-1362(ra) # 802006ee <acquire>
 
   switch(c){
-    80207c28:	47d5                	li	a5,21
-    80207c2a:	0af48563          	beq	s1,a5,80207cd4 <consoleintr+0xc8>
-    80207c2e:	0297c963          	blt	a5,s1,80207c60 <consoleintr+0x54>
-    80207c32:	47a1                	li	a5,8
-    80207c34:	0ef48c63          	beq	s1,a5,80207d2c <consoleintr+0x120>
-    80207c38:	47c1                	li	a5,16
-    80207c3a:	10f49f63          	bne	s1,a5,80207d58 <consoleintr+0x14c>
+    80207c48:	47d5                	li	a5,21
+    80207c4a:	0af48563          	beq	s1,a5,80207cf4 <consoleintr+0xc8>
+    80207c4e:	0297c963          	blt	a5,s1,80207c80 <consoleintr+0x54>
+    80207c52:	47a1                	li	a5,8
+    80207c54:	0ef48c63          	beq	s1,a5,80207d4c <consoleintr+0x120>
+    80207c58:	47c1                	li	a5,16
+    80207c5a:	10f49f63          	bne	s1,a5,80207d78 <consoleintr+0x14c>
   case C('P'):  // Print process list.
     procdump();
-    80207c3e:	ffffb097          	auipc	ra,0xffffb
-    80207c42:	b98080e7          	jalr	-1128(ra) # 802027d6 <procdump>
+    80207c5e:	ffffb097          	auipc	ra,0xffffb
+    80207c62:	b78080e7          	jalr	-1160(ra) # 802027d6 <procdump>
       }
     }
     break;
   }
   
   release(&cons.lock);
-    80207c46:	00029517          	auipc	a0,0x29
-    80207c4a:	5da50513          	addi	a0,a0,1498 # 80231220 <cons>
-    80207c4e:	ffff9097          	auipc	ra,0xffff9
-    80207c52:	af4080e7          	jalr	-1292(ra) # 80200742 <release>
+    80207c66:	00029517          	auipc	a0,0x29
+    80207c6a:	5ba50513          	addi	a0,a0,1466 # 80231220 <cons>
+    80207c6e:	ffff9097          	auipc	ra,0xffff9
+    80207c72:	ad4080e7          	jalr	-1324(ra) # 80200742 <release>
 }
-    80207c56:	60e2                	ld	ra,24(sp)
-    80207c58:	6442                	ld	s0,16(sp)
-    80207c5a:	64a2                	ld	s1,8(sp)
-    80207c5c:	6105                	addi	sp,sp,32
-    80207c5e:	8082                	ret
+    80207c76:	60e2                	ld	ra,24(sp)
+    80207c78:	6442                	ld	s0,16(sp)
+    80207c7a:	64a2                	ld	s1,8(sp)
+    80207c7c:	6105                	addi	sp,sp,32
+    80207c7e:	8082                	ret
   switch(c){
-    80207c60:	07f00793          	li	a5,127
-    80207c64:	0cf48463          	beq	s1,a5,80207d2c <consoleintr+0x120>
+    80207c80:	07f00793          	li	a5,127
+    80207c84:	0cf48463          	beq	s1,a5,80207d4c <consoleintr+0x120>
     if(c != 0 && cons.e-cons.r < INPUT_BUF){
-    80207c68:	00029717          	auipc	a4,0x29
-    80207c6c:	5b870713          	addi	a4,a4,1464 # 80231220 <cons>
-    80207c70:	0a072783          	lw	a5,160(a4)
-    80207c74:	09872703          	lw	a4,152(a4)
-    80207c78:	9f99                	subw	a5,a5,a4
-    80207c7a:	07f00713          	li	a4,127
-    80207c7e:	fcf764e3          	bltu	a4,a5,80207c46 <consoleintr+0x3a>
+    80207c88:	00029717          	auipc	a4,0x29
+    80207c8c:	59870713          	addi	a4,a4,1432 # 80231220 <cons>
+    80207c90:	0a072783          	lw	a5,160(a4)
+    80207c94:	09872703          	lw	a4,152(a4)
+    80207c98:	9f99                	subw	a5,a5,a4
+    80207c9a:	07f00713          	li	a4,127
+    80207c9e:	fcf764e3          	bltu	a4,a5,80207c66 <consoleintr+0x3a>
       c = (c == '\r') ? '\n' : c;
-    80207c82:	47b5                	li	a5,13
-    80207c84:	0cf48d63          	beq	s1,a5,80207d5e <consoleintr+0x152>
+    80207ca2:	47b5                	li	a5,13
+    80207ca4:	0cf48d63          	beq	s1,a5,80207d7e <consoleintr+0x152>
       consputc(c);
-    80207c88:	8526                	mv	a0,s1
-    80207c8a:	00000097          	auipc	ra,0x0
-    80207c8e:	f44080e7          	jalr	-188(ra) # 80207bce <consputc>
+    80207ca8:	8526                	mv	a0,s1
+    80207caa:	00000097          	auipc	ra,0x0
+    80207cae:	f44080e7          	jalr	-188(ra) # 80207bee <consputc>
       cons.buf[cons.e++ % INPUT_BUF] = c;
-    80207c92:	00029797          	auipc	a5,0x29
-    80207c96:	58e78793          	addi	a5,a5,1422 # 80231220 <cons>
-    80207c9a:	0a07a703          	lw	a4,160(a5)
-    80207c9e:	0017069b          	addiw	a3,a4,1
-    80207ca2:	0006861b          	sext.w	a2,a3
-    80207ca6:	0ad7a023          	sw	a3,160(a5)
-    80207caa:	07f77713          	andi	a4,a4,127
-    80207cae:	97ba                	add	a5,a5,a4
-    80207cb0:	00978c23          	sb	s1,24(a5)
+    80207cb2:	00029797          	auipc	a5,0x29
+    80207cb6:	56e78793          	addi	a5,a5,1390 # 80231220 <cons>
+    80207cba:	0a07a703          	lw	a4,160(a5)
+    80207cbe:	0017069b          	addiw	a3,a4,1
+    80207cc2:	0006861b          	sext.w	a2,a3
+    80207cc6:	0ad7a023          	sw	a3,160(a5)
+    80207cca:	07f77713          	andi	a4,a4,127
+    80207cce:	97ba                	add	a5,a5,a4
+    80207cd0:	00978c23          	sb	s1,24(a5)
       if(c == '\n' || c == C('D') || cons.e == cons.r+INPUT_BUF){
-    80207cb4:	47a9                	li	a5,10
-    80207cb6:	0cf48b63          	beq	s1,a5,80207d8c <consoleintr+0x180>
-    80207cba:	4791                	li	a5,4
-    80207cbc:	0cf48863          	beq	s1,a5,80207d8c <consoleintr+0x180>
-    80207cc0:	00029797          	auipc	a5,0x29
-    80207cc4:	5f87a783          	lw	a5,1528(a5) # 802312b8 <cons+0x98>
-    80207cc8:	0807879b          	addiw	a5,a5,128
-    80207ccc:	f6f61de3          	bne	a2,a5,80207c46 <consoleintr+0x3a>
-    80207cd0:	863e                	mv	a2,a5
-    80207cd2:	a86d                	j	80207d8c <consoleintr+0x180>
-    80207cd4:	e04a                	sd	s2,0(sp)
+    80207cd4:	47a9                	li	a5,10
+    80207cd6:	0cf48b63          	beq	s1,a5,80207dac <consoleintr+0x180>
+    80207cda:	4791                	li	a5,4
+    80207cdc:	0cf48863          	beq	s1,a5,80207dac <consoleintr+0x180>
+    80207ce0:	00029797          	auipc	a5,0x29
+    80207ce4:	5d87a783          	lw	a5,1496(a5) # 802312b8 <cons+0x98>
+    80207ce8:	0807879b          	addiw	a5,a5,128
+    80207cec:	f6f61de3          	bne	a2,a5,80207c66 <consoleintr+0x3a>
+    80207cf0:	863e                	mv	a2,a5
+    80207cf2:	a86d                	j	80207dac <consoleintr+0x180>
+    80207cf4:	e04a                	sd	s2,0(sp)
     while(cons.e != cons.w &&
-    80207cd6:	00029717          	auipc	a4,0x29
-    80207cda:	54a70713          	addi	a4,a4,1354 # 80231220 <cons>
-    80207cde:	0a072783          	lw	a5,160(a4)
-    80207ce2:	09c72703          	lw	a4,156(a4)
+    80207cf6:	00029717          	auipc	a4,0x29
+    80207cfa:	52a70713          	addi	a4,a4,1322 # 80231220 <cons>
+    80207cfe:	0a072783          	lw	a5,160(a4)
+    80207d02:	09c72703          	lw	a4,156(a4)
           cons.buf[(cons.e-1) % INPUT_BUF] != '\n'){
-    80207ce6:	00029497          	auipc	s1,0x29
-    80207cea:	53a48493          	addi	s1,s1,1338 # 80231220 <cons>
+    80207d06:	00029497          	auipc	s1,0x29
+    80207d0a:	51a48493          	addi	s1,s1,1306 # 80231220 <cons>
     while(cons.e != cons.w &&
-    80207cee:	4929                	li	s2,10
-    80207cf0:	02f70a63          	beq	a4,a5,80207d24 <consoleintr+0x118>
+    80207d0e:	4929                	li	s2,10
+    80207d10:	02f70a63          	beq	a4,a5,80207d44 <consoleintr+0x118>
           cons.buf[(cons.e-1) % INPUT_BUF] != '\n'){
-    80207cf4:	37fd                	addiw	a5,a5,-1
-    80207cf6:	07f7f713          	andi	a4,a5,127
-    80207cfa:	9726                	add	a4,a4,s1
+    80207d14:	37fd                	addiw	a5,a5,-1
+    80207d16:	07f7f713          	andi	a4,a5,127
+    80207d1a:	9726                	add	a4,a4,s1
     while(cons.e != cons.w &&
-    80207cfc:	01874703          	lbu	a4,24(a4)
-    80207d00:	03270463          	beq	a4,s2,80207d28 <consoleintr+0x11c>
+    80207d1c:	01874703          	lbu	a4,24(a4)
+    80207d20:	03270463          	beq	a4,s2,80207d48 <consoleintr+0x11c>
       cons.e--;
-    80207d04:	0af4a023          	sw	a5,160(s1)
+    80207d24:	0af4a023          	sw	a5,160(s1)
       consputc(BACKSPACE);
-    80207d08:	10000513          	li	a0,256
-    80207d0c:	00000097          	auipc	ra,0x0
-    80207d10:	ec2080e7          	jalr	-318(ra) # 80207bce <consputc>
+    80207d28:	10000513          	li	a0,256
+    80207d2c:	00000097          	auipc	ra,0x0
+    80207d30:	ec2080e7          	jalr	-318(ra) # 80207bee <consputc>
     while(cons.e != cons.w &&
-    80207d14:	0a04a783          	lw	a5,160(s1)
-    80207d18:	09c4a703          	lw	a4,156(s1)
-    80207d1c:	fcf71ce3          	bne	a4,a5,80207cf4 <consoleintr+0xe8>
-    80207d20:	6902                	ld	s2,0(sp)
-    80207d22:	b715                	j	80207c46 <consoleintr+0x3a>
-    80207d24:	6902                	ld	s2,0(sp)
-    80207d26:	b705                	j	80207c46 <consoleintr+0x3a>
-    80207d28:	6902                	ld	s2,0(sp)
-    80207d2a:	bf31                	j	80207c46 <consoleintr+0x3a>
+    80207d34:	0a04a783          	lw	a5,160(s1)
+    80207d38:	09c4a703          	lw	a4,156(s1)
+    80207d3c:	fcf71ce3          	bne	a4,a5,80207d14 <consoleintr+0xe8>
+    80207d40:	6902                	ld	s2,0(sp)
+    80207d42:	b715                	j	80207c66 <consoleintr+0x3a>
+    80207d44:	6902                	ld	s2,0(sp)
+    80207d46:	b705                	j	80207c66 <consoleintr+0x3a>
+    80207d48:	6902                	ld	s2,0(sp)
+    80207d4a:	bf31                	j	80207c66 <consoleintr+0x3a>
     if(cons.e != cons.w){
-    80207d2c:	00029717          	auipc	a4,0x29
-    80207d30:	4f470713          	addi	a4,a4,1268 # 80231220 <cons>
-    80207d34:	0a072783          	lw	a5,160(a4)
-    80207d38:	09c72703          	lw	a4,156(a4)
-    80207d3c:	f0f705e3          	beq	a4,a5,80207c46 <consoleintr+0x3a>
+    80207d4c:	00029717          	auipc	a4,0x29
+    80207d50:	4d470713          	addi	a4,a4,1236 # 80231220 <cons>
+    80207d54:	0a072783          	lw	a5,160(a4)
+    80207d58:	09c72703          	lw	a4,156(a4)
+    80207d5c:	f0f705e3          	beq	a4,a5,80207c66 <consoleintr+0x3a>
       cons.e--;
-    80207d40:	37fd                	addiw	a5,a5,-1
-    80207d42:	00029717          	auipc	a4,0x29
-    80207d46:	56f72f23          	sw	a5,1406(a4) # 802312c0 <cons+0xa0>
+    80207d60:	37fd                	addiw	a5,a5,-1
+    80207d62:	00029717          	auipc	a4,0x29
+    80207d66:	54f72f23          	sw	a5,1374(a4) # 802312c0 <cons+0xa0>
       consputc(BACKSPACE);
-    80207d4a:	10000513          	li	a0,256
-    80207d4e:	00000097          	auipc	ra,0x0
-    80207d52:	e80080e7          	jalr	-384(ra) # 80207bce <consputc>
-    80207d56:	bdc5                	j	80207c46 <consoleintr+0x3a>
+    80207d6a:	10000513          	li	a0,256
+    80207d6e:	00000097          	auipc	ra,0x0
+    80207d72:	e80080e7          	jalr	-384(ra) # 80207bee <consputc>
+    80207d76:	bdc5                	j	80207c66 <consoleintr+0x3a>
     if(c != 0 && cons.e-cons.r < INPUT_BUF){
-    80207d58:	ee0487e3          	beqz	s1,80207c46 <consoleintr+0x3a>
-    80207d5c:	b731                	j	80207c68 <consoleintr+0x5c>
+    80207d78:	ee0487e3          	beqz	s1,80207c66 <consoleintr+0x3a>
+    80207d7c:	b731                	j	80207c88 <consoleintr+0x5c>
       consputc(c);
-    80207d5e:	4529                	li	a0,10
-    80207d60:	00000097          	auipc	ra,0x0
-    80207d64:	e6e080e7          	jalr	-402(ra) # 80207bce <consputc>
+    80207d7e:	4529                	li	a0,10
+    80207d80:	00000097          	auipc	ra,0x0
+    80207d84:	e6e080e7          	jalr	-402(ra) # 80207bee <consputc>
       cons.buf[cons.e++ % INPUT_BUF] = c;
-    80207d68:	00029797          	auipc	a5,0x29
-    80207d6c:	4b878793          	addi	a5,a5,1208 # 80231220 <cons>
-    80207d70:	0a07a703          	lw	a4,160(a5)
-    80207d74:	0017069b          	addiw	a3,a4,1
-    80207d78:	0006861b          	sext.w	a2,a3
-    80207d7c:	0ad7a023          	sw	a3,160(a5)
-    80207d80:	07f77713          	andi	a4,a4,127
-    80207d84:	97ba                	add	a5,a5,a4
-    80207d86:	4729                	li	a4,10
-    80207d88:	00e78c23          	sb	a4,24(a5)
+    80207d88:	00029797          	auipc	a5,0x29
+    80207d8c:	49878793          	addi	a5,a5,1176 # 80231220 <cons>
+    80207d90:	0a07a703          	lw	a4,160(a5)
+    80207d94:	0017069b          	addiw	a3,a4,1
+    80207d98:	0006861b          	sext.w	a2,a3
+    80207d9c:	0ad7a023          	sw	a3,160(a5)
+    80207da0:	07f77713          	andi	a4,a4,127
+    80207da4:	97ba                	add	a5,a5,a4
+    80207da6:	4729                	li	a4,10
+    80207da8:	00e78c23          	sb	a4,24(a5)
         cons.w = cons.e;
-    80207d8c:	00029797          	auipc	a5,0x29
-    80207d90:	52c7a823          	sw	a2,1328(a5) # 802312bc <cons+0x9c>
+    80207dac:	00029797          	auipc	a5,0x29
+    80207db0:	50c7a823          	sw	a2,1296(a5) # 802312bc <cons+0x9c>
         wakeup(&cons.r);
-    80207d94:	00029517          	auipc	a0,0x29
-    80207d98:	52450513          	addi	a0,a0,1316 # 802312b8 <cons+0x98>
-    80207d9c:	ffffb097          	auipc	ra,0xffffb
-    80207da0:	8f6080e7          	jalr	-1802(ra) # 80202692 <wakeup>
-    80207da4:	b54d                	j	80207c46 <consoleintr+0x3a>
+    80207db4:	00029517          	auipc	a0,0x29
+    80207db8:	50450513          	addi	a0,a0,1284 # 802312b8 <cons+0x98>
+    80207dbc:	ffffb097          	auipc	ra,0xffffb
+    80207dc0:	8d6080e7          	jalr	-1834(ra) # 80202692 <wakeup>
+    80207dc4:	b54d                	j	80207c66 <consoleintr+0x3a>
 
-0000000080207da6 <consoleinit>:
+0000000080207dc6 <consoleinit>:
 
 void
 consoleinit(void)
 {
-    80207da6:	1101                	addi	sp,sp,-32
-    80207da8:	ec06                	sd	ra,24(sp)
-    80207daa:	e822                	sd	s0,16(sp)
-    80207dac:	e426                	sd	s1,8(sp)
-    80207dae:	1000                	addi	s0,sp,32
+    80207dc6:	1101                	addi	sp,sp,-32
+    80207dc8:	ec06                	sd	ra,24(sp)
+    80207dca:	e822                	sd	s0,16(sp)
+    80207dcc:	e426                	sd	s1,8(sp)
+    80207dce:	1000                	addi	s0,sp,32
   initlock(&cons.lock, "cons");
-    80207db0:	00029497          	auipc	s1,0x29
-    80207db4:	47048493          	addi	s1,s1,1136 # 80231220 <cons>
-    80207db8:	00003597          	auipc	a1,0x3
-    80207dbc:	fd858593          	addi	a1,a1,-40 # 8020ad90 <etext+0xd90>
-    80207dc0:	8526                	mv	a0,s1
-    80207dc2:	ffff9097          	auipc	ra,0xffff9
-    80207dc6:	8e8080e7          	jalr	-1816(ra) # 802006aa <initlock>
+    80207dd0:	00029497          	auipc	s1,0x29
+    80207dd4:	45048493          	addi	s1,s1,1104 # 80231220 <cons>
+    80207dd8:	00003597          	auipc	a1,0x3
+    80207ddc:	fb858593          	addi	a1,a1,-72 # 8020ad90 <etext+0xd90>
+    80207de0:	8526                	mv	a0,s1
+    80207de2:	ffff9097          	auipc	ra,0xffff9
+    80207de6:	8c8080e7          	jalr	-1848(ra) # 802006aa <initlock>
 
   cons.e = cons.w = cons.r = 0;
-    80207dca:	0804ac23          	sw	zero,152(s1)
-    80207dce:	0804ae23          	sw	zero,156(s1)
-    80207dd2:	0a04a023          	sw	zero,160(s1)
+    80207dea:	0804ac23          	sw	zero,152(s1)
+    80207dee:	0804ae23          	sw	zero,156(s1)
+    80207df2:	0a04a023          	sw	zero,160(s1)
   
   // connect read and write system calls
   // to consoleread and consolewrite.
   devsw[CONSOLE].read = consoleread;
-    80207dd6:	00009797          	auipc	a5,0x9
-    80207dda:	0f27b783          	ld	a5,242(a5) # 80210ec8 <_GLOBAL_OFFSET_TABLE_+0x58>
-    80207dde:	00000717          	auipc	a4,0x0
-    80207de2:	cd070713          	addi	a4,a4,-816 # 80207aae <consoleread>
-    80207de6:	eb98                	sd	a4,16(a5)
+    80207df6:	00009797          	auipc	a5,0x9
+    80207dfa:	0d27b783          	ld	a5,210(a5) # 80210ec8 <_GLOBAL_OFFSET_TABLE_+0x58>
+    80207dfe:	00000717          	auipc	a4,0x0
+    80207e02:	cd070713          	addi	a4,a4,-816 # 80207ace <consoleread>
+    80207e06:	eb98                	sd	a4,16(a5)
   devsw[CONSOLE].write = consolewrite;
-    80207de8:	00000717          	auipc	a4,0x0
-    80207dec:	c3270713          	addi	a4,a4,-974 # 80207a1a <consolewrite>
-    80207df0:	ef98                	sd	a4,24(a5)
+    80207e08:	00000717          	auipc	a4,0x0
+    80207e0c:	c3270713          	addi	a4,a4,-974 # 80207a3a <consolewrite>
+    80207e10:	ef98                	sd	a4,24(a5)
 }
-    80207df2:	60e2                	ld	ra,24(sp)
-    80207df4:	6442                	ld	s0,16(sp)
-    80207df6:	64a2                	ld	s1,8(sp)
-    80207df8:	6105                	addi	sp,sp,32
-    80207dfa:	8082                	ret
+    80207e12:	60e2                	ld	ra,24(sp)
+    80207e14:	6442                	ld	s0,16(sp)
+    80207e16:	64a2                	ld	s1,8(sp)
+    80207e18:	6105                	addi	sp,sp,32
+    80207e1a:	8082                	ret
 
-0000000080207dfc <free_desc>:
+0000000080207e1c <free_desc>:
 }
 
 // mark a descriptor as free.
 static void
 free_desc(int i)
 {
-    80207dfc:	1141                	addi	sp,sp,-16
-    80207dfe:	e406                	sd	ra,8(sp)
-    80207e00:	e022                	sd	s0,0(sp)
-    80207e02:	0800                	addi	s0,sp,16
+    80207e1c:	1141                	addi	sp,sp,-16
+    80207e1e:	e406                	sd	ra,8(sp)
+    80207e20:	e022                	sd	s0,0(sp)
+    80207e22:	0800                	addi	s0,sp,16
   if(i >= NUM)
-    80207e04:	479d                	li	a5,7
-    80207e06:	04a7cb63          	blt	a5,a0,80207e5c <free_desc+0x60>
+    80207e24:	479d                	li	a5,7
+    80207e26:	04a7cb63          	blt	a5,a0,80207e7c <free_desc+0x60>
     panic("virtio_disk_intr 1");
   if(disk.free[i])
-    80207e0a:	0002a717          	auipc	a4,0x2a
-    80207e0e:	1f670713          	addi	a4,a4,502 # 80232000 <disk>
-    80207e12:	972a                	add	a4,a4,a0
-    80207e14:	6789                	lui	a5,0x2
-    80207e16:	97ba                	add	a5,a5,a4
-    80207e18:	0187c783          	lbu	a5,24(a5) # 2018 <_entry-0x801fdfe8>
-    80207e1c:	eba1                	bnez	a5,80207e6c <free_desc+0x70>
+    80207e2a:	0002a717          	auipc	a4,0x2a
+    80207e2e:	1d670713          	addi	a4,a4,470 # 80232000 <disk>
+    80207e32:	972a                	add	a4,a4,a0
+    80207e34:	6789                	lui	a5,0x2
+    80207e36:	97ba                	add	a5,a5,a4
+    80207e38:	0187c783          	lbu	a5,24(a5) # 2018 <_entry-0x801fdfe8>
+    80207e3c:	eba1                	bnez	a5,80207e8c <free_desc+0x70>
     panic("virtio_disk_intr 2");
   disk.desc[i].addr = 0;
-    80207e1e:	00451713          	slli	a4,a0,0x4
-    80207e22:	0002c797          	auipc	a5,0x2c
-    80207e26:	1de7b783          	ld	a5,478(a5) # 80234000 <disk+0x2000>
-    80207e2a:	97ba                	add	a5,a5,a4
-    80207e2c:	0007b023          	sd	zero,0(a5)
+    80207e3e:	00451713          	slli	a4,a0,0x4
+    80207e42:	0002c797          	auipc	a5,0x2c
+    80207e46:	1be7b783          	ld	a5,446(a5) # 80234000 <disk+0x2000>
+    80207e4a:	97ba                	add	a5,a5,a4
+    80207e4c:	0007b023          	sd	zero,0(a5)
   disk.free[i] = 1;
-    80207e30:	0002a717          	auipc	a4,0x2a
-    80207e34:	1d070713          	addi	a4,a4,464 # 80232000 <disk>
-    80207e38:	972a                	add	a4,a4,a0
-    80207e3a:	6789                	lui	a5,0x2
-    80207e3c:	97ba                	add	a5,a5,a4
-    80207e3e:	4705                	li	a4,1
-    80207e40:	00e78c23          	sb	a4,24(a5) # 2018 <_entry-0x801fdfe8>
+    80207e50:	0002a717          	auipc	a4,0x2a
+    80207e54:	1b070713          	addi	a4,a4,432 # 80232000 <disk>
+    80207e58:	972a                	add	a4,a4,a0
+    80207e5a:	6789                	lui	a5,0x2
+    80207e5c:	97ba                	add	a5,a5,a4
+    80207e5e:	4705                	li	a4,1
+    80207e60:	00e78c23          	sb	a4,24(a5) # 2018 <_entry-0x801fdfe8>
   wakeup(&disk.free[0]);
-    80207e44:	0002c517          	auipc	a0,0x2c
-    80207e48:	1d450513          	addi	a0,a0,468 # 80234018 <disk+0x2018>
-    80207e4c:	ffffb097          	auipc	ra,0xffffb
-    80207e50:	846080e7          	jalr	-1978(ra) # 80202692 <wakeup>
+    80207e64:	0002c517          	auipc	a0,0x2c
+    80207e68:	1b450513          	addi	a0,a0,436 # 80234018 <disk+0x2018>
+    80207e6c:	ffffb097          	auipc	ra,0xffffb
+    80207e70:	826080e7          	jalr	-2010(ra) # 80202692 <wakeup>
 }
-    80207e54:	60a2                	ld	ra,8(sp)
-    80207e56:	6402                	ld	s0,0(sp)
-    80207e58:	0141                	addi	sp,sp,16
-    80207e5a:	8082                	ret
+    80207e74:	60a2                	ld	ra,8(sp)
+    80207e76:	6402                	ld	s0,0(sp)
+    80207e78:	0141                	addi	sp,sp,16
+    80207e7a:	8082                	ret
     panic("virtio_disk_intr 1");
-    80207e5c:	00003517          	auipc	a0,0x3
-    80207e60:	f3c50513          	addi	a0,a0,-196 # 8020ad98 <etext+0xd98>
-    80207e64:	ffff8097          	auipc	ra,0xffff8
-    80207e68:	2e0080e7          	jalr	736(ra) # 80200144 <panic>
+    80207e7c:	00003517          	auipc	a0,0x3
+    80207e80:	f1c50513          	addi	a0,a0,-228 # 8020ad98 <etext+0xd98>
+    80207e84:	ffff8097          	auipc	ra,0xffff8
+    80207e88:	2c0080e7          	jalr	704(ra) # 80200144 <panic>
     panic("virtio_disk_intr 2");
-    80207e6c:	00003517          	auipc	a0,0x3
-    80207e70:	f4450513          	addi	a0,a0,-188 # 8020adb0 <etext+0xdb0>
-    80207e74:	ffff8097          	auipc	ra,0xffff8
-    80207e78:	2d0080e7          	jalr	720(ra) # 80200144 <panic>
+    80207e8c:	00003517          	auipc	a0,0x3
+    80207e90:	f2450513          	addi	a0,a0,-220 # 8020adb0 <etext+0xdb0>
+    80207e94:	ffff8097          	auipc	ra,0xffff8
+    80207e98:	2b0080e7          	jalr	688(ra) # 80200144 <panic>
 
-0000000080207e7c <virtio_disk_init>:
+0000000080207e9c <virtio_disk_init>:
 {
-    80207e7c:	1141                	addi	sp,sp,-16
-    80207e7e:	e406                	sd	ra,8(sp)
-    80207e80:	e022                	sd	s0,0(sp)
-    80207e82:	0800                	addi	s0,sp,16
+    80207e9c:	1141                	addi	sp,sp,-16
+    80207e9e:	e406                	sd	ra,8(sp)
+    80207ea0:	e022                	sd	s0,0(sp)
+    80207ea2:	0800                	addi	s0,sp,16
   initlock(&disk.vdisk_lock, "virtio_disk");
-    80207e84:	00003597          	auipc	a1,0x3
-    80207e88:	f4458593          	addi	a1,a1,-188 # 8020adc8 <etext+0xdc8>
-    80207e8c:	0002c517          	auipc	a0,0x2c
-    80207e90:	21c50513          	addi	a0,a0,540 # 802340a8 <disk+0x20a8>
-    80207e94:	ffff9097          	auipc	ra,0xffff9
-    80207e98:	816080e7          	jalr	-2026(ra) # 802006aa <initlock>
+    80207ea4:	00003597          	auipc	a1,0x3
+    80207ea8:	f2458593          	addi	a1,a1,-220 # 8020adc8 <etext+0xdc8>
+    80207eac:	0002c517          	auipc	a0,0x2c
+    80207eb0:	1fc50513          	addi	a0,a0,508 # 802340a8 <disk+0x20a8>
+    80207eb4:	ffff8097          	auipc	ra,0xffff8
+    80207eb8:	7f6080e7          	jalr	2038(ra) # 802006aa <initlock>
   if(*R(VIRTIO_MMIO_MAGIC_VALUE) != 0x74726976 ||
-    80207e9c:	03f107b7          	lui	a5,0x3f10
-    80207ea0:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207ea2:	07b2                	slli	a5,a5,0xc
-    80207ea4:	4398                	lw	a4,0(a5)
-    80207ea6:	2701                	sext.w	a4,a4
-    80207ea8:	747277b7          	lui	a5,0x74727
-    80207eac:	97678793          	addi	a5,a5,-1674 # 74726976 <_entry-0xbad968a>
-    80207eb0:	12f71563          	bne	a4,a5,80207fda <virtio_disk_init+0x15e>
+    80207ebc:	03f107b7          	lui	a5,0x3f10
+    80207ec0:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207ec2:	07b2                	slli	a5,a5,0xc
+    80207ec4:	4398                	lw	a4,0(a5)
+    80207ec6:	2701                	sext.w	a4,a4
+    80207ec8:	747277b7          	lui	a5,0x74727
+    80207ecc:	97678793          	addi	a5,a5,-1674 # 74726976 <_entry-0xbad968a>
+    80207ed0:	12f71563          	bne	a4,a5,80207ffa <virtio_disk_init+0x15e>
      *R(VIRTIO_MMIO_VERSION) != 1 ||
-    80207eb4:	03f107b7          	lui	a5,0x3f10
-    80207eb8:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207eba:	07b2                	slli	a5,a5,0xc
-    80207ebc:	0791                	addi	a5,a5,4
-    80207ebe:	439c                	lw	a5,0(a5)
-    80207ec0:	2781                	sext.w	a5,a5
+    80207ed4:	03f107b7          	lui	a5,0x3f10
+    80207ed8:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207eda:	07b2                	slli	a5,a5,0xc
+    80207edc:	0791                	addi	a5,a5,4
+    80207ede:	439c                	lw	a5,0(a5)
+    80207ee0:	2781                	sext.w	a5,a5
   if(*R(VIRTIO_MMIO_MAGIC_VALUE) != 0x74726976 ||
-    80207ec2:	4705                	li	a4,1
-    80207ec4:	10e79b63          	bne	a5,a4,80207fda <virtio_disk_init+0x15e>
+    80207ee2:	4705                	li	a4,1
+    80207ee4:	10e79b63          	bne	a5,a4,80207ffa <virtio_disk_init+0x15e>
      *R(VIRTIO_MMIO_DEVICE_ID) != 2 ||
-    80207ec8:	03f107b7          	lui	a5,0x3f10
-    80207ecc:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207ece:	07b2                	slli	a5,a5,0xc
-    80207ed0:	07a1                	addi	a5,a5,8
-    80207ed2:	439c                	lw	a5,0(a5)
-    80207ed4:	2781                	sext.w	a5,a5
+    80207ee8:	03f107b7          	lui	a5,0x3f10
+    80207eec:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207eee:	07b2                	slli	a5,a5,0xc
+    80207ef0:	07a1                	addi	a5,a5,8
+    80207ef2:	439c                	lw	a5,0(a5)
+    80207ef4:	2781                	sext.w	a5,a5
      *R(VIRTIO_MMIO_VERSION) != 1 ||
-    80207ed6:	4709                	li	a4,2
-    80207ed8:	10e79163          	bne	a5,a4,80207fda <virtio_disk_init+0x15e>
+    80207ef6:	4709                	li	a4,2
+    80207ef8:	10e79163          	bne	a5,a4,80207ffa <virtio_disk_init+0x15e>
      *R(VIRTIO_MMIO_VENDOR_ID) != 0x554d4551){
-    80207edc:	03f107b7          	lui	a5,0x3f10
-    80207ee0:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207ee2:	07b2                	slli	a5,a5,0xc
-    80207ee4:	47d8                	lw	a4,12(a5)
-    80207ee6:	2701                	sext.w	a4,a4
+    80207efc:	03f107b7          	lui	a5,0x3f10
+    80207f00:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f02:	07b2                	slli	a5,a5,0xc
+    80207f04:	47d8                	lw	a4,12(a5)
+    80207f06:	2701                	sext.w	a4,a4
      *R(VIRTIO_MMIO_DEVICE_ID) != 2 ||
-    80207ee8:	554d47b7          	lui	a5,0x554d4
-    80207eec:	55178793          	addi	a5,a5,1361 # 554d4551 <_entry-0x2ad2baaf>
-    80207ef0:	0ef71563          	bne	a4,a5,80207fda <virtio_disk_init+0x15e>
+    80207f08:	554d47b7          	lui	a5,0x554d4
+    80207f0c:	55178793          	addi	a5,a5,1361 # 554d4551 <_entry-0x2ad2baaf>
+    80207f10:	0ef71563          	bne	a4,a5,80207ffa <virtio_disk_init+0x15e>
   *R(VIRTIO_MMIO_STATUS) = status;
-    80207ef4:	03f107b7          	lui	a5,0x3f10
-    80207ef8:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207efa:	07b2                	slli	a5,a5,0xc
-    80207efc:	4705                	li	a4,1
-    80207efe:	dbb8                	sw	a4,112(a5)
+    80207f14:	03f107b7          	lui	a5,0x3f10
+    80207f18:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f1a:	07b2                	slli	a5,a5,0xc
+    80207f1c:	4705                	li	a4,1
+    80207f1e:	dbb8                	sw	a4,112(a5)
   *R(VIRTIO_MMIO_STATUS) = status;
-    80207f00:	470d                	li	a4,3
-    80207f02:	dbb8                	sw	a4,112(a5)
+    80207f20:	470d                	li	a4,3
+    80207f22:	dbb8                	sw	a4,112(a5)
   uint64 features = *R(VIRTIO_MMIO_DEVICE_FEATURES);
-    80207f04:	03f10737          	lui	a4,0x3f10
-    80207f08:	0705                	addi	a4,a4,1 # 3f10001 <_entry-0x7c2effff>
-    80207f0a:	0732                	slli	a4,a4,0xc
-    80207f0c:	4b14                	lw	a3,16(a4)
+    80207f24:	03f10737          	lui	a4,0x3f10
+    80207f28:	0705                	addi	a4,a4,1 # 3f10001 <_entry-0x7c2effff>
+    80207f2a:	0732                	slli	a4,a4,0xc
+    80207f2c:	4b14                	lw	a3,16(a4)
   features &= ~(1 << VIRTIO_RING_F_INDIRECT_DESC);
-    80207f0e:	c7ffe737          	lui	a4,0xc7ffe
-    80207f12:	75f70713          	addi	a4,a4,1887 # ffffffffc7ffe75f <ebss_clear+0xffffffff47dc975f>
+    80207f2e:	c7ffe737          	lui	a4,0xc7ffe
+    80207f32:	75f70713          	addi	a4,a4,1887 # ffffffffc7ffe75f <ebss_clear+0xffffffff47dc975f>
   *R(VIRTIO_MMIO_DRIVER_FEATURES) = features;
-    80207f16:	8ef9                	and	a3,a3,a4
-    80207f18:	03f10737          	lui	a4,0x3f10
-    80207f1c:	0705                	addi	a4,a4,1 # 3f10001 <_entry-0x7c2effff>
-    80207f1e:	0732                	slli	a4,a4,0xc
-    80207f20:	d314                	sw	a3,32(a4)
+    80207f36:	8ef9                	and	a3,a3,a4
+    80207f38:	03f10737          	lui	a4,0x3f10
+    80207f3c:	0705                	addi	a4,a4,1 # 3f10001 <_entry-0x7c2effff>
+    80207f3e:	0732                	slli	a4,a4,0xc
+    80207f40:	d314                	sw	a3,32(a4)
   *R(VIRTIO_MMIO_STATUS) = status;
-    80207f22:	472d                	li	a4,11
-    80207f24:	dbb8                	sw	a4,112(a5)
+    80207f42:	472d                	li	a4,11
+    80207f44:	dbb8                	sw	a4,112(a5)
   *R(VIRTIO_MMIO_STATUS) = status;
-    80207f26:	473d                	li	a4,15
-    80207f28:	dbb8                	sw	a4,112(a5)
+    80207f46:	473d                	li	a4,15
+    80207f48:	dbb8                	sw	a4,112(a5)
   *R(VIRTIO_MMIO_GUEST_PAGE_SIZE) = PGSIZE;
-    80207f2a:	03f107b7          	lui	a5,0x3f10
-    80207f2e:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207f30:	07b2                	slli	a5,a5,0xc
-    80207f32:	6705                	lui	a4,0x1
-    80207f34:	d798                	sw	a4,40(a5)
+    80207f4a:	03f107b7          	lui	a5,0x3f10
+    80207f4e:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f50:	07b2                	slli	a5,a5,0xc
+    80207f52:	6705                	lui	a4,0x1
+    80207f54:	d798                	sw	a4,40(a5)
   *R(VIRTIO_MMIO_QUEUE_SEL) = 0;
-    80207f36:	03f107b7          	lui	a5,0x3f10
-    80207f3a:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207f3c:	07b2                	slli	a5,a5,0xc
-    80207f3e:	0207a823          	sw	zero,48(a5)
+    80207f56:	03f107b7          	lui	a5,0x3f10
+    80207f5a:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f5c:	07b2                	slli	a5,a5,0xc
+    80207f5e:	0207a823          	sw	zero,48(a5)
   uint32 max = *R(VIRTIO_MMIO_QUEUE_NUM_MAX);
-    80207f42:	03f107b7          	lui	a5,0x3f10
-    80207f46:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207f48:	07b2                	slli	a5,a5,0xc
-    80207f4a:	03478793          	addi	a5,a5,52
-    80207f4e:	439c                	lw	a5,0(a5)
-    80207f50:	2781                	sext.w	a5,a5
+    80207f62:	03f107b7          	lui	a5,0x3f10
+    80207f66:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f68:	07b2                	slli	a5,a5,0xc
+    80207f6a:	03478793          	addi	a5,a5,52
+    80207f6e:	439c                	lw	a5,0(a5)
+    80207f70:	2781                	sext.w	a5,a5
   if(max == 0)
-    80207f52:	cfc1                	beqz	a5,80207fea <virtio_disk_init+0x16e>
+    80207f72:	cfc1                	beqz	a5,8020800a <virtio_disk_init+0x16e>
   if(max < NUM)
-    80207f54:	471d                	li	a4,7
-    80207f56:	0af77263          	bgeu	a4,a5,80207ffa <virtio_disk_init+0x17e>
+    80207f74:	471d                	li	a4,7
+    80207f76:	0af77263          	bgeu	a4,a5,8020801a <virtio_disk_init+0x17e>
   *R(VIRTIO_MMIO_QUEUE_NUM) = NUM;
-    80207f5a:	03f107b7          	lui	a5,0x3f10
-    80207f5e:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207f60:	07b2                	slli	a5,a5,0xc
-    80207f62:	4721                	li	a4,8
-    80207f64:	df98                	sw	a4,56(a5)
+    80207f7a:	03f107b7          	lui	a5,0x3f10
+    80207f7e:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207f80:	07b2                	slli	a5,a5,0xc
+    80207f82:	4721                	li	a4,8
+    80207f84:	df98                	sw	a4,56(a5)
   memset(disk.pages, 0, sizeof(disk.pages));
-    80207f66:	6609                	lui	a2,0x2
-    80207f68:	4581                	li	a1,0
-    80207f6a:	0002a517          	auipc	a0,0x2a
-    80207f6e:	09650513          	addi	a0,a0,150 # 80232000 <disk>
-    80207f72:	ffff9097          	auipc	ra,0xffff9
-    80207f76:	818080e7          	jalr	-2024(ra) # 8020078a <memset>
+    80207f86:	6609                	lui	a2,0x2
+    80207f88:	4581                	li	a1,0
+    80207f8a:	0002a517          	auipc	a0,0x2a
+    80207f8e:	07650513          	addi	a0,a0,118 # 80232000 <disk>
+    80207f92:	ffff8097          	auipc	ra,0xffff8
+    80207f96:	7f8080e7          	jalr	2040(ra) # 8020078a <memset>
   *R(VIRTIO_MMIO_QUEUE_PFN) = ((uint64)disk.pages) >> PGSHIFT;
-    80207f7a:	0002a697          	auipc	a3,0x2a
-    80207f7e:	08668693          	addi	a3,a3,134 # 80232000 <disk>
-    80207f82:	00c6d713          	srli	a4,a3,0xc
-    80207f86:	2701                	sext.w	a4,a4
-    80207f88:	03f107b7          	lui	a5,0x3f10
-    80207f8c:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80207f8e:	07b2                	slli	a5,a5,0xc
-    80207f90:	c3b8                	sw	a4,64(a5)
+    80207f9a:	0002a697          	auipc	a3,0x2a
+    80207f9e:	06668693          	addi	a3,a3,102 # 80232000 <disk>
+    80207fa2:	00c6d713          	srli	a4,a3,0xc
+    80207fa6:	2701                	sext.w	a4,a4
+    80207fa8:	03f107b7          	lui	a5,0x3f10
+    80207fac:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80207fae:	07b2                	slli	a5,a5,0xc
+    80207fb0:	c3b8                	sw	a4,64(a5)
   disk.desc = (struct VRingDesc *) disk.pages;
-    80207f92:	0002c797          	auipc	a5,0x2c
-    80207f96:	06e78793          	addi	a5,a5,110 # 80234000 <disk+0x2000>
-    80207f9a:	e394                	sd	a3,0(a5)
+    80207fb2:	0002c797          	auipc	a5,0x2c
+    80207fb6:	04e78793          	addi	a5,a5,78 # 80234000 <disk+0x2000>
+    80207fba:	e394                	sd	a3,0(a5)
   disk.avail = (uint16*)(((char*)disk.desc) + NUM*sizeof(struct VRingDesc));
-    80207f9c:	0002a717          	auipc	a4,0x2a
-    80207fa0:	0e470713          	addi	a4,a4,228 # 80232080 <disk+0x80>
-    80207fa4:	e798                	sd	a4,8(a5)
+    80207fbc:	0002a717          	auipc	a4,0x2a
+    80207fc0:	0c470713          	addi	a4,a4,196 # 80232080 <disk+0x80>
+    80207fc4:	e798                	sd	a4,8(a5)
   disk.used = (struct UsedArea *) (disk.pages + PGSIZE);
-    80207fa6:	0002b717          	auipc	a4,0x2b
-    80207faa:	05a70713          	addi	a4,a4,90 # 80233000 <disk+0x1000>
-    80207fae:	eb98                	sd	a4,16(a5)
+    80207fc6:	0002b717          	auipc	a4,0x2b
+    80207fca:	03a70713          	addi	a4,a4,58 # 80233000 <disk+0x1000>
+    80207fce:	eb98                	sd	a4,16(a5)
     disk.free[i] = 1;
-    80207fb0:	4705                	li	a4,1
-    80207fb2:	00e78c23          	sb	a4,24(a5)
-    80207fb6:	00e78ca3          	sb	a4,25(a5)
-    80207fba:	00e78d23          	sb	a4,26(a5)
-    80207fbe:	00e78da3          	sb	a4,27(a5)
-    80207fc2:	00e78e23          	sb	a4,28(a5)
-    80207fc6:	00e78ea3          	sb	a4,29(a5)
-    80207fca:	00e78f23          	sb	a4,30(a5)
-    80207fce:	00e78fa3          	sb	a4,31(a5)
+    80207fd0:	4705                	li	a4,1
+    80207fd2:	00e78c23          	sb	a4,24(a5)
+    80207fd6:	00e78ca3          	sb	a4,25(a5)
+    80207fda:	00e78d23          	sb	a4,26(a5)
+    80207fde:	00e78da3          	sb	a4,27(a5)
+    80207fe2:	00e78e23          	sb	a4,28(a5)
+    80207fe6:	00e78ea3          	sb	a4,29(a5)
+    80207fea:	00e78f23          	sb	a4,30(a5)
+    80207fee:	00e78fa3          	sb	a4,31(a5)
 }
-    80207fd2:	60a2                	ld	ra,8(sp)
-    80207fd4:	6402                	ld	s0,0(sp)
-    80207fd6:	0141                	addi	sp,sp,16
-    80207fd8:	8082                	ret
+    80207ff2:	60a2                	ld	ra,8(sp)
+    80207ff4:	6402                	ld	s0,0(sp)
+    80207ff6:	0141                	addi	sp,sp,16
+    80207ff8:	8082                	ret
     panic("could not find virtio disk");
-    80207fda:	00003517          	auipc	a0,0x3
-    80207fde:	dfe50513          	addi	a0,a0,-514 # 8020add8 <etext+0xdd8>
-    80207fe2:	ffff8097          	auipc	ra,0xffff8
-    80207fe6:	162080e7          	jalr	354(ra) # 80200144 <panic>
-    panic("virtio disk has no queue 0");
-    80207fea:	00003517          	auipc	a0,0x3
-    80207fee:	e0e50513          	addi	a0,a0,-498 # 8020adf8 <etext+0xdf8>
-    80207ff2:	ffff8097          	auipc	ra,0xffff8
-    80207ff6:	152080e7          	jalr	338(ra) # 80200144 <panic>
-    panic("virtio disk max queue too short");
     80207ffa:	00003517          	auipc	a0,0x3
-    80207ffe:	e1e50513          	addi	a0,a0,-482 # 8020ae18 <etext+0xe18>
+    80207ffe:	dde50513          	addi	a0,a0,-546 # 8020add8 <etext+0xdd8>
     80208002:	ffff8097          	auipc	ra,0xffff8
     80208006:	142080e7          	jalr	322(ra) # 80200144 <panic>
+    panic("virtio disk has no queue 0");
+    8020800a:	00003517          	auipc	a0,0x3
+    8020800e:	dee50513          	addi	a0,a0,-530 # 8020adf8 <etext+0xdf8>
+    80208012:	ffff8097          	auipc	ra,0xffff8
+    80208016:	132080e7          	jalr	306(ra) # 80200144 <panic>
+    panic("virtio disk max queue too short");
+    8020801a:	00003517          	auipc	a0,0x3
+    8020801e:	dfe50513          	addi	a0,a0,-514 # 8020ae18 <etext+0xe18>
+    80208022:	ffff8097          	auipc	ra,0xffff8
+    80208026:	122080e7          	jalr	290(ra) # 80200144 <panic>
 
-000000008020800a <virtio_disk_rw>:
+000000008020802a <virtio_disk_rw>:
   return 0;
 }
 
 void
 virtio_disk_rw(struct buf *b, int write)
 {
-    8020800a:	7119                	addi	sp,sp,-128
-    8020800c:	fc86                	sd	ra,120(sp)
-    8020800e:	f8a2                	sd	s0,112(sp)
-    80208010:	f4a6                	sd	s1,104(sp)
-    80208012:	f0ca                	sd	s2,96(sp)
-    80208014:	ecce                	sd	s3,88(sp)
-    80208016:	e8d2                	sd	s4,80(sp)
-    80208018:	e4d6                	sd	s5,72(sp)
-    8020801a:	e0da                	sd	s6,64(sp)
-    8020801c:	fc5e                	sd	s7,56(sp)
-    8020801e:	f862                	sd	s8,48(sp)
-    80208020:	f466                	sd	s9,40(sp)
-    80208022:	0100                	addi	s0,sp,128
-    80208024:	8a2a                	mv	s4,a0
-    80208026:	8c2e                	mv	s8,a1
+    8020802a:	7119                	addi	sp,sp,-128
+    8020802c:	fc86                	sd	ra,120(sp)
+    8020802e:	f8a2                	sd	s0,112(sp)
+    80208030:	f4a6                	sd	s1,104(sp)
+    80208032:	f0ca                	sd	s2,96(sp)
+    80208034:	ecce                	sd	s3,88(sp)
+    80208036:	e8d2                	sd	s4,80(sp)
+    80208038:	e4d6                	sd	s5,72(sp)
+    8020803a:	e0da                	sd	s6,64(sp)
+    8020803c:	fc5e                	sd	s7,56(sp)
+    8020803e:	f862                	sd	s8,48(sp)
+    80208040:	f466                	sd	s9,40(sp)
+    80208042:	0100                	addi	s0,sp,128
+    80208044:	8a2a                	mv	s4,a0
+    80208046:	8c2e                	mv	s8,a1
   uint64 sector = b->sectorno;
-    80208028:	00c56c83          	lwu	s9,12(a0)
+    80208048:	00c56c83          	lwu	s9,12(a0)
 
   acquire(&disk.vdisk_lock);
-    8020802c:	0002c517          	auipc	a0,0x2c
-    80208030:	07c50513          	addi	a0,a0,124 # 802340a8 <disk+0x20a8>
-    80208034:	ffff8097          	auipc	ra,0xffff8
-    80208038:	6ba080e7          	jalr	1722(ra) # 802006ee <acquire>
+    8020804c:	0002c517          	auipc	a0,0x2c
+    80208050:	05c50513          	addi	a0,a0,92 # 802340a8 <disk+0x20a8>
+    80208054:	ffff8097          	auipc	ra,0xffff8
+    80208058:	69a080e7          	jalr	1690(ra) # 802006ee <acquire>
   for(int i = 0; i < 3; i++){
-    8020803c:	4981                	li	s3,0
+    8020805c:	4981                	li	s3,0
   for(int i = 0; i < NUM; i++){
-    8020803e:	44a1                	li	s1,8
+    8020805e:	44a1                	li	s1,8
       disk.free[i] = 0;
-    80208040:	0002ab97          	auipc	s7,0x2a
-    80208044:	fc0b8b93          	addi	s7,s7,-64 # 80232000 <disk>
-    80208048:	6b09                	lui	s6,0x2
+    80208060:	0002ab97          	auipc	s7,0x2a
+    80208064:	fa0b8b93          	addi	s7,s7,-96 # 80232000 <disk>
+    80208068:	6b09                	lui	s6,0x2
   for(int i = 0; i < 3; i++){
-    8020804a:	4a8d                	li	s5,3
-    8020804c:	a88d                	j	802080be <virtio_disk_rw+0xb4>
+    8020806a:	4a8d                	li	s5,3
+    8020806c:	a88d                	j	802080de <virtio_disk_rw+0xb4>
       disk.free[i] = 0;
-    8020804e:	00fb8733          	add	a4,s7,a5
-    80208052:	975a                	add	a4,a4,s6
-    80208054:	00070c23          	sb	zero,24(a4)
+    8020806e:	00fb8733          	add	a4,s7,a5
+    80208072:	975a                	add	a4,a4,s6
+    80208074:	00070c23          	sb	zero,24(a4)
     idx[i] = alloc_desc();
-    80208058:	c19c                	sw	a5,0(a1)
+    80208078:	c19c                	sw	a5,0(a1)
     if(idx[i] < 0){
-    8020805a:	0207c563          	bltz	a5,80208084 <virtio_disk_rw+0x7a>
+    8020807a:	0207c563          	bltz	a5,802080a4 <virtio_disk_rw+0x7a>
   for(int i = 0; i < 3; i++){
-    8020805e:	2905                	addiw	s2,s2,1
-    80208060:	0611                	addi	a2,a2,4 # 2004 <_entry-0x801fdffc>
-    80208062:	19590f63          	beq	s2,s5,80208200 <virtio_disk_rw+0x1f6>
+    8020807e:	2905                	addiw	s2,s2,1
+    80208080:	0611                	addi	a2,a2,4 # 2004 <_entry-0x801fdffc>
+    80208082:	19590f63          	beq	s2,s5,80208220 <virtio_disk_rw+0x1f6>
     idx[i] = alloc_desc();
-    80208066:	85b2                	mv	a1,a2
+    80208086:	85b2                	mv	a1,a2
   for(int i = 0; i < NUM; i++){
-    80208068:	0002c717          	auipc	a4,0x2c
-    8020806c:	fb070713          	addi	a4,a4,-80 # 80234018 <disk+0x2018>
-    80208070:	87ce                	mv	a5,s3
+    80208088:	0002c717          	auipc	a4,0x2c
+    8020808c:	f9070713          	addi	a4,a4,-112 # 80234018 <disk+0x2018>
+    80208090:	87ce                	mv	a5,s3
     if(disk.free[i]){
-    80208072:	00074683          	lbu	a3,0(a4)
-    80208076:	fee1                	bnez	a3,8020804e <virtio_disk_rw+0x44>
+    80208092:	00074683          	lbu	a3,0(a4)
+    80208096:	fee1                	bnez	a3,8020806e <virtio_disk_rw+0x44>
   for(int i = 0; i < NUM; i++){
-    80208078:	2785                	addiw	a5,a5,1
-    8020807a:	0705                	addi	a4,a4,1
-    8020807c:	fe979be3          	bne	a5,s1,80208072 <virtio_disk_rw+0x68>
+    80208098:	2785                	addiw	a5,a5,1
+    8020809a:	0705                	addi	a4,a4,1
+    8020809c:	fe979be3          	bne	a5,s1,80208092 <virtio_disk_rw+0x68>
     idx[i] = alloc_desc();
-    80208080:	57fd                	li	a5,-1
-    80208082:	c19c                	sw	a5,0(a1)
+    802080a0:	57fd                	li	a5,-1
+    802080a2:	c19c                	sw	a5,0(a1)
       for(int j = 0; j < i; j++)
-    80208084:	03205163          	blez	s2,802080a6 <virtio_disk_rw+0x9c>
+    802080a4:	03205163          	blez	s2,802080c6 <virtio_disk_rw+0x9c>
         free_desc(idx[j]);
-    80208088:	f9042503          	lw	a0,-112(s0)
-    8020808c:	00000097          	auipc	ra,0x0
-    80208090:	d70080e7          	jalr	-656(ra) # 80207dfc <free_desc>
+    802080a8:	f9042503          	lw	a0,-112(s0)
+    802080ac:	00000097          	auipc	ra,0x0
+    802080b0:	d70080e7          	jalr	-656(ra) # 80207e1c <free_desc>
       for(int j = 0; j < i; j++)
-    80208094:	4785                	li	a5,1
-    80208096:	0127d863          	bge	a5,s2,802080a6 <virtio_disk_rw+0x9c>
+    802080b4:	4785                	li	a5,1
+    802080b6:	0127d863          	bge	a5,s2,802080c6 <virtio_disk_rw+0x9c>
         free_desc(idx[j]);
-    8020809a:	f9442503          	lw	a0,-108(s0)
-    8020809e:	00000097          	auipc	ra,0x0
-    802080a2:	d5e080e7          	jalr	-674(ra) # 80207dfc <free_desc>
+    802080ba:	f9442503          	lw	a0,-108(s0)
+    802080be:	00000097          	auipc	ra,0x0
+    802080c2:	d5e080e7          	jalr	-674(ra) # 80207e1c <free_desc>
   int idx[3];
   while(1){
     if(alloc3_desc(idx) == 0) {
       break;
     }
     sleep(&disk.free[0], &disk.vdisk_lock);
-    802080a6:	0002c597          	auipc	a1,0x2c
-    802080aa:	00258593          	addi	a1,a1,2 # 802340a8 <disk+0x20a8>
-    802080ae:	0002c517          	auipc	a0,0x2c
-    802080b2:	f6a50513          	addi	a0,a0,-150 # 80234018 <disk+0x2018>
-    802080b6:	ffffa097          	auipc	ra,0xffffa
-    802080ba:	460080e7          	jalr	1120(ra) # 80202516 <sleep>
+    802080c6:	0002c597          	auipc	a1,0x2c
+    802080ca:	fe258593          	addi	a1,a1,-30 # 802340a8 <disk+0x20a8>
+    802080ce:	0002c517          	auipc	a0,0x2c
+    802080d2:	f4a50513          	addi	a0,a0,-182 # 80234018 <disk+0x2018>
+    802080d6:	ffffa097          	auipc	ra,0xffffa
+    802080da:	440080e7          	jalr	1088(ra) # 80202516 <sleep>
   for(int i = 0; i < 3; i++){
-    802080be:	f9040613          	addi	a2,s0,-112
-    802080c2:	894e                	mv	s2,s3
-    802080c4:	b74d                	j	80208066 <virtio_disk_rw+0x5c>
+    802080de:	f9040613          	addi	a2,s0,-112
+    802080e2:	894e                	mv	s2,s3
+    802080e4:	b74d                	j	80208086 <virtio_disk_rw+0x5c>
   disk.desc[idx[0]].next = idx[1];
 
   disk.desc[idx[1]].addr = (uint64) b->data;
   disk.desc[idx[1]].len = BSIZE;
   if(write)
     disk.desc[idx[1]].flags = 0; // device reads b->data
-    802080c6:	0002c717          	auipc	a4,0x2c
-    802080ca:	f3a73703          	ld	a4,-198(a4) # 80234000 <disk+0x2000>
-    802080ce:	973e                	add	a4,a4,a5
-    802080d0:	00071623          	sh	zero,12(a4)
+    802080e6:	0002c717          	auipc	a4,0x2c
+    802080ea:	f1a73703          	ld	a4,-230(a4) # 80234000 <disk+0x2000>
+    802080ee:	973e                	add	a4,a4,a5
+    802080f0:	00071623          	sh	zero,12(a4)
   else
     disk.desc[idx[1]].flags = VRING_DESC_F_WRITE; // device writes b->data
   disk.desc[idx[1]].flags |= VRING_DESC_F_NEXT;
-    802080d4:	0002a517          	auipc	a0,0x2a
-    802080d8:	f2c50513          	addi	a0,a0,-212 # 80232000 <disk>
-    802080dc:	0002c717          	auipc	a4,0x2c
-    802080e0:	f2470713          	addi	a4,a4,-220 # 80234000 <disk+0x2000>
-    802080e4:	6314                	ld	a3,0(a4)
-    802080e6:	96be                	add	a3,a3,a5
-    802080e8:	00c6d603          	lhu	a2,12(a3)
-    802080ec:	00166613          	ori	a2,a2,1
-    802080f0:	00c69623          	sh	a2,12(a3)
+    802080f4:	0002a517          	auipc	a0,0x2a
+    802080f8:	f0c50513          	addi	a0,a0,-244 # 80232000 <disk>
+    802080fc:	0002c717          	auipc	a4,0x2c
+    80208100:	f0470713          	addi	a4,a4,-252 # 80234000 <disk+0x2000>
+    80208104:	6314                	ld	a3,0(a4)
+    80208106:	96be                	add	a3,a3,a5
+    80208108:	00c6d603          	lhu	a2,12(a3)
+    8020810c:	00166613          	ori	a2,a2,1
+    80208110:	00c69623          	sh	a2,12(a3)
   disk.desc[idx[1]].next = idx[2];
-    802080f4:	f9842683          	lw	a3,-104(s0)
-    802080f8:	6310                	ld	a2,0(a4)
-    802080fa:	97b2                	add	a5,a5,a2
-    802080fc:	00d79723          	sh	a3,14(a5)
+    80208114:	f9842683          	lw	a3,-104(s0)
+    80208118:	6310                	ld	a2,0(a4)
+    8020811a:	97b2                	add	a5,a5,a2
+    8020811c:	00d79723          	sh	a3,14(a5)
 
   disk.info[idx[0]].status = 0;
-    80208100:	20048613          	addi	a2,s1,512
-    80208104:	0612                	slli	a2,a2,0x4
-    80208106:	962a                	add	a2,a2,a0
-    80208108:	02060823          	sb	zero,48(a2)
+    80208120:	20048613          	addi	a2,s1,512
+    80208124:	0612                	slli	a2,a2,0x4
+    80208126:	962a                	add	a2,a2,a0
+    80208128:	02060823          	sb	zero,48(a2)
   disk.desc[idx[2]].addr = (uint64) &disk.info[idx[0]].status;
-    8020810c:	00469793          	slli	a5,a3,0x4
-    80208110:	630c                	ld	a1,0(a4)
-    80208112:	95be                	add	a1,a1,a5
-    80208114:	6689                	lui	a3,0x2
-    80208116:	03068693          	addi	a3,a3,48 # 2030 <_entry-0x801fdfd0>
-    8020811a:	96ce                	add	a3,a3,s3
-    8020811c:	96aa                	add	a3,a3,a0
-    8020811e:	e194                	sd	a3,0(a1)
+    8020812c:	00469793          	slli	a5,a3,0x4
+    80208130:	630c                	ld	a1,0(a4)
+    80208132:	95be                	add	a1,a1,a5
+    80208134:	6689                	lui	a3,0x2
+    80208136:	03068693          	addi	a3,a3,48 # 2030 <_entry-0x801fdfd0>
+    8020813a:	96ce                	add	a3,a3,s3
+    8020813c:	96aa                	add	a3,a3,a0
+    8020813e:	e194                	sd	a3,0(a1)
   disk.desc[idx[2]].len = 1;
-    80208120:	6314                	ld	a3,0(a4)
-    80208122:	96be                	add	a3,a3,a5
-    80208124:	4585                	li	a1,1
-    80208126:	c68c                	sw	a1,8(a3)
+    80208140:	6314                	ld	a3,0(a4)
+    80208142:	96be                	add	a3,a3,a5
+    80208144:	4585                	li	a1,1
+    80208146:	c68c                	sw	a1,8(a3)
   disk.desc[idx[2]].flags = VRING_DESC_F_WRITE; // device writes the status
-    80208128:	6314                	ld	a3,0(a4)
-    8020812a:	96be                	add	a3,a3,a5
-    8020812c:	4509                	li	a0,2
-    8020812e:	00a69623          	sh	a0,12(a3)
+    80208148:	6314                	ld	a3,0(a4)
+    8020814a:	96be                	add	a3,a3,a5
+    8020814c:	4509                	li	a0,2
+    8020814e:	00a69623          	sh	a0,12(a3)
   disk.desc[idx[2]].next = 0;
-    80208132:	6314                	ld	a3,0(a4)
-    80208134:	97b6                	add	a5,a5,a3
-    80208136:	00079723          	sh	zero,14(a5)
+    80208152:	6314                	ld	a3,0(a4)
+    80208154:	97b6                	add	a5,a5,a3
+    80208156:	00079723          	sh	zero,14(a5)
 
   // record struct buf for virtio_disk_intr().
   b->disk = 1;
-    8020813a:	00ba2223          	sw	a1,4(s4)
+    8020815a:	00ba2223          	sw	a1,4(s4)
   disk.info[idx[0]].b = b;
-    8020813e:	03463423          	sd	s4,40(a2)
+    8020815e:	03463423          	sd	s4,40(a2)
 
   // avail[0] is flags
   // avail[1] tells the device how far to look in avail[2...].
   // avail[2...] are desc[] indices the device should process.
   // we only tell device the first index in our chain of descriptors.
   disk.avail[2 + (disk.avail[1] % NUM)] = idx[0];
-    80208142:	6714                	ld	a3,8(a4)
-    80208144:	0026d783          	lhu	a5,2(a3)
-    80208148:	8b9d                	andi	a5,a5,7
-    8020814a:	0789                	addi	a5,a5,2
-    8020814c:	0786                	slli	a5,a5,0x1
-    8020814e:	96be                	add	a3,a3,a5
-    80208150:	00969023          	sh	s1,0(a3)
+    80208162:	6714                	ld	a3,8(a4)
+    80208164:	0026d783          	lhu	a5,2(a3)
+    80208168:	8b9d                	andi	a5,a5,7
+    8020816a:	0789                	addi	a5,a5,2
+    8020816c:	0786                	slli	a5,a5,0x1
+    8020816e:	96be                	add	a3,a3,a5
+    80208170:	00969023          	sh	s1,0(a3)
   __sync_synchronize();
-    80208154:	0330000f          	fence	rw,rw
+    80208174:	0330000f          	fence	rw,rw
   disk.avail[1] = disk.avail[1] + 1;
-    80208158:	6718                	ld	a4,8(a4)
-    8020815a:	00275783          	lhu	a5,2(a4)
-    8020815e:	2785                	addiw	a5,a5,1
-    80208160:	00f71123          	sh	a5,2(a4)
+    80208178:	6718                	ld	a4,8(a4)
+    8020817a:	00275783          	lhu	a5,2(a4)
+    8020817e:	2785                	addiw	a5,a5,1
+    80208180:	00f71123          	sh	a5,2(a4)
 
   *R(VIRTIO_MMIO_QUEUE_NOTIFY) = 0; // value is queue number
-    80208164:	03f107b7          	lui	a5,0x3f10
-    80208168:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    8020816a:	07b2                	slli	a5,a5,0xc
-    8020816c:	0407a823          	sw	zero,80(a5)
+    80208184:	03f107b7          	lui	a5,0x3f10
+    80208188:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    8020818a:	07b2                	slli	a5,a5,0xc
+    8020818c:	0407a823          	sw	zero,80(a5)
 
   // Wait for virtio_disk_intr() to say request has finished.
   while(b->disk == 1) {
-    80208170:	004a2783          	lw	a5,4(s4)
-    80208174:	02b79163          	bne	a5,a1,80208196 <virtio_disk_rw+0x18c>
+    80208190:	004a2783          	lw	a5,4(s4)
+    80208194:	02b79163          	bne	a5,a1,802081b6 <virtio_disk_rw+0x18c>
     sleep(b, &disk.vdisk_lock);
-    80208178:	0002c917          	auipc	s2,0x2c
-    8020817c:	f3090913          	addi	s2,s2,-208 # 802340a8 <disk+0x20a8>
+    80208198:	0002c917          	auipc	s2,0x2c
+    8020819c:	f1090913          	addi	s2,s2,-240 # 802340a8 <disk+0x20a8>
   while(b->disk == 1) {
-    80208180:	4485                	li	s1,1
+    802081a0:	4485                	li	s1,1
     sleep(b, &disk.vdisk_lock);
-    80208182:	85ca                	mv	a1,s2
-    80208184:	8552                	mv	a0,s4
-    80208186:	ffffa097          	auipc	ra,0xffffa
-    8020818a:	390080e7          	jalr	912(ra) # 80202516 <sleep>
+    802081a2:	85ca                	mv	a1,s2
+    802081a4:	8552                	mv	a0,s4
+    802081a6:	ffffa097          	auipc	ra,0xffffa
+    802081aa:	370080e7          	jalr	880(ra) # 80202516 <sleep>
   while(b->disk == 1) {
-    8020818e:	004a2783          	lw	a5,4(s4)
-    80208192:	fe9788e3          	beq	a5,s1,80208182 <virtio_disk_rw+0x178>
+    802081ae:	004a2783          	lw	a5,4(s4)
+    802081b2:	fe9788e3          	beq	a5,s1,802081a2 <virtio_disk_rw+0x178>
   }
 
   disk.info[idx[0]].b = 0;
-    80208196:	f9042483          	lw	s1,-112(s0)
-    8020819a:	20048713          	addi	a4,s1,512
-    8020819e:	0712                	slli	a4,a4,0x4
-    802081a0:	0002a797          	auipc	a5,0x2a
-    802081a4:	e6078793          	addi	a5,a5,-416 # 80232000 <disk>
-    802081a8:	97ba                	add	a5,a5,a4
-    802081aa:	0207b423          	sd	zero,40(a5)
+    802081b6:	f9042483          	lw	s1,-112(s0)
+    802081ba:	20048713          	addi	a4,s1,512
+    802081be:	0712                	slli	a4,a4,0x4
+    802081c0:	0002a797          	auipc	a5,0x2a
+    802081c4:	e4078793          	addi	a5,a5,-448 # 80232000 <disk>
+    802081c8:	97ba                	add	a5,a5,a4
+    802081ca:	0207b423          	sd	zero,40(a5)
     if(disk.desc[i].flags & VRING_DESC_F_NEXT)
-    802081ae:	0002c917          	auipc	s2,0x2c
-    802081b2:	e5290913          	addi	s2,s2,-430 # 80234000 <disk+0x2000>
-    802081b6:	a019                	j	802081bc <virtio_disk_rw+0x1b2>
+    802081ce:	0002c917          	auipc	s2,0x2c
+    802081d2:	e3290913          	addi	s2,s2,-462 # 80234000 <disk+0x2000>
+    802081d6:	a019                	j	802081dc <virtio_disk_rw+0x1b2>
       i = disk.desc[i].next;
-    802081b8:	00e7d483          	lhu	s1,14(a5)
+    802081d8:	00e7d483          	lhu	s1,14(a5)
     free_desc(i);
-    802081bc:	8526                	mv	a0,s1
-    802081be:	00000097          	auipc	ra,0x0
-    802081c2:	c3e080e7          	jalr	-962(ra) # 80207dfc <free_desc>
+    802081dc:	8526                	mv	a0,s1
+    802081de:	00000097          	auipc	ra,0x0
+    802081e2:	c3e080e7          	jalr	-962(ra) # 80207e1c <free_desc>
     if(disk.desc[i].flags & VRING_DESC_F_NEXT)
-    802081c6:	0492                	slli	s1,s1,0x4
-    802081c8:	00093783          	ld	a5,0(s2)
-    802081cc:	97a6                	add	a5,a5,s1
-    802081ce:	00c7d703          	lhu	a4,12(a5)
-    802081d2:	8b05                	andi	a4,a4,1
-    802081d4:	f375                	bnez	a4,802081b8 <virtio_disk_rw+0x1ae>
+    802081e6:	0492                	slli	s1,s1,0x4
+    802081e8:	00093783          	ld	a5,0(s2)
+    802081ec:	97a6                	add	a5,a5,s1
+    802081ee:	00c7d703          	lhu	a4,12(a5)
+    802081f2:	8b05                	andi	a4,a4,1
+    802081f4:	f375                	bnez	a4,802081d8 <virtio_disk_rw+0x1ae>
   free_chain(idx[0]);
 
   release(&disk.vdisk_lock);
-    802081d6:	0002c517          	auipc	a0,0x2c
-    802081da:	ed250513          	addi	a0,a0,-302 # 802340a8 <disk+0x20a8>
-    802081de:	ffff8097          	auipc	ra,0xffff8
-    802081e2:	564080e7          	jalr	1380(ra) # 80200742 <release>
+    802081f6:	0002c517          	auipc	a0,0x2c
+    802081fa:	eb250513          	addi	a0,a0,-334 # 802340a8 <disk+0x20a8>
+    802081fe:	ffff8097          	auipc	ra,0xffff8
+    80208202:	544080e7          	jalr	1348(ra) # 80200742 <release>
 }
-    802081e6:	70e6                	ld	ra,120(sp)
-    802081e8:	7446                	ld	s0,112(sp)
-    802081ea:	74a6                	ld	s1,104(sp)
-    802081ec:	7906                	ld	s2,96(sp)
-    802081ee:	69e6                	ld	s3,88(sp)
-    802081f0:	6a46                	ld	s4,80(sp)
-    802081f2:	6aa6                	ld	s5,72(sp)
-    802081f4:	6b06                	ld	s6,64(sp)
-    802081f6:	7be2                	ld	s7,56(sp)
-    802081f8:	7c42                	ld	s8,48(sp)
-    802081fa:	7ca2                	ld	s9,40(sp)
-    802081fc:	6109                	addi	sp,sp,128
-    802081fe:	8082                	ret
+    80208206:	70e6                	ld	ra,120(sp)
+    80208208:	7446                	ld	s0,112(sp)
+    8020820a:	74a6                	ld	s1,104(sp)
+    8020820c:	7906                	ld	s2,96(sp)
+    8020820e:	69e6                	ld	s3,88(sp)
+    80208210:	6a46                	ld	s4,80(sp)
+    80208212:	6aa6                	ld	s5,72(sp)
+    80208214:	6b06                	ld	s6,64(sp)
+    80208216:	7be2                	ld	s7,56(sp)
+    80208218:	7c42                	ld	s8,48(sp)
+    8020821a:	7ca2                	ld	s9,40(sp)
+    8020821c:	6109                	addi	sp,sp,128
+    8020821e:	8082                	ret
   if(write)
-    80208200:	018037b3          	snez	a5,s8
-    80208204:	f8f42023          	sw	a5,-128(s0)
+    80208220:	018037b3          	snez	a5,s8
+    80208224:	f8f42023          	sw	a5,-128(s0)
   buf0.reserved = 0;
-    80208208:	f8042223          	sw	zero,-124(s0)
+    80208228:	f8042223          	sw	zero,-124(s0)
   buf0.sector = sector;
-    8020820c:	f9943423          	sd	s9,-120(s0)
+    8020822c:	f9943423          	sd	s9,-120(s0)
   disk.desc[idx[0]].addr = (uint64) kwalkaddr(myproc()->kpagetable, (uint64) &buf0);
-    80208210:	ffffa097          	auipc	ra,0xffffa
-    80208214:	9f8080e7          	jalr	-1544(ra) # 80201c08 <myproc>
-    80208218:	f9042483          	lw	s1,-112(s0)
-    8020821c:	00449993          	slli	s3,s1,0x4
-    80208220:	0002c917          	auipc	s2,0x2c
-    80208224:	de090913          	addi	s2,s2,-544 # 80234000 <disk+0x2000>
-    80208228:	00093a83          	ld	s5,0(s2)
-    8020822c:	9ace                	add	s5,s5,s3
-    8020822e:	f8040593          	addi	a1,s0,-128
-    80208232:	6d28                	ld	a0,88(a0)
-    80208234:	ffff9097          	auipc	ra,0xffff9
-    80208238:	9dc080e7          	jalr	-1572(ra) # 80200c10 <kwalkaddr>
-    8020823c:	00aab023          	sd	a0,0(s5)
+    80208230:	ffffa097          	auipc	ra,0xffffa
+    80208234:	9d8080e7          	jalr	-1576(ra) # 80201c08 <myproc>
+    80208238:	f9042483          	lw	s1,-112(s0)
+    8020823c:	00449993          	slli	s3,s1,0x4
+    80208240:	0002c917          	auipc	s2,0x2c
+    80208244:	dc090913          	addi	s2,s2,-576 # 80234000 <disk+0x2000>
+    80208248:	00093a83          	ld	s5,0(s2)
+    8020824c:	9ace                	add	s5,s5,s3
+    8020824e:	f8040593          	addi	a1,s0,-128
+    80208252:	6d28                	ld	a0,88(a0)
+    80208254:	ffff9097          	auipc	ra,0xffff9
+    80208258:	9bc080e7          	jalr	-1604(ra) # 80200c10 <kwalkaddr>
+    8020825c:	00aab023          	sd	a0,0(s5)
   disk.desc[idx[0]].len = sizeof(buf0);
-    80208240:	00093783          	ld	a5,0(s2)
-    80208244:	97ce                	add	a5,a5,s3
-    80208246:	4741                	li	a4,16
-    80208248:	c798                	sw	a4,8(a5)
+    80208260:	00093783          	ld	a5,0(s2)
+    80208264:	97ce                	add	a5,a5,s3
+    80208266:	4741                	li	a4,16
+    80208268:	c798                	sw	a4,8(a5)
   disk.desc[idx[0]].flags = VRING_DESC_F_NEXT;
-    8020824a:	00093783          	ld	a5,0(s2)
-    8020824e:	97ce                	add	a5,a5,s3
-    80208250:	4705                	li	a4,1
-    80208252:	00e79623          	sh	a4,12(a5)
+    8020826a:	00093783          	ld	a5,0(s2)
+    8020826e:	97ce                	add	a5,a5,s3
+    80208270:	4705                	li	a4,1
+    80208272:	00e79623          	sh	a4,12(a5)
   disk.desc[idx[0]].next = idx[1];
-    80208256:	f9442783          	lw	a5,-108(s0)
-    8020825a:	00093703          	ld	a4,0(s2)
-    8020825e:	974e                	add	a4,a4,s3
-    80208260:	00f71723          	sh	a5,14(a4)
+    80208276:	f9442783          	lw	a5,-108(s0)
+    8020827a:	00093703          	ld	a4,0(s2)
+    8020827e:	974e                	add	a4,a4,s3
+    80208280:	00f71723          	sh	a5,14(a4)
   disk.desc[idx[1]].addr = (uint64) b->data;
-    80208264:	0792                	slli	a5,a5,0x4
-    80208266:	00093703          	ld	a4,0(s2)
-    8020826a:	973e                	add	a4,a4,a5
-    8020826c:	058a0693          	addi	a3,s4,88
-    80208270:	e314                	sd	a3,0(a4)
-  disk.desc[idx[1]].len = BSIZE;
-    80208272:	00093703          	ld	a4,0(s2)
-    80208276:	973e                	add	a4,a4,a5
-    80208278:	20000693          	li	a3,512
-    8020827c:	c714                	sw	a3,8(a4)
-  if(write)
-    8020827e:	e40c14e3          	bnez	s8,802080c6 <virtio_disk_rw+0xbc>
-    disk.desc[idx[1]].flags = VRING_DESC_F_WRITE; // device writes b->data
-    80208282:	0002c717          	auipc	a4,0x2c
-    80208286:	d7e73703          	ld	a4,-642(a4) # 80234000 <disk+0x2000>
+    80208284:	0792                	slli	a5,a5,0x4
+    80208286:	00093703          	ld	a4,0(s2)
     8020828a:	973e                	add	a4,a4,a5
-    8020828c:	4689                	li	a3,2
-    8020828e:	00d71623          	sh	a3,12(a4)
-    80208292:	b589                	j	802080d4 <virtio_disk_rw+0xca>
+    8020828c:	058a0693          	addi	a3,s4,88
+    80208290:	e314                	sd	a3,0(a4)
+  disk.desc[idx[1]].len = BSIZE;
+    80208292:	00093703          	ld	a4,0(s2)
+    80208296:	973e                	add	a4,a4,a5
+    80208298:	20000693          	li	a3,512
+    8020829c:	c714                	sw	a3,8(a4)
+  if(write)
+    8020829e:	e40c14e3          	bnez	s8,802080e6 <virtio_disk_rw+0xbc>
+    disk.desc[idx[1]].flags = VRING_DESC_F_WRITE; // device writes b->data
+    802082a2:	0002c717          	auipc	a4,0x2c
+    802082a6:	d5e73703          	ld	a4,-674(a4) # 80234000 <disk+0x2000>
+    802082aa:	973e                	add	a4,a4,a5
+    802082ac:	4689                	li	a3,2
+    802082ae:	00d71623          	sh	a3,12(a4)
+    802082b2:	b589                	j	802080f4 <virtio_disk_rw+0xca>
 
-0000000080208294 <virtio_disk_intr>:
+00000000802082b4 <virtio_disk_intr>:
 
 void
 virtio_disk_intr()
 {
-    80208294:	1101                	addi	sp,sp,-32
-    80208296:	ec06                	sd	ra,24(sp)
-    80208298:	e822                	sd	s0,16(sp)
-    8020829a:	1000                	addi	s0,sp,32
+    802082b4:	1101                	addi	sp,sp,-32
+    802082b6:	ec06                	sd	ra,24(sp)
+    802082b8:	e822                	sd	s0,16(sp)
+    802082ba:	1000                	addi	s0,sp,32
   acquire(&disk.vdisk_lock);
-    8020829c:	0002c517          	auipc	a0,0x2c
-    802082a0:	e0c50513          	addi	a0,a0,-500 # 802340a8 <disk+0x20a8>
-    802082a4:	ffff8097          	auipc	ra,0xffff8
-    802082a8:	44a080e7          	jalr	1098(ra) # 802006ee <acquire>
+    802082bc:	0002c517          	auipc	a0,0x2c
+    802082c0:	dec50513          	addi	a0,a0,-532 # 802340a8 <disk+0x20a8>
+    802082c4:	ffff8097          	auipc	ra,0xffff8
+    802082c8:	42a080e7          	jalr	1066(ra) # 802006ee <acquire>
 
   while((disk.used_idx % NUM) != (disk.used->id % NUM)){
-    802082ac:	0002c717          	auipc	a4,0x2c
-    802082b0:	d5470713          	addi	a4,a4,-684 # 80234000 <disk+0x2000>
-    802082b4:	02075783          	lhu	a5,32(a4)
-    802082b8:	6b18                	ld	a4,16(a4)
-    802082ba:	00275683          	lhu	a3,2(a4)
-    802082be:	8ebd                	xor	a3,a3,a5
-    802082c0:	8a9d                	andi	a3,a3,7
-    802082c2:	ceb9                	beqz	a3,80208320 <virtio_disk_intr+0x8c>
-    802082c4:	e426                	sd	s1,8(sp)
-    802082c6:	e04a                	sd	s2,0(sp)
+    802082cc:	0002c717          	auipc	a4,0x2c
+    802082d0:	d3470713          	addi	a4,a4,-716 # 80234000 <disk+0x2000>
+    802082d4:	02075783          	lhu	a5,32(a4)
+    802082d8:	6b18                	ld	a4,16(a4)
+    802082da:	00275683          	lhu	a3,2(a4)
+    802082de:	8ebd                	xor	a3,a3,a5
+    802082e0:	8a9d                	andi	a3,a3,7
+    802082e2:	ceb9                	beqz	a3,80208340 <virtio_disk_intr+0x8c>
+    802082e4:	e426                	sd	s1,8(sp)
+    802082e6:	e04a                	sd	s2,0(sp)
     int id = disk.used->elems[disk.used_idx].id;
 
     if(disk.info[id].status != 0)
-    802082c8:	0002a917          	auipc	s2,0x2a
-    802082cc:	d3890913          	addi	s2,s2,-712 # 80232000 <disk>
+    802082e8:	0002a917          	auipc	s2,0x2a
+    802082ec:	d1890913          	addi	s2,s2,-744 # 80232000 <disk>
       panic("virtio_disk_intr status");
     
     disk.info[id].b->disk = 0;   // disk is done with buf
     wakeup(disk.info[id].b);
 
     disk.used_idx = (disk.used_idx + 1) % NUM;
-    802082d0:	0002c497          	auipc	s1,0x2c
-    802082d4:	d3048493          	addi	s1,s1,-720 # 80234000 <disk+0x2000>
+    802082f0:	0002c497          	auipc	s1,0x2c
+    802082f4:	d1048493          	addi	s1,s1,-752 # 80234000 <disk+0x2000>
     int id = disk.used->elems[disk.used_idx].id;
-    802082d8:	078e                	slli	a5,a5,0x3
-    802082da:	973e                	add	a4,a4,a5
-    802082dc:	435c                	lw	a5,4(a4)
+    802082f8:	078e                	slli	a5,a5,0x3
+    802082fa:	973e                	add	a4,a4,a5
+    802082fc:	435c                	lw	a5,4(a4)
     if(disk.info[id].status != 0)
-    802082de:	20078713          	addi	a4,a5,512
-    802082e2:	0712                	slli	a4,a4,0x4
-    802082e4:	974a                	add	a4,a4,s2
-    802082e6:	03074703          	lbu	a4,48(a4)
-    802082ea:	e335                	bnez	a4,8020834e <virtio_disk_intr+0xba>
+    802082fe:	20078713          	addi	a4,a5,512
+    80208302:	0712                	slli	a4,a4,0x4
+    80208304:	974a                	add	a4,a4,s2
+    80208306:	03074703          	lbu	a4,48(a4)
+    8020830a:	e335                	bnez	a4,8020836e <virtio_disk_intr+0xba>
     disk.info[id].b->disk = 0;   // disk is done with buf
-    802082ec:	20078793          	addi	a5,a5,512
-    802082f0:	0792                	slli	a5,a5,0x4
-    802082f2:	97ca                	add	a5,a5,s2
-    802082f4:	7798                	ld	a4,40(a5)
-    802082f6:	00072223          	sw	zero,4(a4)
+    8020830c:	20078793          	addi	a5,a5,512
+    80208310:	0792                	slli	a5,a5,0x4
+    80208312:	97ca                	add	a5,a5,s2
+    80208314:	7798                	ld	a4,40(a5)
+    80208316:	00072223          	sw	zero,4(a4)
     wakeup(disk.info[id].b);
-    802082fa:	7788                	ld	a0,40(a5)
-    802082fc:	ffffa097          	auipc	ra,0xffffa
-    80208300:	396080e7          	jalr	918(ra) # 80202692 <wakeup>
+    8020831a:	7788                	ld	a0,40(a5)
+    8020831c:	ffffa097          	auipc	ra,0xffffa
+    80208320:	376080e7          	jalr	886(ra) # 80202692 <wakeup>
     disk.used_idx = (disk.used_idx + 1) % NUM;
-    80208304:	0204d783          	lhu	a5,32(s1)
-    80208308:	2785                	addiw	a5,a5,1
-    8020830a:	8b9d                	andi	a5,a5,7
-    8020830c:	02f49023          	sh	a5,32(s1)
+    80208324:	0204d783          	lhu	a5,32(s1)
+    80208328:	2785                	addiw	a5,a5,1
+    8020832a:	8b9d                	andi	a5,a5,7
+    8020832c:	02f49023          	sh	a5,32(s1)
   while((disk.used_idx % NUM) != (disk.used->id % NUM)){
-    80208310:	6898                	ld	a4,16(s1)
-    80208312:	00275683          	lhu	a3,2(a4)
-    80208316:	8a9d                	andi	a3,a3,7
-    80208318:	fcf690e3          	bne	a3,a5,802082d8 <virtio_disk_intr+0x44>
-    8020831c:	64a2                	ld	s1,8(sp)
-    8020831e:	6902                	ld	s2,0(sp)
+    80208330:	6898                	ld	a4,16(s1)
+    80208332:	00275683          	lhu	a3,2(a4)
+    80208336:	8a9d                	andi	a3,a3,7
+    80208338:	fcf690e3          	bne	a3,a5,802082f8 <virtio_disk_intr+0x44>
+    8020833c:	64a2                	ld	s1,8(sp)
+    8020833e:	6902                	ld	s2,0(sp)
   }
   *R(VIRTIO_MMIO_INTERRUPT_ACK) = *R(VIRTIO_MMIO_INTERRUPT_STATUS) & 0x3;
-    80208320:	03f107b7          	lui	a5,0x3f10
-    80208324:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80208326:	07b2                	slli	a5,a5,0xc
-    80208328:	53b8                	lw	a4,96(a5)
-    8020832a:	8b0d                	andi	a4,a4,3
-    8020832c:	03f107b7          	lui	a5,0x3f10
-    80208330:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
-    80208332:	07b2                	slli	a5,a5,0xc
-    80208334:	d3f8                	sw	a4,100(a5)
+    80208340:	03f107b7          	lui	a5,0x3f10
+    80208344:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80208346:	07b2                	slli	a5,a5,0xc
+    80208348:	53b8                	lw	a4,96(a5)
+    8020834a:	8b0d                	andi	a4,a4,3
+    8020834c:	03f107b7          	lui	a5,0x3f10
+    80208350:	0785                	addi	a5,a5,1 # 3f10001 <_entry-0x7c2effff>
+    80208352:	07b2                	slli	a5,a5,0xc
+    80208354:	d3f8                	sw	a4,100(a5)
 
   release(&disk.vdisk_lock);
-    80208336:	0002c517          	auipc	a0,0x2c
-    8020833a:	d7250513          	addi	a0,a0,-654 # 802340a8 <disk+0x20a8>
-    8020833e:	ffff8097          	auipc	ra,0xffff8
-    80208342:	404080e7          	jalr	1028(ra) # 80200742 <release>
+    80208356:	0002c517          	auipc	a0,0x2c
+    8020835a:	d5250513          	addi	a0,a0,-686 # 802340a8 <disk+0x20a8>
+    8020835e:	ffff8097          	auipc	ra,0xffff8
+    80208362:	3e4080e7          	jalr	996(ra) # 80200742 <release>
 }
-    80208346:	60e2                	ld	ra,24(sp)
-    80208348:	6442                	ld	s0,16(sp)
-    8020834a:	6105                	addi	sp,sp,32
-    8020834c:	8082                	ret
+    80208366:	60e2                	ld	ra,24(sp)
+    80208368:	6442                	ld	s0,16(sp)
+    8020836a:	6105                	addi	sp,sp,32
+    8020836c:	8082                	ret
       panic("virtio_disk_intr status");
-    8020834e:	00003517          	auipc	a0,0x3
-    80208352:	aea50513          	addi	a0,a0,-1302 # 8020ae38 <etext+0xe38>
-    80208356:	ffff8097          	auipc	ra,0xffff8
-    8020835a:	dee080e7          	jalr	-530(ra) # 80200144 <panic>
+    8020836e:	00003517          	auipc	a0,0x3
+    80208372:	aca50513          	addi	a0,a0,-1334 # 8020ae38 <etext+0xe38>
+    80208376:	ffff8097          	auipc	ra,0xffff8
+    8020837a:	dce080e7          	jalr	-562(ra) # 80200144 <panic>
 	...
 
 0000000080209000 <_trampoline>:
