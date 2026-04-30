@@ -301,8 +301,6 @@ sys_mmap(void)
       argint(2, &prot) < 0 || argint(3, &flags) < 0 ||
       argint(4, &fd) < 0 || argint(5, &offset) < 0)
     return -1;
-
-  printf("DEBUG: mmap fd=%d, len=%d, prot=%x, flags=%x\n", fd, len, prot, flags);
   
   if (len == 0 || offset % PGSIZE != 0)
     return -1;
