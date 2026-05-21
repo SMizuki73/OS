@@ -93,6 +93,7 @@ argstr(int n, char *buf, int max)
 extern uint64 sys_chdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_dup(void);
+extern uint64 sys_dup3(void);
 extern uint64 sys_exec(void);
 extern uint64 sys_exit(void);
 extern uint64 sys_fork(void);
@@ -100,6 +101,7 @@ extern uint64 sys_fstat(void);
 extern uint64 sys_getpid(void);
 extern uint64 sys_kill(void);
 extern uint64 sys_mkdir(void);
+extern uint64 sys_mkdirat(void);
 extern uint64 sys_open(void);
 extern uint64 sys_pipe(void);
 extern uint64 sys_read(void);
@@ -112,7 +114,9 @@ extern uint64 sys_test_proc(void);
 extern uint64 sys_dev(void);
 extern uint64 sys_readdir(void);
 extern uint64 sys_getcwd(void);
+extern uint64 sys_getdents64(void);
 extern uint64 sys_remove(void);
+extern uint64 sys_unlinkat(void);
 extern uint64 sys_trace(void);
 extern uint64 sys_sysinfo(void);
 extern uint64 sys_rename(void);
@@ -127,6 +131,10 @@ extern uint64 sys_brk(void);
 extern uint64 sys_mmap(void);
 extern uint64 sys_munmap(void);
 extern uint64 sys_openat(void);
+extern uint64 sys_mount(void);
+extern uint64 sys_umount2(void);
+extern uint64 sys_gettimeofday(void);
+extern uint64 sys_nanosleep(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -139,6 +147,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_fstat]       sys_fstat,
   [SYS_chdir]       sys_chdir,
   [SYS_dup]         sys_dup,
+  [SYS_dup3]        sys_dup3,
   [SYS_getpid]      sys_getpid,
   [SYS_sbrk]        sys_sbrk,
   [SYS_sleep]       sys_sleep,
@@ -146,12 +155,15 @@ static uint64 (*syscalls[])(void) = {
   [SYS_open]        sys_open,
   [SYS_write]       sys_write,
   [SYS_mkdir]       sys_mkdir,
+  [SYS_mkdirat]     sys_mkdirat,
   [SYS_close]       sys_close,
   [SYS_test_proc]   sys_test_proc,
   [SYS_dev]         sys_dev,
   [SYS_readdir]     sys_readdir,
   [SYS_getcwd]      sys_getcwd,
+  [SYS_getdents64]  sys_getdents64,
   [SYS_remove]      sys_remove,
+  [SYS_unlinkat]    sys_unlinkat,
   [SYS_trace]       sys_trace,
   [SYS_sysinfo]     sys_sysinfo,
   [SYS_rename]      sys_rename,
@@ -165,7 +177,11 @@ static uint64 (*syscalls[])(void) = {
   [SYS_brk]         sys_brk,
   [SYS_mmap]      sys_mmap,
   [SYS_munmap]    sys_munmap,
-  [SYS_openat]    sys_openat,
+  [SYS_openat]      sys_openat,
+  [SYS_mount]       sys_mount,
+  [SYS_umount2]     sys_umount2,
+  [SYS_gettimeofday] sys_gettimeofday,
+  [SYS_nanosleep]   sys_nanosleep,
 };
 
 static char *sysnames[] = {
@@ -179,6 +195,7 @@ static char *sysnames[] = {
   [SYS_fstat]       "fstat",
   [SYS_chdir]       "chdir",
   [SYS_dup]         "dup",
+  [SYS_dup3]        "dup3",
   [SYS_getpid]      "getpid",
   [SYS_sbrk]        "sbrk",
   [SYS_sleep]       "sleep",
@@ -186,12 +203,15 @@ static char *sysnames[] = {
   [SYS_open]        "open",
   [SYS_write]       "write",
   [SYS_mkdir]       "mkdir",
+  [SYS_mkdirat]     "mkdirat",
   [SYS_close]       "close",
   [SYS_test_proc]   "test_proc",
   [SYS_dev]         "dev",
   [SYS_readdir]     "readdir",
   [SYS_getcwd]      "getcwd",
+  [SYS_getdents64]  "getdents64",
   [SYS_remove]      "remove",
+  [SYS_unlinkat]    "unlinkat",
   [SYS_trace]       "trace",
   [SYS_sysinfo]     "sysinfo",
   [SYS_rename]      "rename",
@@ -201,7 +221,11 @@ static char *sysnames[] = {
   [SYS_brk]         "brk",
   [SYS_mmap]      "mmap",
   [SYS_munmap]    "munmap",
-  [SYS_openat]    "openat",
+  [SYS_openat]      "openat",
+  [SYS_mount]       "mount",
+  [SYS_umount2]     "umount2",
+  [SYS_gettimeofday] "gettimeofday",
+  [SYS_nanosleep]   "nanosleep",
 };
 
 void
@@ -214,7 +238,7 @@ syscall(void)
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     p->trapframe->a0 = syscalls[num]();
         // trace
-    if ((p->tmask & (1 << num)) != 0) {
+    if (num < 32 && (p->tmask & (1 << num)) != 0) {
       printf("pid %d: %s -> %d\n", p->pid, sysnames[num], p->trapframe->a0);
     }
   } else {

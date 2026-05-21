@@ -664,6 +664,8 @@ vma_writeback(struct proc *p, struct vma *v)
     if (pa == 0) continue;
     uint64 off = v->offset + (va - v->start);
     elock(v->vm_file->ep);
+    v->vm_file->ep->cur_clus = v->vm_file->ep->first_clus;
+    v->vm_file->ep->clus_cnt = 0;
     ewrite(v->vm_file->ep, 0, pa, off, PGSIZE);
     eunlock(v->vm_file->ep);
   }

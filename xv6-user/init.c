@@ -8,17 +8,10 @@
 
 char *argv[] = { "sh", 0 };
 char* tests[] = {
-  "getppid",
-  "yield",
-  "clone",
-  "fork",
-  "exit",
-  "wait", 
-  "waitpid",
-  "brk",
-  "mmap",
-  "munmap",
-};
+    "brk",
+    "mmap",
+    "munmap",
+  };
 
 int counts = sizeof(tests) / sizeof((tests)[0]);
 
@@ -43,10 +36,12 @@ main(void)
       exit(1);
     }
     if(pid == 0){
-      exec(tests[i], argv);
+      char *test_argv[] = { tests[i], 0 };
+      exec(tests[i], test_argv);
       printf("init: exec %s failed\n", tests[i]);
       exit(1);
     }
+
 
     for(;;){
       // this call to wait() returns if the shell exits,

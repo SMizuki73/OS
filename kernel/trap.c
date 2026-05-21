@@ -128,6 +128,10 @@ usertrap(void)
             if (v->vm_file) {
               elock(v->vm_file->ep); // 必须加锁
               uint64 file_offset = v->offset + (va_page_start - v->start); // 计算文件内偏移
+              // FAT32 dirent keeps a cursor in cur_clus/clus_cnt. The same file
+              // may have just been written before mmap, so reset before reading.
+              v->vm_file->ep->cur_clus = v->vm_file->ep->first_clus;
+              v->vm_file->ep->clus_cnt = 0;
               eread(v->vm_file->ep, 0, (uint64)mem, file_offset, PGSIZE); // 读取到内核地址 mem
               eunlock(v->vm_file->ep);
             }
@@ -149,6 +153,8 @@ usertrap(void)
               // 如果内核映射失败，得把刚映射的用户页表也拆了
               vmunmap(p->pagetable, va_page_start, 1, 1); 
               p->killed = 1;
+            } else {
+              sfence_vma();
             }
           }
         }

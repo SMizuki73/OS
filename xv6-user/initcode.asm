@@ -17,7 +17,7 @@ start:
    8:	00000597          	auipc	a1,0x0
    c:	0005b583          	ld	a1,0(a1) # 8 <start+0x8>
         li a7, SYS_exec
-  10:	00700893          	li	a7,7
+  10:	0dd00893          	li	a7,221
         ecall
   14:	00000073          	ecall
 

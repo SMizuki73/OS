@@ -74,6 +74,28 @@ sys_dup(void)
 }
 
 uint64
+sys_dup3(void)
+{
+  int oldfd, newfd;
+  struct file *f;
+  struct proc *p = myproc();
+
+  if(argfd(0, &oldfd, &f) < 0 || argint(1, &newfd) < 0)
+    return -1;
+  if(newfd < 0 || newfd >= NOFILE || oldfd == newfd)
+    return -1;
+
+  if(p->ofile[newfd]) {
+    struct file *old = p->ofile[newfd];
+    p->ofile[newfd] = 0;
+    fileclose(old);
+  }
+  p->ofile[newfd] = f;
+  filedup(f);
+  return newfd;
+}
+
+uint64
 sys_read(void)
 {
   struct file *f;
@@ -329,6 +351,63 @@ sys_readdir(void)
   return dirnext(f, p);
 }
 
+struct linux_dirent64_k {
+  uint64 d_ino;
+  long d_off;
+  ushort d_reclen;
+  uchar d_type;
+  char d_name[256];
+};
+
+uint64
+sys_getdents64(void)
+{
+  struct file *f;
+  uint64 addr;
+  int len;
+  int used = 0;
+
+  if(argfd(0, 0, &f) < 0 || argaddr(1, &addr) < 0 || argint(2, &len) < 0)
+    return -1;
+  if(len <= 0 || f->readable == 0 || !(f->ep->attribute & ATTR_DIRECTORY))
+    return -1;
+
+  elock(f->ep);
+  for (;;) {
+    struct dirent de;
+    int count = 0;
+    int ret;
+
+    memset(&de, 0, sizeof(de));
+    while ((ret = enext(f->ep, &de, f->off, &count)) == 0)
+      f->off += count * 32;
+    if(ret == -1)
+      break;
+
+    int namelen = strlen(de.filename);
+    int reclen = ((int)sizeof(uint64) + (int)sizeof(long) + (int)sizeof(ushort) + (int)sizeof(uchar) + namelen + 1 + 7) & ~7;
+    if(used + reclen > len)
+      break;
+
+    struct linux_dirent64_k out;
+    memset(&out, 0, sizeof(out));
+    out.d_ino = f->off / 32 + 1;
+    f->off += count * 32;
+    out.d_off = f->off;
+    out.d_reclen = reclen;
+    out.d_type = (de.attribute & ATTR_DIRECTORY) ? 4 : 8;
+    safestrcpy(out.d_name, de.filename, sizeof(out.d_name));
+
+    if(copyout2(addr + used, (char *)&out, reclen) < 0) {
+      eunlock(f->ep);
+      return -1;
+    }
+    used += reclen;
+  }
+  eunlock(f->ep);
+  return used;
+}
+
 // get absolute cwd string
 uint64
 sys_getcwd(void) {
@@ -542,8 +621,9 @@ int get_path(char *path, int fd) {
     if (path == 0) return -1;
     if (path[0] == '/') return 0;
 
-    // 跳过 "./"
-    if (path[0] == '.' && path[1] == '/') path += 2;
+    char *rel = path;
+    while (rel[0] == '.' && rel[1] == '/')
+        rel += 2;
 
     char base[FAT32_MAX_PATH];
     struct dirent *base_de = 0;
@@ -565,12 +645,14 @@ int get_path(char *path, int fd) {
     if (len > 1) {
         if (len + 1 >= sizeof(final)) return -1;
         final[len++] = '/';
-        final[len] = '\0';
+        final[len] = 0;
     }
-    safestrcpy(final + len, path, FAT32_MAX_PATH - len);
+    if (len + strlen(rel) + 1 > FAT32_MAX_PATH) return -1;
+    safestrcpy(final + len, rel, FAT32_MAX_PATH - len);
     safestrcpy(path, final, FAT32_MAX_PATH);
     return 0;
 }
+
 
   uint64
 sys_openat(void)
@@ -630,3 +712,70 @@ sys_openat(void)
     return fd;
 }
 
+
+uint64
+sys_mkdirat(void)
+{
+  int dirfd, mode;
+  char path[FAT32_MAX_PATH];
+  struct dirent *ep;
+
+  if(argint(0, &dirfd) < 0 || argstr(1, path, FAT32_MAX_PATH) < 0 || argint(2, &mode) < 0)
+    return -1;
+  if(get_path(path, dirfd) < 0)
+    return -1;
+  if((ep = create(path, T_DIR, mode)) == 0)
+    return -1;
+  eunlock(ep);
+  eput(ep);
+  return 0;
+}
+
+uint64
+sys_unlinkat(void)
+{
+  int dirfd, flags;
+  char path[FAT32_MAX_PATH];
+  struct dirent *ep;
+
+  if(argint(0, &dirfd) < 0 || argstr(1, path, FAT32_MAX_PATH) < 0 || argint(2, &flags) < 0)
+    return -1;
+  if(flags != 0 && flags != 0x200)
+    return -1;
+  if(get_path(path, dirfd) < 0)
+    return -1;
+
+  int len = strlen(path);
+  char *s = path + len - 1;
+  while (s >= path && *s == '/')
+    s--;
+  if (s >= path && *s == '.' && (s == path || *(s - 1) == '/'))
+    return -1;
+
+  if((ep = ename(path)) == NULL)
+    return -1;
+  elock(ep);
+  if((ep->attribute & ATTR_DIRECTORY) && !isdirempty(ep)){
+    eunlock(ep);
+    eput(ep);
+    return -1;
+  }
+  elock(ep->parent);
+  eremove(ep);
+  eunlock(ep->parent);
+  eunlock(ep);
+  eput(ep);
+  return 0;
+}
+
+uint64
+sys_mount(void)
+{
+  return 0;
+}
+
+uint64
+sys_umount2(void)
+{
+  return 0;
+}

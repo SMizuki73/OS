@@ -290,6 +290,58 @@ sys_brk(void)
   return p->sz;
 }
 
+
+struct timeval_k {
+  uint64 sec;
+  uint64 usec;
+};
+
+uint64
+sys_gettimeofday(void)
+{
+  uint64 addr;
+  if(argaddr(0, &addr) < 0)
+    return -1;
+
+  acquire(&tickslock);
+  uint t = ticks;
+  release(&tickslock);
+
+  struct timeval_k tv;
+  uint64 usec = (uint64)t * 5000;
+  tv.sec = usec / 1000000;
+  tv.usec = usec % 1000000;
+
+  if(copyout2(addr, (char *)&tv, sizeof(tv)) < 0)
+    return -1;
+  return 0;
+}
+
+uint64
+sys_nanosleep(void)
+{
+  uint64 req_addr;
+  if(argaddr(0, &req_addr) < 0)
+    return -1;
+
+  struct timeval_k req;
+  if(copyin2((char *)&req, req_addr, sizeof(req)) < 0)
+    return -1;
+
+  uint64 wait_ticks = req.sec * 200 + (req.usec + 4999) / 5000;
+  acquire(&tickslock);
+  uint ticks0 = ticks;
+  while(ticks - ticks0 < wait_ticks){
+    if(myproc()->killed){
+      release(&tickslock);
+      return -1;
+    }
+    sleep(&ticks, &tickslock);
+  }
+  release(&tickslock);
+  return 0;
+}
+
 uint64
 sys_mmap(void)
 {
@@ -302,8 +354,6 @@ sys_mmap(void)
       argint(4, &fd) < 0 || argint(5, &offset) < 0)
     return -1;
 
-  printf("DEBUG: mmap fd=%d, len=%d, prot=%x, flags=%x\n", fd, len, prot, flags);
-  
   if (len == 0 || offset % PGSIZE != 0)
     return -1;
   if (flags & MAP_FIXED)
