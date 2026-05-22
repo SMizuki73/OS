@@ -126,7 +126,7 @@ main(void)
   e8:	4481                	li	s1,0
   int n;
   while(total < MAX_OUTPUT_SIZE - 1 &&
-        (n = read(pipefd[0], test_outputs + total, MAX(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
+        (n = read(pipefd[0], test_outputs + total, MIN(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
   ea:	3ff00a13          	li	s4,1023
   ee:	06400993          	li	s3,100
   f2:	06400b13          	li	s6,100
@@ -187,7 +187,7 @@ main(void)
  194:	4505                	li	a0,1
  196:	00000097          	auipc	ra,0x0
  19a:	3ea080e7          	jalr	1002(ra) # 580 <exit>
-        (n = read(pipefd[0], test_outputs + total, MAX(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
+        (n = read(pipefd[0], test_outputs + total, MIN(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
  19e:	2601                	sext.w	a2,a2
  1a0:	009905b3          	add	a1,s2,s1
  1a4:	fa042503          	lw	a0,-96(s0)
@@ -199,10 +199,10 @@ main(void)
  1b4:	9ca9                	addw	s1,s1,a0
   while(total < MAX_OUTPUT_SIZE - 1 &&
  1b6:	009aca63          	blt	s5,s1,1ca <main+0x1ca>
-        (n = read(pipefd[0], test_outputs + total, MAX(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
+        (n = read(pipefd[0], test_outputs + total, MIN(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
  1ba:	409a063b          	subw	a2,s4,s1
  1be:	0006079b          	sext.w	a5,a2
- 1c2:	fd37dee3          	bge	a5,s3,19e <main+0x19e>
+ 1c2:	fcf9dee3          	bge	s3,a5,19e <main+0x19e>
  1c6:	865a                	mv	a2,s6
  1c8:	bfd9                	j	19e <main+0x19e>
   }

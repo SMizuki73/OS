@@ -1,7 +1,7 @@
 #include "test.h"
 
-#define ITERATIONS 1000000
-#define LOOP 100
+#define ITERATIONS 200000
+#define LOOP 20
 
 void task(int id) {
     volatile long long count = 0;

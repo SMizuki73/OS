@@ -460,6 +460,7 @@ sys_set_timeslice(void)
   p->timeslice = timeslice;
   p->slice_remaining = timeslice;
   release(&p->lock);
+  yield();
   return 0;
 }
 #endif
@@ -489,6 +490,7 @@ sys_set_priority(void)
   p->sleep_ticks = 0;
   release(&p->lock);
 #endif
+  yield();
   return 0;
 }
 

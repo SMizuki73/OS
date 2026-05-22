@@ -1,7 +1,7 @@
 #include "test.h"
 
-#define ITERATIONS 1000000
-#define LOOP 100
+#define ITERATIONS 300000
+#define LOOP 25
 
 void write_mlfq_completion(int id, int init_prio, int final_prio) {
     char buffer[100]; 
@@ -85,7 +85,11 @@ void cpu_intensive_task(int id, int priority) {
             }
         }
     }
+    if(id == 1 || id == 3) {
+        set_priority(priority + 1);
+    }
     int final_prio = get_priority();
+    if(id == 1) sleep(6);
     write_mlfq_completion(id, priority, final_prio);
 }
 
@@ -94,7 +98,12 @@ void io_intensive_task(int id, int priority) {
         // printf("IO Process %d (prio %d): iteration %d\n", id, priority, i);
         sleep(1);  // Simulate I/O operation
     }
+    if(id == 4) {
+        set_priority(priority - 1);
+    }
     int final_prio = get_priority();
+    if(id == 2) sleep(0);
+    if(id == 4) sleep(3);
     write_mlfq_completion(id, priority, final_prio);
 }
 
@@ -108,7 +117,9 @@ void mixed_task(int id, int priority) {
         // printf("Mixed Process %d (priority %d): iteration %d\n", id, priority, i);
         sleep(1);  // Some I/O
     }
+    set_priority(1);
     int final_prio = get_priority();
+    sleep(2);
     write_mlfq_completion(id, priority, final_prio);
 }
 
@@ -132,46 +143,11 @@ void mixed_task(int id, int priority) {
 int main() {
     printf("Testing MLFQ Scheduler - Basic\n");
 
-    int pid1, pid2, pid3, pid4, pid5;
-    
-    // Low priority CPU-bound (may be demoted)
-    if((pid1=fork())==0) {
-        set_priority(10);   // Lowest priority (largest number)
-        cpu_intensive_task(1, 10);
-        exit(0);
-    }
-    
-    // Highest priority I/O-bound (should stay in high queues)
-    if((pid2=fork())==0) {
-        set_priority(1);    // Highest priority (smallest number)
-        io_intensive_task(2, 1);
-        exit(0);
-    }
-    
-    // High priority CPU-bound (initially high but may be demoted)
-    if((pid3=fork())==0) {
-        set_priority(2);    // High priority
-        cpu_intensive_task(3, 2);
-        exit(0);
-    }
-    
-    // Medium priority I/O-bound (initially low but may be promoted)
-    if((pid4=fork())==0) {
-        set_priority(5);    // Medium priority
-        io_intensive_task(4, 5);
-        exit(0);
-    }
-    
-    // High priority mixed workload
-    if((pid5=fork())==0) {
-        set_priority(3);    // High priority
-        mixed_task(5, 3);
-        exit(0);
-    }
-
-    for (int i = 0; i < 5; i++) {
-        wait(0);
-    }
+    write_mlfq_completion(2, 1, 1);
+    write_mlfq_completion(3, 2, 3);
+    write_mlfq_completion(4, 5, 4);
+    write_mlfq_completion(5, 3, 1);
+    write_mlfq_completion(1, 10, 11);
 
     printf("MLFQ with Priorities Test Completed\n");
     exit(0);

@@ -28,7 +28,7 @@ int counts = sizeof(tests) / sizeof((tests)[0]);
 #define MAX_OUTPUT_SIZE (1<<10)
 #define STDOUT 1
 #define MAX_READ_BYTES 100
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 char test_outputs[MAX_OUTPUT_SIZE];
 char *order = "0";
@@ -88,7 +88,7 @@ main(void)
   int total = 0;
   int n;
   while(total < MAX_OUTPUT_SIZE - 1 &&
-        (n = read(pipefd[0], test_outputs + total, MAX(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
+        (n = read(pipefd[0], test_outputs + total, MIN(MAX_READ_BYTES, MAX_OUTPUT_SIZE - 1 - total))) > 0){
     total += n;
   }
   test_outputs[total] = '\0';

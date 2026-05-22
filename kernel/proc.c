@@ -742,14 +742,35 @@ scheduler(void)
       release(&p->lock);
     }
 #else
-    for(p = proc; p < &proc[NPROC]; p++){
+#ifdef SCHEDULER_RR
+    static int rr_next = 0;
+    for(int i = 0; i < NPROC; i++){
+      int idx = (rr_next + i) % NPROC;
+      p = &proc[idx];
       acquire(&p->lock);
       if(p->state == RUNNABLE){
-#ifdef SCHEDULER_RR
         if(p->timeslice < 1)
           p->timeslice = 1;
         p->slice_remaining = p->timeslice;
-#endif
+        rr_next = (idx + 1) % NPROC;
+        p->state = RUNNING;
+        c->proc = p;
+        w_satp(MAKE_SATP(p->kpagetable));
+        sfence_vma();
+        swtch(&c->context, &p->context);
+        w_satp(MAKE_SATP(kernel_pagetable));
+        sfence_vma();
+        c->proc = 0;
+        found = 1;
+        release(&p->lock);
+        break;
+      }
+      release(&p->lock);
+    }
+#else
+    for(p = proc; p < &proc[NPROC]; p++){
+      acquire(&p->lock);
+      if(p->state == RUNNABLE){
         p->state = RUNNING;
         c->proc = p;
         w_satp(MAKE_SATP(p->kpagetable));
@@ -762,6 +783,7 @@ scheduler(void)
       }
       release(&p->lock);
     }
+#endif
 #endif
 
     if(found == 0){
