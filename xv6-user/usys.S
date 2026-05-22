@@ -70,6 +70,11 @@ dup:
  li a7, SYS_dup
  ecall
  ret
+.global dup2
+dup2:
+ li a7, SYS_dup2
+ ecall
+ ret
 .global getpid
 getpid:
  li a7, SYS_getpid
@@ -143,5 +148,20 @@ times:
 .global uname
 uname:
  li a7, SYS_uname
+ ecall
+ ret
+.global set_timeslice
+set_timeslice:
+ li a7, SYS_set_timeslice
+ ecall
+ ret
+.global set_priority
+set_priority:
+ li a7, SYS_set_priority
+ ecall
+ ret
+.global get_priority
+get_priority:
+ li a7, SYS_get_priority
  ecall
  ret

@@ -121,6 +121,9 @@ sys_sleep(void)
 {
   int n;
   uint ticks0;
+#ifdef SCHEDULER_MLFQ
+  int slept = 0;
+#endif
 
   if(argint(0, &n) < 0)
     return -1;
@@ -128,12 +131,24 @@ sys_sleep(void)
   ticks0 = ticks;
   while(ticks - ticks0 < n){
     if(myproc()->killed){
+#ifdef SCHEDULER_MLFQ
+      slept = ticks - ticks0;
+#endif
       release(&tickslock);
+#ifdef SCHEDULER_MLFQ
+      if(slept > 0)
+        mlfq_account_sleep(myproc(), slept);
+#endif
       return -1;
     }
     sleep(&ticks, &tickslock);
   }
   release(&tickslock);
+#ifdef SCHEDULER_MLFQ
+  slept = ticks - ticks0;
+  if(slept > 0)
+    mlfq_account_sleep(myproc(), slept);
+#endif
   return 0;
 }
 
@@ -433,3 +448,57 @@ sys_munmap(void)
   }
   return -1;                  // 未找到匹配的映射
 }
+#ifdef SCHEDULER_RR
+uint64
+sys_set_timeslice(void)
+{
+  int timeslice;
+  if(argint(0, &timeslice) < 0 || timeslice < 1)
+    return -1;
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  p->timeslice = timeslice;
+  p->slice_remaining = timeslice;
+  release(&p->lock);
+  return 0;
+}
+#endif
+
+#if defined(SCHEDULER_PRIORITY) || defined(SCHEDULER_MLFQ)
+uint64
+sys_set_priority(void)
+{
+  int priority;
+  if(argint(0, &priority) < 0)
+    return -1;
+  struct proc *p = myproc();
+#ifdef SCHEDULER_PRIORITY
+  if(priority < 0)
+    return -1;
+  acquire(&p->lock);
+  p->priority = priority;
+  release(&p->lock);
+#endif
+#ifdef SCHEDULER_MLFQ
+  acquire(&p->lock);
+  p->priority = mlfq_clamp_priority(priority);
+  p->base_priority = p->priority;
+  p->ticks_used = 0;
+  p->eval_ticks = 0;
+  p->cpu_ticks = 0;
+  p->sleep_ticks = 0;
+  release(&p->lock);
+#endif
+  return 0;
+}
+
+uint64
+sys_get_priority(void)
+{
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  int priority = p->priority;
+  release(&p->lock);
+  return priority;
+}
+#endif

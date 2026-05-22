@@ -94,6 +94,7 @@ extern uint64 sys_chdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_dup(void);
 extern uint64 sys_dup3(void);
+extern uint64 sys_dup2(void);
 extern uint64 sys_exec(void);
 extern uint64 sys_exit(void);
 extern uint64 sys_fork(void);
@@ -135,6 +136,13 @@ extern uint64 sys_mount(void);
 extern uint64 sys_umount2(void);
 extern uint64 sys_gettimeofday(void);
 extern uint64 sys_nanosleep(void);
+#ifdef SCHEDULER_RR
+extern uint64 sys_set_timeslice(void);
+#endif
+#if defined(SCHEDULER_PRIORITY) || defined(SCHEDULER_MLFQ)
+extern uint64 sys_set_priority(void);
+extern uint64 sys_get_priority(void);
+#endif
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -148,6 +156,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_chdir]       sys_chdir,
   [SYS_dup]         sys_dup,
   [SYS_dup3]        sys_dup3,
+  [SYS_dup2]        sys_dup2,
   [SYS_getpid]      sys_getpid,
   [SYS_sbrk]        sys_sbrk,
   [SYS_sleep]       sys_sleep,
@@ -182,6 +191,13 @@ static uint64 (*syscalls[])(void) = {
   [SYS_umount2]     sys_umount2,
   [SYS_gettimeofday] sys_gettimeofday,
   [SYS_nanosleep]   sys_nanosleep,
+#ifdef SCHEDULER_RR
+  [SYS_set_timeslice] sys_set_timeslice,
+#endif
+#if defined(SCHEDULER_PRIORITY) || defined(SCHEDULER_MLFQ)
+  [SYS_set_priority]  sys_set_priority,
+  [SYS_get_priority]  sys_get_priority,
+#endif
 };
 
 static char *sysnames[] = {
@@ -196,6 +212,7 @@ static char *sysnames[] = {
   [SYS_chdir]       "chdir",
   [SYS_dup]         "dup",
   [SYS_dup3]        "dup3",
+  [SYS_dup2]        "dup2",
   [SYS_getpid]      "getpid",
   [SYS_sbrk]        "sbrk",
   [SYS_sleep]       "sleep",
@@ -226,6 +243,9 @@ static char *sysnames[] = {
   [SYS_umount2]     "umount2",
   [SYS_gettimeofday] "gettimeofday",
   [SYS_nanosleep]   "nanosleep",
+  [SYS_set_timeslice] "set_timeslice",
+  [SYS_set_priority] "set_priority",
+  [SYS_get_priority] "get_priority",
 };
 
 void

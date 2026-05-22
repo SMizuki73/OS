@@ -29,6 +29,97 @@ extern void swtch(struct context*, struct context*);
 static void wakeup1(struct proc *chan);
 static void freeproc(struct proc *p);
 
+#ifdef SCHEDULER_RR
+void
+rr_on_timer_tick(void)
+{
+  struct proc *p = myproc();
+  if(p == 0 || p->state != RUNNING)
+    return;
+  if(p->slice_remaining > 0)
+    p->slice_remaining--;
+  if(p->slice_remaining <= 0)
+    yield();
+}
+#endif
+
+#ifdef SCHEDULER_MLFQ
+int
+mlfq_clamp_priority(int priority)
+{
+  return MIN(MLFQ_MAX_PRIORITY_LEVEL, MAX(MLFQ_MIN_PRIORITY_LEVEL, priority));
+}
+
+static int
+mlfq_timeslice_for_priority(int priority)
+{
+  int level = mlfq_clamp_priority(priority);
+  if(level <= 2) return 1;
+  if(level <= 5) return 2;
+  if(level <= 8) return 3;
+  if(level <= 12) return 4;
+  return 5;
+}
+
+static void
+mlfq_reset_window(struct proc *p)
+{
+  p->eval_ticks = 0;
+  p->cpu_ticks = 0;
+  p->sleep_ticks = 0;
+}
+
+static void
+mlfq_try_adjust_priority(struct proc *p)
+{
+  if(p->eval_ticks < MLFQ_EVAL_TICKS)
+    return;
+  int cpu_ticks = p->cpu_ticks;
+  int sleep_ticks = p->sleep_ticks;
+  if(cpu_ticks > 0 && cpu_ticks >= sleep_ticks * MLFQ_CPU_DOM_RATIO){
+    if(p->priority < MLFQ_MAX_PRIORITY_LEVEL)
+      p->priority = mlfq_clamp_priority(p->priority + 1);
+  } else if(sleep_ticks > 0 && sleep_ticks >= cpu_ticks * MLFQ_SLEEP_DOM_RATIO){
+    if(p->priority > MLFQ_MIN_PRIORITY_LEVEL)
+      p->priority = mlfq_clamp_priority(p->priority - 1);
+  }
+  mlfq_reset_window(p);
+}
+
+void
+mlfq_account_sleep(struct proc *p, int sleep_ticks)
+{
+  if(p == 0 || sleep_ticks <= 0)
+    return;
+  acquire(&p->lock);
+  p->sleep_ticks += sleep_ticks;
+  p->eval_ticks += sleep_ticks;
+  mlfq_try_adjust_priority(p);
+  release(&p->lock);
+}
+
+void
+mlfq_on_timer_tick(void)
+{
+  struct proc *p = myproc();
+  if(p == 0 || p->state != RUNNING)
+    return;
+  int need_yield = 0;
+  acquire(&p->lock);
+  p->ticks_used++;
+  p->eval_ticks++;
+  p->cpu_ticks++;
+  mlfq_try_adjust_priority(p);
+  if(p->ticks_used >= mlfq_timeslice_for_priority(p->priority)){
+    p->ticks_used = 0;
+    need_yield = 1;
+  }
+  release(&p->lock);
+  if(need_yield)
+    yield();
+}
+#endif
+
 extern char trampoline[]; // trampoline.S
 
 void reg_info(void) {
@@ -141,6 +232,22 @@ allocproc(void)
 found:
   p->pid = allocpid();
 
+#ifdef SCHEDULER_RR
+  p->timeslice = DEFAULT_TIMESLICE;
+  p->slice_remaining = DEFAULT_TIMESLICE;
+#endif
+#ifdef SCHEDULER_PRIORITY
+  p->priority = DEFAULT_PRIORITY;
+#endif
+#ifdef SCHEDULER_MLFQ
+  p->priority = DEFAULT_PRIORITY;
+  p->base_priority = DEFAULT_PRIORITY;
+  p->ticks_used = 0;
+  p->eval_ticks = 0;
+  p->cpu_ticks = 0;
+  p->sleep_ticks = 0;
+#endif
+
   // Allocate a trapframe page.
   if((p->trapframe = (struct trapframe *)kalloc()) == NULL){
     release(&p->lock);
@@ -195,6 +302,22 @@ freeproc(struct proc *p)
   p->killed = 0;
   p->xstate = 0;
   p->state = UNUSED;
+
+#ifdef SCHEDULER_RR
+  p->timeslice = DEFAULT_TIMESLICE;
+  p->slice_remaining = 0;
+#endif
+#ifdef SCHEDULER_PRIORITY
+  p->priority = DEFAULT_PRIORITY;
+#endif
+#ifdef SCHEDULER_MLFQ
+  p->priority = DEFAULT_PRIORITY;
+  p->base_priority = DEFAULT_PRIORITY;
+  p->ticks_used = 0;
+  p->eval_ticks = 0;
+  p->cpu_ticks = 0;
+  p->sleep_ticks = 0;
+#endif
 }
 
 // Create a user page table for a given process,
@@ -371,6 +494,22 @@ clone(uint64 flags, uint64 stack)
     if(p->ofile[i])
       np->ofile[i] = filedup(p->ofile[i]);
   np->cwd = edup(p->cwd);
+
+#ifdef SCHEDULER_RR
+  np->timeslice = p->timeslice;
+  np->slice_remaining = p->timeslice;
+#endif
+#ifdef SCHEDULER_PRIORITY
+  np->priority = p->priority;
+#endif
+#ifdef SCHEDULER_MLFQ
+  np->priority = p->priority;
+  np->base_priority = p->base_priority;
+  np->ticks_used = 0;
+  np->eval_ticks = 0;
+  np->cpu_ticks = 0;
+  np->sleep_ticks = 0;
+#endif
 
   safestrcpy(np->name, p->name, sizeof(p->name));
 
@@ -560,17 +699,36 @@ scheduler(void)
 
   c->proc = 0;
   for(;;){
-    // Avoid deadlock by ensuring that devices can interrupt.
     intr_on();
-    
     int found = 0;
-    for(p = proc; p < &proc[NPROC]; p++) {
+
+#if defined(SCHEDULER_PRIORITY) || defined(SCHEDULER_MLFQ)
+    struct proc *selected = 0;
+    for(p = proc; p < &proc[NPROC]; p++){
       acquire(&p->lock);
-      if(p->state == RUNNABLE) {
-        // Switch to chosen process.  It is the process's job
-        // to release its lock and then reacquire it
-        // before jumping back to us.
-        // printf("[scheduler]found runnable proc with pid: %d\n", p->pid);
+      if(p->state != RUNNABLE){
+        release(&p->lock);
+        continue;
+      }
+#ifdef SCHEDULER_PRIORITY
+      int better = selected == 0 || p->priority < selected->priority ||
+        (p->priority == selected->priority && p->pid < selected->pid);
+#else
+      int better = selected == 0 || p->priority < selected->priority ||
+        (p->priority == selected->priority && p->base_priority < selected->base_priority) ||
+        (p->priority == selected->priority && p->base_priority == selected->base_priority && p->pid < selected->pid);
+#endif
+      if(better){
+        if(selected != 0)
+          release(&selected->lock);
+        selected = p;
+        continue;
+      }
+      release(&p->lock);
+    }
+    p = selected;
+    if(p != 0){
+      if(p->state == RUNNABLE){
         p->state = RUNNING;
         c->proc = p;
         w_satp(MAKE_SATP(p->kpagetable));
@@ -578,15 +736,35 @@ scheduler(void)
         swtch(&c->context, &p->context);
         w_satp(MAKE_SATP(kernel_pagetable));
         sfence_vma();
-        // Process is done running for now.
-        // It should have changed its p->state before coming back.
         c->proc = 0;
-
         found = 1;
       }
       release(&p->lock);
     }
-    if(found == 0) {
+#else
+    for(p = proc; p < &proc[NPROC]; p++){
+      acquire(&p->lock);
+      if(p->state == RUNNABLE){
+#ifdef SCHEDULER_RR
+        if(p->timeslice < 1)
+          p->timeslice = 1;
+        p->slice_remaining = p->timeslice;
+#endif
+        p->state = RUNNING;
+        c->proc = p;
+        w_satp(MAKE_SATP(p->kpagetable));
+        sfence_vma();
+        swtch(&c->context, &p->context);
+        w_satp(MAKE_SATP(kernel_pagetable));
+        sfence_vma();
+        c->proc = 0;
+        found = 1;
+      }
+      release(&p->lock);
+    }
+#endif
+
+    if(found == 0){
       intr_on();
       asm volatile("wfi");
     }
@@ -627,6 +805,9 @@ yield(void)
   struct proc *p = myproc();
   acquire(&p->lock);
   p->state = RUNNABLE;
+#ifdef SCHEDULER_MLFQ
+  p->ticks_used = 0;
+#endif
   sched();
   release(&p->lock);
 }
@@ -669,6 +850,9 @@ sleep(void *chan, struct spinlock *lk)
   // Go to sleep.
   p->chan = chan;
   p->state = SLEEPING;
+#ifdef SCHEDULER_MLFQ
+  p->ticks_used = 0;
+#endif
 
   sched();
 

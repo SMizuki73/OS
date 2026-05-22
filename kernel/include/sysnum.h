@@ -5,6 +5,7 @@
 #define SYS_getcwd       17
 #define SYS_dup          23
 #define SYS_dup3         24
+#define SYS_dup2        33
 #define SYS_mkdirat      34
 #define SYS_unlinkat     35
 #define SYS_umount2      39
@@ -35,6 +36,9 @@
 #define SYS_mmap         222
 #define SYS_wait4        260
 
+#define SYS_set_timeslice 400
+#define SYS_set_priority  401
+#define SYS_get_priority  402
 // Private xv6-k210 syscall numbers. Keep these away from Linux numbers.
 #define SYS_fork         501
 #define SYS_wait         502

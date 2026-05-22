@@ -88,6 +88,32 @@ ifeq ($(platform), qemu)
 CFLAGS += -D QEMU
 endif
 
+
+TEST=xv6-user/testcases
+TEST_PROGRAM =
+ENABLE_JUDGER =
+
+ifeq ($(ENABLE_JUDGER), 1)
+  CFLAGS += -DENABLE_JUDGER
+endif
+
+SCHEDULER_TYPE =
+ifneq ($(SCHEDULER_TYPE),)
+  CFLAGS += -DSCHEDULER_TYPE
+endif
+ifeq ($(SCHEDULER_TYPE), RR)
+  TEST_PROGRAM = test_proc_rr
+  CFLAGS += -DSCHEDULER_RR
+else ifeq ($(SCHEDULER_TYPE), PRIORITY)
+  TEST_PROGRAM = test_proc_priority
+  CFLAGS += -DSCHEDULER_PRIORITY
+else ifeq ($(SCHEDULER_TYPE), MLFQ)
+  TEST_PROGRAM = test_proc_mlfq
+  CFLAGS += -DSCHEDULER_MLFQ
+endif
+TEST_PROGRAM := $(strip $(TEST_PROGRAM))
+CFLAGS += -DTEST_PROGRAM=\"$(TEST_PROGRAM)\"
+
 LDFLAGS = -z max-page-size=4096
 
 ifeq ($(platform), k210)
@@ -226,6 +252,18 @@ UPROGS=\
 	# $U/_grind\
 	# $U/_zombie\
 
+
+# Part4 scheduler test programs
+TESTCASES := $(TEST)/_judger
+ifneq ($(TEST_PROGRAM),)
+  TESTCASES += $(TEST)/_$(TEST_PROGRAM)
+endif
+
+$(TEST)/_%: $(TEST)/%.c $(ULIB)
+	$(CC) $(CFLAGS) -c -o $(TEST)/$*.o $(TEST)/$*.c
+	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $(TEST)/$*.o $(ULIB)
+	$(OBJDUMP) -S $@ > $(TEST)/$*.asm
+
 userprogs: $(UPROGS)
 
 dst=/mnt
@@ -233,7 +271,7 @@ dst=/mnt
 # @sudo cp $U/_init $(dst)/init
 # @sudo cp $U/_sh $(dst)/sh
 # Make fs image
-fs: $(UPROGS)
+fs: $(UPROGS) $(TESTCASES)
 	@if [ ! -f "fs.img" ]; then \
 		echo "making fs image..."; \
 		dd if=/dev/zero of=fs.img bs=512k count=512; \
@@ -244,6 +282,8 @@ fs: $(UPROGS)
 	@for file in $$( ls $U/_* ); do \
 		cp $$file $(dst)/$${file#$U/_};\
 		cp $$file $(dst)/bin/$${file#$U/_}; done
+	@for file in $$( ls $(TEST)/_* ); do \
+		cp $$file $(dst)/$${file#$(TEST)/_}; done
 	@cp -r riscv64/* $(dst)
 	@umount $(dst)
 
@@ -264,12 +304,22 @@ clean:
 	$K/kernel \
 	.gdbinit \
 	$U/usys.S \
-	$(UPROGS)
+	$(UPROGS) \
+	$(TESTCASES)
 
 local:
-	@make build platform=qemu
-	@make fs
+	@$(MAKE) clean
+	@$(MAKE) dump
+	@$(MAKE) build platform=qemu
+	@$(MAKE) fs
 	@$(QEMU) $(QEMUOPTS)
+
+run_test:
+	@$(MAKE) clean
+	@$(MAKE) dump ENABLE_JUDGER=1
+	@$(MAKE) build ENABLE_JUDGER=1
+	@$(MAKE) fs ENABLE_JUDGER=1
+	@$(MAKE) run ENABLE_JUDGER=1
 
 all:
 	@$(MAKE) clean

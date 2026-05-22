@@ -10,6 +10,22 @@
 #include "trap.h"
 #include "vm.h"
 
+#ifdef SCHEDULER_RR
+#define DEFAULT_TIMESLICE 1
+#endif
+#if defined(SCHEDULER_PRIORITY) || defined(SCHEDULER_MLFQ)
+#define DEFAULT_PRIORITY 5
+#endif
+#ifdef SCHEDULER_MLFQ
+#define MLFQ_MIN_PRIORITY_LEVEL 1
+#define MLFQ_MAX_PRIORITY_LEVEL 20
+#define MLFQ_EVAL_TICKS 5
+#define MLFQ_CPU_DOM_RATIO 2
+#define MLFQ_SLEEP_DOM_RATIO 2
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#endif
+
 // Saved registers for kernel context switches.
 struct context {
   uint64 ra;
@@ -65,6 +81,23 @@ struct proc {
   struct dirent *cwd;          // Current directory
   char name[16];               // Process name (debugging)
   int tmask;                    // trace mask
+
+#ifdef SCHEDULER_RR
+  int timeslice;
+  int slice_remaining;
+#endif
+#ifdef SCHEDULER_PRIORITY
+  int priority;
+#endif
+#ifdef SCHEDULER_MLFQ
+  int priority;
+  int ticks_used;
+  int eval_ticks;
+  int cpu_ticks;
+  int sleep_ticks;
+  int base_priority;
+#endif
+
   struct vma vmas[NVMA];
 };
 
@@ -93,5 +126,14 @@ int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
 uint64          procnum(void);
 void            test_proc_init(int);
+
+#ifdef SCHEDULER_RR
+void            rr_on_timer_tick(void);
+#endif
+#ifdef SCHEDULER_MLFQ
+int             mlfq_clamp_priority(int priority);
+void            mlfq_on_timer_tick(void);
+void            mlfq_account_sleep(struct proc *p, int sleep_ticks);
+#endif
 
 #endif
