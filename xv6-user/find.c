@@ -55,3 +55,14 @@ find(char *path, char *target)
     }
     close(fd);
 }
+
+int
+  main(int argc, char *argv[])
+  {
+      if (argc != 3) {
+          fprintf(2, "usage: find path target\n");
+          exit(1);
+      }
+      find(argv[1], argv[2]);
+      exit(0);
+  }
