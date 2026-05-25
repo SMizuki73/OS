@@ -55,28 +55,29 @@ main(void)
   5a:	b2250513          	addi	a0,a0,-1246 # b78 <malloc+0x13e>
   5e:	00001097          	auipc	ra,0x1
   62:	924080e7          	jalr	-1756(ra) # 982 <printf>
+#ifdef SCHEDULER_RR
+  printf("Round Robin");
   order = "1";
 #elif defined(SCHEDULER_PRIORITY)
   printf("Priority");
-  order = "2";
-#elif defined(SCHEDULER_MLFQ)
-  printf("MLFQ");
   66:	00001517          	auipc	a0,0x1
   6a:	b2a50513          	addi	a0,a0,-1238 # b90 <malloc+0x156>
   6e:	00001097          	auipc	ra,0x1
   72:	914080e7          	jalr	-1772(ra) # 982 <printf>
-  order = "3";
+  order = "2";
   76:	00001497          	auipc	s1,0x1
-  7a:	13248493          	addi	s1,s1,306 # 11a8 <order>
+  7a:	13a48493          	addi	s1,s1,314 # 11b0 <order>
   7e:	00001797          	auipc	a5,0x1
-  82:	b1a78793          	addi	a5,a5,-1254 # b98 <malloc+0x15e>
+  82:	b2278793          	addi	a5,a5,-1246 # ba0 <malloc+0x166>
   86:	e09c                	sd	a5,0(s1)
+  printf("MLFQ");
+  order = "3";
 #else
   printf("Unknown");
 #endif
   printf("\n\n");
   88:	00001517          	auipc	a0,0x1
-  8c:	b1850513          	addi	a0,a0,-1256 # ba0 <malloc+0x166>
+  8c:	b2050513          	addi	a0,a0,-1248 # ba8 <malloc+0x16e>
   90:	00001097          	auipc	ra,0x1
   94:	8f2080e7          	jalr	-1806(ra) # 982 <printf>
   if(order[0] == '0')
@@ -90,7 +91,7 @@ main(void)
   a6:	00001597          	auipc	a1,0x1
   aa:	a9a58593          	addi	a1,a1,-1382 # b40 <malloc+0x106>
   ae:	00001517          	auipc	a0,0x1
-  b2:	afa50513          	addi	a0,a0,-1286 # ba8 <malloc+0x16e>
+  b2:	b0250513          	addi	a0,a0,-1278 # bb0 <malloc+0x176>
   b6:	00001097          	auipc	ra,0x1
   ba:	8cc080e7          	jalr	-1844(ra) # 982 <printf>
   int pipefd[2];
@@ -131,7 +132,7 @@ main(void)
   ee:	06400993          	li	s3,100
   f2:	06400b13          	li	s6,100
   f6:	00001917          	auipc	s2,0x1
-  fa:	11a90913          	addi	s2,s2,282 # 1210 <test_outputs>
+  fa:	12290913          	addi	s2,s2,290 # 1218 <test_outputs>
   while(total < MAX_OUTPUT_SIZE - 1 &&
   fe:	3fe00a93          	li	s5,1022
  102:	a865                	j	1ba <main+0x1ba>
@@ -141,7 +142,7 @@ main(void)
  10a:	47a080e7          	jalr	1146(ra) # 580 <exit>
     printf("init: pipe failed\n");
  10e:	00001517          	auipc	a0,0x1
- 112:	ab250513          	addi	a0,a0,-1358 # bc0 <malloc+0x186>
+ 112:	aba50513          	addi	a0,a0,-1350 # bc8 <malloc+0x18e>
  116:	00001097          	auipc	ra,0x1
  11a:	86c080e7          	jalr	-1940(ra) # 982 <printf>
     exit(1);
@@ -150,7 +151,7 @@ main(void)
  124:	460080e7          	jalr	1120(ra) # 580 <exit>
     printf("init: fork failed\n");
  128:	00001517          	auipc	a0,0x1
- 12c:	ab050513          	addi	a0,a0,-1360 # bd8 <malloc+0x19e>
+ 12c:	ab850513          	addi	a0,a0,-1352 # be0 <malloc+0x1a6>
  130:	00001097          	auipc	ra,0x1
  134:	852080e7          	jalr	-1966(ra) # 982 <printf>
     exit(1);
@@ -180,7 +181,7 @@ main(void)
  17c:	00001597          	auipc	a1,0x1
  180:	9c458593          	addi	a1,a1,-1596 # b40 <malloc+0x106>
  184:	00001517          	auipc	a0,0x1
- 188:	a6c50513          	addi	a0,a0,-1428 # bf0 <malloc+0x1b6>
+ 188:	a7450513          	addi	a0,a0,-1420 # bf8 <malloc+0x1be>
  18c:	00000097          	auipc	ra,0x0
  190:	7f6080e7          	jalr	2038(ra) # 982 <printf>
     exit(1);
@@ -208,13 +209,13 @@ main(void)
   }
   test_outputs[total] = '\0';
  1ca:	00001617          	auipc	a2,0x1
- 1ce:	04660613          	addi	a2,a2,70 # 1210 <test_outputs>
+ 1ce:	04e60613          	addi	a2,a2,78 # 1218 <test_outputs>
  1d2:	009607b3          	add	a5,a2,s1
  1d6:	00078023          	sb	zero,0(a5)
   printf("testing output size:%d, contents:\n%s", total, test_outputs);
  1da:	85a6                	mv	a1,s1
  1dc:	00001517          	auipc	a0,0x1
- 1e0:	a2c50513          	addi	a0,a0,-1492 # c08 <malloc+0x1ce>
+ 1e0:	a3450513          	addi	a0,a0,-1484 # c10 <malloc+0x1d6>
  1e4:	00000097          	auipc	ra,0x0
  1e8:	79e080e7          	jalr	1950(ra) # 982 <printf>
   close(pipefd[0]);
@@ -232,18 +233,18 @@ main(void)
 
   printf("init: test execution completed, starting judger\n");
  208:	00001517          	auipc	a0,0x1
- 20c:	a4850513          	addi	a0,a0,-1464 # c50 <malloc+0x216>
+ 20c:	a5050513          	addi	a0,a0,-1456 # c58 <malloc+0x21e>
  210:	00000097          	auipc	ra,0x0
  214:	772080e7          	jalr	1906(ra) # 982 <printf>
   char *judger_argv[] = { "judger", order, test_outputs, 0 };
  218:	00001797          	auipc	a5,0x1
- 21c:	a7078793          	addi	a5,a5,-1424 # c88 <malloc+0x24e>
+ 21c:	a7878793          	addi	a5,a5,-1416 # c90 <malloc+0x256>
  220:	f8f43023          	sd	a5,-128(s0)
  224:	00001797          	auipc	a5,0x1
- 228:	f847b783          	ld	a5,-124(a5) # 11a8 <order>
+ 228:	f8c7b783          	ld	a5,-116(a5) # 11b0 <order>
  22c:	f8f43423          	sd	a5,-120(s0)
  230:	00001797          	auipc	a5,0x1
- 234:	fe078793          	addi	a5,a5,-32 # 1210 <test_outputs>
+ 234:	fe878793          	addi	a5,a5,-24 # 1218 <test_outputs>
  238:	f8f43823          	sd	a5,-112(s0)
  23c:	f8043c23          	sd	zero,-104(s0)
   pid = fork();
@@ -261,7 +262,7 @@ main(void)
  252:	33c080e7          	jalr	828(ra) # 58a <wait>
   printf("init: judger completed\n");
  256:	00001517          	auipc	a0,0x1
- 25a:	a5250513          	addi	a0,a0,-1454 # ca8 <malloc+0x26e>
+ 25a:	a5a50513          	addi	a0,a0,-1446 # cb0 <malloc+0x276>
  25e:	00000097          	auipc	ra,0x0
  262:	724080e7          	jalr	1828(ra) # 982 <printf>
 
@@ -284,19 +285,19 @@ main(void)
     printf("init: process pid=%d exited\n", wpid);
  284:	85aa                	mv	a1,a0
  286:	00001517          	auipc	a0,0x1
- 28a:	9aa50513          	addi	a0,a0,-1622 # c30 <malloc+0x1f6>
+ 28a:	9b250513          	addi	a0,a0,-1614 # c38 <malloc+0x1fe>
  28e:	00000097          	auipc	ra,0x0
  292:	6f4080e7          	jalr	1780(ra) # 982 <printf>
  296:	bf8d                	j	208 <main+0x208>
     exec("judger", judger_argv);
  298:	f8040593          	addi	a1,s0,-128
  29c:	00001517          	auipc	a0,0x1
- 2a0:	9ec50513          	addi	a0,a0,-1556 # c88 <malloc+0x24e>
+ 2a0:	9f450513          	addi	a0,a0,-1548 # c90 <malloc+0x256>
  2a4:	00000097          	auipc	ra,0x0
  2a8:	322080e7          	jalr	802(ra) # 5c6 <exec>
     printf("exec judger failed\n");
  2ac:	00001517          	auipc	a0,0x1
- 2b0:	9e450513          	addi	a0,a0,-1564 # c90 <malloc+0x256>
+ 2b0:	9ec50513          	addi	a0,a0,-1556 # c98 <malloc+0x25e>
  2b4:	00000097          	auipc	ra,0x0
  2b8:	6ce080e7          	jalr	1742(ra) # 982 <printf>
     exit(1);
@@ -1172,7 +1173,7 @@ printint(int fd, int xx, int base, int sgn)
     buf[i++] = digits[x % base];
  6fe:	2601                	sext.w	a2,a2
  700:	00000517          	auipc	a0,0x0
- 704:	68050513          	addi	a0,a0,1664 # d80 <digits>
+ 704:	68850513          	addi	a0,a0,1672 # d88 <digits>
  708:	883a                	mv	a6,a4
  70a:	2705                	addiw	a4,a4,1
  70c:	02c5f7bb          	remuw	a5,a1,a2
@@ -1297,7 +1298,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  7f8:	12eb6163          	bltu	s6,a4,91a <vprintf+0x192>
  7fc:	00271793          	slli	a5,a4,0x2
  800:	00000717          	auipc	a4,0x0
- 804:	52870713          	addi	a4,a4,1320 # d28 <malloc+0x2ee>
+ 804:	53070713          	addi	a4,a4,1328 # d30 <malloc+0x2f6>
  808:	97ba                	add	a5,a5,a4
  80a:	439c                	lw	a5,0(a5)
  80c:	97ba                	add	a5,a5,a4
@@ -1360,7 +1361,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  88a:	4941                	li	s2,16
     putc(fd, digits[x >> (sizeof(uint64) * 8 - 4)]);
  88c:	00000b97          	auipc	s7,0x0
- 890:	4f4b8b93          	addi	s7,s7,1268 # d80 <digits>
+ 890:	4fcb8b93          	addi	s7,s7,1276 # d88 <digits>
  894:	03c9d793          	srli	a5,s3,0x3c
  898:	97de                	add	a5,a5,s7
  89a:	0007c583          	lbu	a1,0(a5)
@@ -1401,7 +1402,7 @@ vprintf(int fd, const char *fmt, va_list ap)
  8e0:	b5ed                	j	7ca <vprintf+0x42>
           s = "(null)";
  8e2:	00000917          	auipc	s2,0x0
- 8e6:	43e90913          	addi	s2,s2,1086 # d20 <malloc+0x2e6>
+ 8e6:	44690913          	addi	s2,s2,1094 # d28 <malloc+0x2ee>
         while(*s != 0){
  8ea:	02800593          	li	a1,40
  8ee:	bff1                	j	8ca <vprintf+0x142>
@@ -1533,7 +1534,7 @@ free(void *ap)
  9be:	ff050693          	addi	a3,a0,-16
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
  9c2:	00001797          	auipc	a5,0x1
- 9c6:	c4e7b783          	ld	a5,-946(a5) # 1610 <freep>
+ 9c6:	c567b783          	ld	a5,-938(a5) # 1618 <freep>
  9ca:	a02d                	j	9f4 <free+0x3c>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
       break;
@@ -1589,7 +1590,7 @@ free(void *ap)
     p->s.ptr = bp;
   freep = p;
  a2c:	00001717          	auipc	a4,0x1
- a30:	bef73223          	sd	a5,-1052(a4) # 1610 <freep>
+ a30:	bef73623          	sd	a5,-1044(a4) # 1618 <freep>
 }
  a34:	6422                	ld	s0,8(sp)
  a36:	0141                	addi	sp,sp,16
@@ -1620,7 +1621,7 @@ malloc(uint nbytes)
  a54:	0485                	addi	s1,s1,1
   if((prevp = freep) == 0){
  a56:	00001517          	auipc	a0,0x1
- a5a:	bba53503          	ld	a0,-1094(a0) # 1610 <freep>
+ a5a:	bc253503          	ld	a0,-1086(a0) # 1618 <freep>
  a5e:	c915                	beqz	a0,a92 <malloc+0x58>
     base.s.ptr = freep = prevp = &base;
     base.s.size = 0;
@@ -1650,7 +1651,7 @@ malloc(uint nbytes)
     }
     if(p == freep)
  a86:	00001917          	auipc	s2,0x1
- a8a:	b8a90913          	addi	s2,s2,-1142 # 1610 <freep>
+ a8a:	b9290913          	addi	s2,s2,-1134 # 1618 <freep>
   if(p == (char*)-1)
  a8e:	5afd                	li	s5,-1
  a90:	a099                	j	ad6 <malloc+0x9c>
@@ -1660,9 +1661,9 @@ malloc(uint nbytes)
  a98:	e05a                	sd	s6,0(sp)
     base.s.ptr = freep = prevp = &base;
  a9a:	00001717          	auipc	a4,0x1
- a9e:	b7670713          	addi	a4,a4,-1162 # 1610 <freep>
+ a9e:	b7e70713          	addi	a4,a4,-1154 # 1618 <freep>
  aa2:	00001797          	auipc	a5,0x1
- aa6:	b7678793          	addi	a5,a5,-1162 # 1618 <base>
+ aa6:	b7e78793          	addi	a5,a5,-1154 # 1620 <base>
  aaa:	e31c                	sd	a5,0(a4)
  aac:	e71c                	sd	a5,8(a4)
     base.s.size = 0;
@@ -1722,7 +1723,7 @@ malloc(uint nbytes)
  b16:	0137a423          	sw	s3,8(a5)
       freep = prevp;
  b1a:	00001717          	auipc	a4,0x1
- b1e:	aea73b23          	sd	a0,-1290(a4) # 1610 <freep>
+ b1e:	aea73f23          	sd	a0,-1282(a4) # 1618 <freep>
       return (void*)(p + 1);
  b22:	01078513          	addi	a0,a5,16
   }
