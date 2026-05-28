@@ -120,6 +120,9 @@ extern uint64 sys_sysinfo(void);
 extern uint64 sys_rename(void);
 extern uint64 sys_shutdown(void);
 extern uint64 sys_dup2(void);
+extern uint64 sys_set_timeslice(void);
+extern uint64 sys_set_priority(void);
+extern uint64 sys_get_priority(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -181,6 +184,10 @@ static char *sysnames[] = {
   [SYS_rename]      "rename",
   [SYS_shutdown]    "shutdown",
   [SYS_dup2]        "dup2",
+  [SYS_set_timeslice] sys_set_timeslice,
+  [SYS_set_priority]  sys_set_priority,
+  [SYS_get_priority]  sys_get_priority,
+    
 };
 
 void

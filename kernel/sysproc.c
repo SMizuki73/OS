@@ -154,3 +154,23 @@ sys_trace(void)
   myproc()->tmask = mask;
   return 0;
 }
+
+uint64 sys_set_timeslice(void) {
+  int ts;
+  if(argint(0, &ts) < 0 || ts < 0) return -1;
+  myproc()->timeslice = ts;
+  return 0;
+}
+
+uint64 sys_set_priority(void) {
+  int pri;
+  if(argint(0, &pri) < 0) return -1;
+  struct proc *p = myproc();
+  p->priority = pri;
+  p->now_priority = pri;   // MLFQ 初始值
+  return 0;
+}
+
+uint64 sys_get_priority(void) {
+  return myproc()->now_priority;
+}

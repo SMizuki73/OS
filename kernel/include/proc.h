@@ -64,6 +64,12 @@ struct proc {
   struct dirent *cwd;          // Current directory
   char name[16];               // Process name (debugging)
   int tmask;                    // trace mask
+  int timeslice;   // RR 时间片长度
+  int ticks;       // RR 当前已运行滴答
+  int priority;    // 初始优先级（数值小优先级高）
+  int now_priority;// 动态优先级（MLFQ用）
+  int io_ticks;    // MLFQ I/O计数
+  int cpu_ticks;   // MLFQ CPU计数
 };
 
 void            reg_info(void);

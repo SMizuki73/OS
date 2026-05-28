@@ -164,6 +164,13 @@ found:
   p->context.ra = (uint64)forkret;
   p->context.sp = p->kstack + PGSIZE;
 
+  p->timeslice = 0;
+  p->ticks = 0;
+  p->priority = 0;
+  p->now_priority = 0;
+  p->io_ticks = 0;
+  p->cpu_ticks = 0;
+
   return p;
 }
 
@@ -191,6 +198,12 @@ freeproc(struct proc *p)
   p->killed = 0;
   p->xstate = 0;
   p->state = UNUSED;
+  p->timeslice = 0;
+  p->ticks = 0;
+  p->priority = 0;
+  p->now_priority = 0;
+  p->io_ticks = 0;
+  p->cpu_ticks = 0;
 }
 
 // Create a user page table for a given process,
@@ -355,6 +368,12 @@ fork(void)
 
   np->parent = p;
 
+  np->timeslice = p->timeslice;
+  np->ticks = 0;
+  np->priority = p->priority;
+  np->now_priority = p->now_priority;
+  np->io_ticks = 0;
+  np->cpu_ticks = 0;
   // copy tracing mask from parent.
   np->tmask = p->tmask;
 
