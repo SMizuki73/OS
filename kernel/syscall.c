@@ -120,6 +120,9 @@ extern uint64 sys_sysinfo(void);
 extern uint64 sys_rename(void);
 extern uint64 sys_shutdown(void);
 extern uint64 sys_dup2(void);
+extern uint64 sys_set_timeslice(void);
+extern uint64 sys_set_priority(void);
+extern uint64 sys_get_priority(void);
 
 static uint64 (*syscalls[])(void) = {
   [SYS_fork]        sys_fork,
@@ -150,6 +153,9 @@ static uint64 (*syscalls[])(void) = {
   [SYS_rename]      sys_rename,
   [SYS_shutdown]    sys_shutdown,
   [SYS_dup2]        sys_dup2,
+  [SYS_set_timeslice] sys_set_timeslice,
+  [SYS_set_priority]  sys_set_priority,
+  [SYS_get_priority]  sys_get_priority,
 };
 
 static char *sysnames[] = {
@@ -236,4 +242,24 @@ sys_sysinfo(void)
 uint64 sys_shutdown(void) {
   sbi_shutdown();
   return 0;
+}
+
+uint64 sys_set_timeslice(void) {
+  int ts;
+  if(argint(0, &ts) < 0 || ts < 0) return -1;
+  myproc()->timeslice = ts;
+  return 0;
+}
+
+uint64 sys_set_priority(void) {
+  int pri;
+  if(argint(0, &pri) < 0) return -1;
+  struct proc *p = myproc();
+  p->priority = pri;
+  p->now_priority = pri;   // MLFQ 初始值
+  return 0;
+}
+
+uint64 sys_get_priority(void) {
+  return myproc()->now_priority;
 }
