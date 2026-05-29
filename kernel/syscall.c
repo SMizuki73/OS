@@ -153,6 +153,8 @@ static uint64 (*syscalls[])(void) = {
   [SYS_rename]      sys_rename,
   [SYS_shutdown]    sys_shutdown,
   [SYS_dup2]        sys_dup2,
+  [SYS_set_priority] sys_set_priority,
+  [SYS_get_priority] sys_get_priority,
 };
 
 static char *sysnames[] = {
