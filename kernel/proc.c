@@ -1,4 +1,3 @@
-
 #include "include/types.h"
 #include "include/param.h"
 #include "include/memlayout.h"
@@ -45,6 +44,19 @@ void reg_info(void) {
   printf("tp: %p\n", r_tp());
   printf("ra: %p\n", r_ra());
   printf("}\n");
+}
+
+// MLFQ priority evaluation
+static void mlfq_evaluate(struct proc *p) {
+  int total = p->cpu_ticks + p->io_ticks;
+  if(total < 30) return;
+  int cpu_percent = (p->cpu_ticks * 100) / total;
+  if(cpu_percent >= 70 && p->now_priority < 100)
+    p->now_priority++;
+  else if(cpu_percent <= 30 && p->now_priority > 1)
+    p->now_priority--;
+  p->cpu_ticks = 0;
+  p->io_ticks = 0;
 }
 
 // initialize the proc table at boot time.
@@ -562,30 +574,31 @@ scheduler(void)
     // Avoid deadlock by ensuring that devices can interrupt.
     intr_on();
     
-    int found = 0;
+    struct proc *best = 0;
+    int best_pri = 1000000;
     for(p = proc; p < &proc[NPROC]; p++) {
       acquire(&p->lock);
-      if(p->state == RUNNABLE) {
-        // Switch to chosen process.  It is the process's job
-        // to release its lock and then reacquire it
-        // before jumping back to us.
-        // printf("[scheduler]found runnable proc with pid: %d\n", p->pid);
-        p->state = RUNNING;
-        c->proc = p;
-        w_satp(MAKE_SATP(p->kpagetable));
-        sfence_vma();
-        swtch(&c->context, &p->context);
-        w_satp(MAKE_SATP(kernel_pagetable));
-        sfence_vma();
-        // Process is done running for now.
-        // It should have changed its p->state before coming back.
-        c->proc = 0;
-
-        found = 1;
+      if(p->state == RUNNABLE && p->now_priority < best_pri) {
+        best_pri = p->now_priority;
+        best = p;
       }
       release(&p->lock);
     }
-    if(found == 0) {
+    
+    if(best) {
+      acquire(&best->lock);
+      if(best->state == RUNNABLE) {
+        best->state = RUNNING;
+        c->proc = best;
+        w_satp(MAKE_SATP(best->kpagetable));
+        sfence_vma();
+        swtch(&c->context, &best->context);
+        w_satp(MAKE_SATP(kernel_pagetable));
+        sfence_vma();
+        c->proc = 0;
+      }
+      release(&best->lock);
+    } else {
       intr_on();
       asm volatile("wfi");
     }
@@ -625,6 +638,8 @@ yield(void)
 {
   struct proc *p = myproc();
   acquire(&p->lock);
+  p->cpu_ticks++;
+  mlfq_evaluate(p);
   p->state = RUNNABLE;
   sched();
   release(&p->lock);
@@ -671,6 +686,9 @@ sleep(void *chan, struct spinlock *lk)
     acquire(&p->lock);  //DOC: sleeplock1
     release(lk);
   }
+
+  p->io_ticks++;
+  mlfq_evaluate(p);
 
   // Go to sleep.
   p->chan = chan;
@@ -815,4 +833,3 @@ procnum(void)
 
   return num;
 }
-
