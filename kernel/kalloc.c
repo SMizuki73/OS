@@ -11,6 +11,7 @@
 #include "include/kalloc.h"
 #include "include/string.h"
 #include "include/printf.h"
+#include "include/memlayout.h"
 
 void freerange(void *pa_start, void *pa_end);
 
@@ -20,12 +21,18 @@ struct run {
   struct run *next;
 };
 
+static int refcount[PHYSTOP / PGSIZE];
+static struct spinlock ref_lock;
+
+
 struct {
   struct spinlock lock;
   struct run *freelist;
   uint64 npage;
   uint64 total_pages;
 } kmem;
+
+void ref_init(void);
 
 void
 kinit()
@@ -35,6 +42,7 @@ kinit()
   kmem.npage = 0;
   uint64 start = (uint64)PGROUNDUP((uint64)kernel_end);
   kmem.total_pages = (PHYSTOP - start) / PGSIZE;
+  ref_init();   
   freerange(kernel_end, (void*)PHYSTOP);
   #ifdef DEBUG
   printf("kernel_end: %p, phystop: %p\n", kernel_end, (void*)PHYSTOP);
@@ -91,8 +99,14 @@ kalloc(void)
   }
   release(&kmem.lock);
 
-  if(r)
-    memset((char*)r, 5, PGSIZE); // fill with junk
+  if(r) {
+    memset((char*)r, 5, PGSIZE);
+    // 设置引用计数为 1
+    int idx = (uint64)r / PGSIZE;
+    acquire(&ref_lock);
+    refcount[idx] = 1;
+    release(&ref_lock);
+  }
   return (void*)r;
 }
 
@@ -110,4 +124,55 @@ get_pgcnt(void)
   cnt = kmem.total_pages - kmem.npage;
   release(&kmem.lock);
   return cnt;
+}
+
+
+
+void
+ref_init(void)
+{
+  initlock(&ref_lock, "refcount");
+  // 初始化所有引用计数为0
+  for (int i = 0; i < PHYSTOP / PGSIZE; i++)
+    refcount[i] = 0;
+}
+
+// 增加物理页的引用计数
+void
+incref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  acquire(&ref_lock);
+  refcount[idx]++;
+  release(&ref_lock);
+}
+
+// 减少物理页的引用计数，若变为0则真正释放页面
+void
+decref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  acquire(&ref_lock);
+  if (refcount[idx] > 0) {
+    refcount[idx]--;
+    if (refcount[idx] == 0) {
+      // 引用计数为0，释放物理页
+      release(&ref_lock);
+      kfree((void*)pa);
+      return;
+    }
+  }
+  release(&ref_lock);
+}
+
+// 获取物理页的引用计数
+int
+getref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  int r;
+  acquire(&ref_lock);
+  r = refcount[idx];
+  release(&ref_lock);
+  return r;
 }

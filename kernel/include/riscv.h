@@ -1,5 +1,6 @@
 #ifndef __RISCV_H
 #define __RISCV_H
+#define PTE_COW (1L << 8)
 
 // which hart (core) is this?
 static inline uint64

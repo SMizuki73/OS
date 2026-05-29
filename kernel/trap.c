@@ -23,6 +23,8 @@ extern void kernelvec();
 
 int devintr();
 int lazy_alloc_handler(uint64 va);
+int cow_handler(uint64 va);
+pte_t* walk(pagetable_t, uint64, int);
 
 // void
 // trapinit(void)
@@ -85,18 +87,19 @@ usertrap(void)
     // ok
   }
   else if (r_scause() == 13 || r_scause() == 15) {
-    // Page Fault (load or store)
-    uint64 va = r_stval();
-    // 检查地址是否在进程的合法堆区域内（小于 sz）
-    if (PGROUNDDOWN(va) < p->sz) {
-      if (lazy_alloc_handler(va) != 0) {
-        // 分配失败，杀死进程
-        p->killed = 1;
+      uint64 va = r_stval();
+      pte_t *pte = walk(p->pagetable, va, 0);
+      if (pte != 0 && (*pte & PTE_V) && (*pte & PTE_COW)) {
+          // COW page fault
+          if (cow_handler(va) != 0)
+              p->killed = 1;
+      } else if (PGROUNDDOWN(va) < p->sz) {
+          // lazy allocation
+          if (lazy_alloc_handler(va) != 0)
+              p->killed = 1;
+      } else {
+          p->killed = 1;
       }
-    } else {
-      // 非法地址访问
-      p->killed = 1;
-    }
   }
   else {
     printf("\nusertrap(): unexpected scause %p pid=%d %s\n", r_scause(), p->pid, p->name);
@@ -304,5 +307,43 @@ lazy_alloc_handler(uint64 va)
     return -1;
   }
   
+  return 0;
+}
+
+int cow_handler(uint64 va) {
+  struct proc *p = myproc();
+  pte_t *pte;
+  uint64 pa, new_pa;
+  uint flags;
+
+  va = PGROUNDDOWN(va);
+  if(va >= p->sz) return -1;
+
+  pte = walk(p->pagetable, va, 0);
+  if(pte == 0 || (*pte & PTE_V) == 0) return -1;
+  if((*pte & PTE_COW) == 0) return -1;
+
+  pa = PTE2PA(*pte);
+  
+  // 如果引用计数为 1，则直接修改当前页表项（无需复制）
+  if(getref(pa) == 1) {
+    flags = PTE_FLAGS(*pte);
+    flags = (flags & ~PTE_COW) | PTE_W;
+    *pte = (pa | flags);
+    sfence_vma();
+    return 0;
+  }
+  
+  // 否则分配新页并复制
+  new_pa = (uint64)kalloc();
+  if(new_pa == 0) return -1;
+  memmove((void*)new_pa, (void*)pa, PGSIZE);
+  // 新页的引用计数已在 kalloc 中设为 1（无需额外 incref）
+  flags = PTE_FLAGS(*pte);
+  flags = (flags & ~PTE_COW) | PTE_W;
+  *pte = (new_pa | flags);
+  sfence_vma();
+  // 减少旧页引用计数（可能释放）
+  decref(pa);
   return 0;
 }
