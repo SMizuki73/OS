@@ -226,17 +226,12 @@ vmunmap(pagetable_t pagetable, uint64 va, uint64 npages, int do_free)
 {
   uint64 a;
   pte_t *pte;
-
-  if((va % PGSIZE) != 0)
-    panic("vmunmap: not aligned");
-
+  
   for(a = va; a < va + npages*PGSIZE; a += PGSIZE){
     if((pte = walk(pagetable, a, 0)) == 0)
-      panic("vmunmap: walk");
+      continue;  // 没有页表项，跳过
     if((*pte & PTE_V) == 0)
-      panic("vmunmap: not mapped");
-    if(PTE_FLAGS(*pte) == PTE_V)
-      panic("vmunmap: not a leaf");
+      continue;  // 页表项无效，跳过
     if(do_free){
       uint64 pa = PTE2PA(*pte);
       kfree((void*)pa);

@@ -24,6 +24,7 @@ struct {
   struct spinlock lock;
   struct run *freelist;
   uint64 npage;
+  uint64 total_pages;
 } kmem;
 
 void
@@ -32,6 +33,8 @@ kinit()
   initlock(&kmem.lock, "kmem");
   kmem.freelist = 0;
   kmem.npage = 0;
+  uint64 start = (uint64)PGROUNDUP((uint64)kernel_end);
+  kmem.total_pages = (PHYSTOP - start) / PGSIZE;
   freerange(kernel_end, (void*)PHYSTOP);
   #ifdef DEBUG
   printf("kernel_end: %p, phystop: %p\n", kernel_end, (void*)PHYSTOP);
@@ -97,4 +100,14 @@ uint64
 freemem_amount(void)
 {
   return kmem.npage << PGSHIFT;
+}
+
+uint64
+get_pgcnt(void)
+{
+  uint64 cnt;
+  acquire(&kmem.lock);
+  cnt = kmem.total_pages - kmem.npage;
+  release(&kmem.lock);
+  return cnt;
 }

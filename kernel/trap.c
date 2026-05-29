@@ -12,6 +12,9 @@
 #include "include/console.h"
 #include "include/timer.h"
 #include "include/disk.h"
+#include "include/kalloc.h"
+#include "include/vm.h"
+#include "include/string.h"
 
 extern char trampoline[], uservec[], userret[];
 
@@ -19,6 +22,7 @@ extern char trampoline[], uservec[], userret[];
 extern void kernelvec();
 
 int devintr();
+int lazy_alloc_handler(uint64 va);
 
 // void
 // trapinit(void)
@@ -79,7 +83,21 @@ usertrap(void)
   } 
   else if((which_dev = devintr()) != 0){
     // ok
-  } 
+  }
+  else if (r_scause() == 13 || r_scause() == 15) {
+    // Page Fault (load or store)
+    uint64 va = r_stval();
+    // 检查地址是否在进程的合法堆区域内（小于 sz）
+    if (PGROUNDDOWN(va) < p->sz) {
+      if (lazy_alloc_handler(va) != 0) {
+        // 分配失败，杀死进程
+        p->killed = 1;
+      }
+    } else {
+      // 非法地址访问
+      p->killed = 1;
+    }
+  }
   else {
     printf("\nusertrap(): unexpected scause %p pid=%d %s\n", r_scause(), p->pid, p->name);
     printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
@@ -261,4 +279,30 @@ void trapframedump(struct trapframe *tf)
   printf("gp: %p\t", tf->gp);
   printf("tp: %p\t", tf->tp);
   printf("epc: %p\n", tf->epc);
+}
+
+int
+lazy_alloc_handler(uint64 va)
+{
+  struct proc *p = myproc();
+  char *mem;
+  uint64 a = PGROUNDDOWN(va);
+  
+  // 检查地址是否在进程的合法堆区域内
+  if (a >= p->sz)
+    return -1;
+  
+  // 分配物理页
+  mem = kalloc();
+  if (mem == 0)
+    return -1;
+  memset(mem, 0, PGSIZE);
+  
+  // 映射到用户页表
+  if (mappages(p->pagetable, a, PGSIZE, (uint64)mem, PTE_W|PTE_R|PTE_U) != 0) {
+    kfree(mem);
+    return -1;
+  }
+  
+  return 0;
 }

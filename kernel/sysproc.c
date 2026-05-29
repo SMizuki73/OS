@@ -91,12 +91,20 @@ sys_sbrk(void)
 {
   int addr;
   int n;
+  struct proc *p = myproc();
 
   if(argint(0, &n) < 0)
     return -1;
-  addr = myproc()->sz;
-  if(growproc(n) < 0)
-    return -1;
+
+  addr = p->sz;
+  if (n > 0) {
+    // 懒分配：只增加进程的 sz 字段，不实际分配物理页
+    p->sz += n;
+  } else if (n < 0) {
+    // 收缩内存：需要实际释放物理页（测试用例不会用到，但保留原有逻辑）
+    if (growproc(n) < 0)
+      return -1;
+  }
   return addr;
 }
 
@@ -153,4 +161,10 @@ sys_trace(void)
   }
   myproc()->tmask = mask;
   return 0;
+}
+
+uint64
+sys_getpgcnt(void)
+{
+  return get_pgcnt();
 }
