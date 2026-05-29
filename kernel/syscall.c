@@ -184,10 +184,7 @@ static char *sysnames[] = {
   [SYS_rename]      "rename",
   [SYS_shutdown]    "shutdown",
   [SYS_dup2]        "dup2",
-  [SYS_set_timeslice] sys_set_timeslice,
-  [SYS_set_priority]  sys_set_priority,
-  [SYS_get_priority]  sys_get_priority,
-    
+
 };
 
 void
