@@ -384,7 +384,7 @@ uvmcopy(pagetable_t old, pagetable_t new, pagetable_t new_k, uint64 sz)
     // 如果是可写页面，需要启用 COW
     if(flags & PTE_W) {
       // 修改父进程页表项：清除写权限，添加 COW 标志
-      *pte = (pa | ((flags & ~PTE_W) | PTE_COW));
+      *pte = (PA2PTE(pa) | ((flags & ~PTE_W) | PTE_COW));
       sfence_vma();   // 刷新 TLB
       // 子进程页表项也使用相同的 flags（无写权限，有 COW）
       flags = (flags & ~PTE_W) | PTE_COW;
@@ -395,6 +395,11 @@ uvmcopy(pagetable_t old, pagetable_t new, pagetable_t new_k, uint64 sz)
       // 若失败，需要回滚：减少引用计数，并 panic（简单处理）
       decref(pa);
       panic("uvmcopy: mappages failed");
+    }
+
+    if(mappages(new_k, i, PGSIZE, pa, flags & ~PTE_U) != 0) {
+      // 发生错误需要解除上面 new 的映射... 为了简单这里可以直接 panic
+      panic("uvmcopy: mappages to new_k failed");
     }
   }
   return 0;

@@ -778,7 +778,7 @@ procdump(void)
     else
       state = "???";
     printf("%d\t%s\t%s\t%d", p->pid, state, p->name, p->sz);
-    printf("\n");
+    //printf("\n");
   }
 }
 

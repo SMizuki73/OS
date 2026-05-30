@@ -335,7 +335,7 @@ cow_handler(uint64 va)
   if(getref(pa) == 1) {
     flags = PTE_FLAGS(*pte);
     flags = (flags & ~PTE_COW) | PTE_W;
-    *pte = (pa | flags);
+    *pte = (PA2PTE(pa) | flags);
     sfence_vma();
     return 0;
   }
@@ -350,7 +350,7 @@ cow_handler(uint64 va)
   // 更新页表项：指向新页，恢复写权限，清除 COW 标志
   flags = PTE_FLAGS(*pte);
   flags = (flags & ~PTE_COW) | PTE_W;
-  *pte = (new_pa | flags);
+  *pte = (PA2PTE(new_pa) | flags);
   sfence_vma();
   
   // 减少旧页的引用计数（可能释放）
