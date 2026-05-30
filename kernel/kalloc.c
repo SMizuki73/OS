@@ -20,6 +20,11 @@ struct run {
   struct run *next;
 };
 
+struct refcount {
+  struct spinlock lock;
+  int cnt[PHYSTOP / PGSIZE];
+} ref;
+
 struct {
   struct spinlock lock;
   struct run *freelist;
@@ -28,9 +33,53 @@ struct {
 } kmem;
 
 void
+ref_init(void)
+{
+  initlock(&ref.lock, "ref");
+  for(int i = 0; i < PHYSTOP / PGSIZE; i++)
+    ref.cnt[i] = 0;
+}
+
+void
+incref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  acquire(&ref.lock);
+  ref.cnt[idx]++;
+  release(&ref.lock);
+}
+
+int
+decref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  int newref = 0;
+  acquire(&ref.lock);
+  if (ref.cnt[idx] > 0) {
+    ref.cnt[idx]--;
+    newref = ref.cnt[idx];
+  }
+  release(&ref.lock);
+  return newref;   // 返回减少后的计数
+}
+
+int
+getref(uint64 pa)
+{
+  int idx = pa / PGSIZE;
+  int r;
+  acquire(&ref.lock);
+  r = ref.cnt[idx];
+  release(&ref.lock);
+  return r;
+}
+
+void
 kinit()
 {
   initlock(&kmem.lock, "kmem");
+  ref_init();   // 初始化引用计数（包括锁和数组清零）
+  
   kmem.freelist = 0;
   kmem.npage = 0;
   uint64 start = (uint64)PGROUNDUP((uint64)kernel_end);
@@ -41,6 +90,7 @@ kinit()
   printf("kinit\n");
   #endif
 }
+
 
 void
 freerange(void *pa_start, void *pa_end)
@@ -58,15 +108,16 @@ freerange(void *pa_start, void *pa_end)
 void
 kfree(void *pa)
 {
-  struct run *r;
-  
   if(((uint64)pa % PGSIZE) != 0 || (char*)pa < kernel_end || (uint64)pa >= PHYSTOP)
     panic("kfree");
+
+  if (decref((uint64)pa) > 0)
+    return;
 
   // Fill with junk to catch dangling refs.
   memset(pa, 1, PGSIZE);
 
-  r = (struct run*)pa;
+  struct run *r = (struct run*)pa;
 
   acquire(&kmem.lock);
   r->next = kmem.freelist;
@@ -91,8 +142,13 @@ kalloc(void)
   }
   release(&kmem.lock);
 
-  if(r)
+  if(r){
     memset((char*)r, 5, PGSIZE); // fill with junk
+    int idx = (uint64)r / PGSIZE;
+    acquire(&ref.lock);
+    ref.cnt[idx] = 1;
+    release(&ref.lock);
+  }
   return (void*)r;
 }
 

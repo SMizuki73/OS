@@ -364,39 +364,40 @@ uvmfree(pagetable_t pagetable, uint64 sz)
 // returns 0 on success, -1 on failure.
 // frees any allocated pages on failure.
 int
-uvmcopy(pagetable_t old, pagetable_t new, pagetable_t knew, uint64 sz)
+uvmcopy(pagetable_t old, pagetable_t new, pagetable_t new_k, uint64 sz)
 {
   pte_t *pte;
-  uint64 pa, i = 0, ki = 0;
+  uint64 pa, i;
   uint flags;
-  char *mem;
-
-  while (i < sz){
-    if((pte = walk(old, i, 0)) == NULL)
+  
+  for(i = 0; i < sz; i += PGSIZE){
+    if((pte = walk(old, i, 0)) == 0)
       panic("uvmcopy: pte should exist");
     if((*pte & PTE_V) == 0)
       panic("uvmcopy: page not present");
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
-    if((mem = kalloc()) == NULL)
-      goto err;
-    memmove(mem, (char*)pa, PGSIZE);
-    if(mappages(new, i, PGSIZE, (uint64)mem, flags) != 0) {
-      kfree(mem);
-      goto err;
+    
+    // 增加物理页引用计数（所有页面都增加，因为父子共享）
+    incref(pa);
+    
+    // 如果是可写页面，需要启用 COW
+    if(flags & PTE_W) {
+      // 修改父进程页表项：清除写权限，添加 COW 标志
+      *pte = (pa | ((flags & ~PTE_W) | PTE_COW));
+      sfence_vma();   // 刷新 TLB
+      // 子进程页表项也使用相同的 flags（无写权限，有 COW）
+      flags = (flags & ~PTE_W) | PTE_COW;
     }
-    i += PGSIZE;
-    if(mappages(knew, ki, PGSIZE, (uint64)mem, flags & ~PTE_U) != 0){
-      goto err;
+    
+    // 映射子进程页表到同一物理页
+    if(mappages(new, i, PGSIZE, pa, flags) != 0) {
+      // 若失败，需要回滚：减少引用计数，并 panic（简单处理）
+      decref(pa);
+      panic("uvmcopy: mappages failed");
     }
-    ki += PGSIZE;
   }
   return 0;
-
- err:
-  vmunmap(knew, 0, ki / PGSIZE, 0);
-  vmunmap(new, 0, i / PGSIZE, 1);
-  return -1;
 }
 
 // mark a PTE invalid for user access.
