@@ -17,20 +17,12 @@
 #include "include/vm.h"
 
 extern char trampoline[], uservec[], userret[];
+extern uint ticks; 
 
 // in kernelvec.S, calls kerneltrap().
 extern void kernelvec();
 
 int devintr();
-
-// void
-// trapinit(void)
-// {
-//   initlock(&tickslock, "time");
-//   #ifdef DEBUG
-//   printf("trapinit\n");
-//   #endif
-// }
 
 // set up to take exceptions and traps while in the kernel.
 void
@@ -46,6 +38,141 @@ trapinithart(void)
   #endif
 }
 
+// 查找VMA
+static struct VMA*
+find_vma(struct proc *p, uint64 va) {
+  struct VMA *vma = p->head.vm_next;
+  while(vma != &p->head) {
+    if(va >= vma->vm_start && va < vma->vm_end)
+      return vma;
+    vma = vma->vm_next;
+  }
+  return 0;
+}
+
+// 获取当前 mmap 区域已分配的物理页数
+static int
+get_mmap_inmem_pages(struct proc *p) {
+  int cnt = 0;
+  struct VMA *vma = p->head.vm_next;
+  while(vma != &p->head) {
+    int npages = (vma->vm_end - vma->vm_start) / PGSIZE;
+    for(int i=0; i<npages && i<MAX_PAGES_PER_VMA; i++) {
+      if(vma->page_status[i] == PAGE_IN_MEM) cnt++;
+    }
+    vma = vma->vm_next;
+  }
+  return cnt;
+}
+
+// FIFO 选受害者
+static int
+select_victim_fifo(struct proc *p, struct VMA **out_vma, int *out_idx) {
+  uint64 oldest = ~0UL;
+  struct VMA *victim_vma = 0;
+  int victim_idx = -1;
+  struct VMA *vma = p->head.vm_next;
+  while(vma != &p->head) {
+    int npages = (vma->vm_end - vma->vm_start) / PGSIZE;
+    for(int i=0; i<npages && i<MAX_PAGES_PER_VMA; i++) {
+      if(vma->page_status[i] == PAGE_IN_MEM && vma->page_time[i] < oldest) {
+        oldest = vma->page_time[i];
+        victim_vma = vma;
+        victim_idx = i;
+      }
+    }
+    vma = vma->vm_next;
+  }
+  if(victim_vma) { *out_vma = victim_vma; *out_idx = victim_idx; return 0; }
+  return -1;
+}
+
+// LRU 选受害者（实际由 lru_access_notify 更新 page_time）
+#ifdef ALGO_LRU
+static int
+select_victim_lru(struct proc *p, struct VMA **out_vma, int *out_idx) {
+  // 与 FIFO 实现相同，因为 page_time 在 LRU 中记录的是访问时间
+  return select_victim_fifo(p, out_vma, out_idx);
+}
+#endif
+
+// 换出
+static void
+swap_out_page(struct proc *p, struct VMA *vma, int idx) {
+  uint64 va = vma->vm_start + idx * PGSIZE;
+  pte_t *pte = walk(p->pagetable, va, 0);
+  if(pte == 0 || (*pte & PTE_V) == 0) panic("swap_out_page");
+  uint64 pa = PTE2PA(*pte);
+  int slot = alloc_global_swap_slot(p->pid, va);
+  if(slot < 0) panic("swap_out_page: no swap slot");
+  swap_out(slot, (void*)pa);
+  kfree((void*)pa);
+  *pte = 0;
+  vma->page_status[idx] = PAGE_IN_SWAP;
+  vma->page_swap_slot[idx] = slot;      // 存储槽位
+  p->swap_count++;
+}
+
+// 换入
+static void
+swap_in_page(struct proc *p, struct VMA *vma, int idx) {
+  uint64 va = vma->vm_start + idx * PGSIZE;
+  int slot = vma->page_swap_slot[idx];
+  char *mem = kalloc();
+  if(!mem) panic("swap_in_page");
+  swap_in(slot, mem);
+  if(mappages(p->pagetable, va, PGSIZE, (uint64)mem, PTE_R|PTE_W|PTE_U) != 0)
+    panic("swap_in_page: mappages");
+  free_global_swap_slot(slot);
+  vma->page_status[idx] = PAGE_IN_MEM;
+  vma->page_time[idx] = ticks;           // 记录进入内存的时间（FIFO 用）
+}
+
+// 处理 mmap 缺页
+static int
+handle_mmap_page_fault(uint64 va) {
+  struct proc *p = myproc();
+  struct VMA *vma = find_vma(p, va);
+  if(!vma) return -1;
+  int idx = (va - vma->vm_start) / PGSIZE;
+  if(idx < 0 || idx >= MAX_PAGES_PER_VMA) return -1;
+
+  if(vma->page_status[idx] == PAGE_IN_MEM) return 0;
+  if(vma->page_status[idx] == PAGE_IN_SWAP) {
+    swap_in_page(p, vma, idx);
+    return 0;
+  }
+  if(vma->page_status[idx] == PAGE_UNUSED) {
+    if(p->max_page_in_mem > 0 && get_mmap_inmem_pages(p) >= p->max_page_in_mem) {
+      struct VMA *victim_vma;
+      int victim_idx;
+      int ret;
+#ifdef ALGO_FIFO
+      ret = select_victim_fifo(p, &victim_vma, &victim_idx);
+#elif defined(ALGO_LRU)
+      ret = select_victim_lru(p, &victim_vma, &victim_idx);
+#else
+      ret = select_victim_fifo(p, &victim_vma, &victim_idx);
+#endif
+      if(ret == 0)
+        swap_out_page(p, victim_vma, victim_idx);
+      else
+        panic("no victim page");
+    }
+    char *mem = kalloc();
+    if(!mem) return -1;
+    memset(mem, 0, PGSIZE);
+    if(mappages(p->pagetable, va & ~(PGSIZE-1), PGSIZE, (uint64)mem, PTE_R|PTE_W|PTE_U) != 0) {
+      kfree(mem);
+      return -1;
+    }
+    vma->page_status[idx] = PAGE_IN_MEM;
+    vma->page_time[idx] = ticks;   // 首次进入内存的时间
+    return 0;
+  }
+  return -1;
+}
+
 //
 // handle an interrupt, exception, or system call from user space.
 // called from trampoline.S
@@ -53,30 +180,16 @@ trapinithart(void)
 void
 usertrap(void)
 {
-  // printf("run in usertrap\n");
   int which_dev = 0;
-
   if((r_sstatus() & SSTATUS_SPP) != 0)
     panic("usertrap: not from user mode");
-
-  // send interrupts and exceptions to kerneltrap(),
-  // since we're now in the kernel.
   w_stvec((uint64)kernelvec);
-
   struct proc *p = myproc();
-  
-  // save user program counter.
   p->trapframe->epc = r_sepc();
   
   if(r_scause() == 8){
-    // system call
-    if(p->killed)
-      exit(-1);
-    // sepc points to the ecall instruction,
-    // but we want to return to the next instruction.
+    if(p->killed) exit(-1);
     p->trapframe->epc += 4;
-    // an interrupt will change sstatus &c registers,
-    // so don't enable until done with those registers.
     intr_on();
     syscall();
   } 
@@ -85,53 +198,16 @@ usertrap(void)
   } 
   else if (r_scause() == 13 || r_scause() == 15) {
     uint64 va = r_stval();
-    struct proc *p = myproc();
-    va = PGROUNDDOWN(va);
-    struct VMA *vma;
-    for(vma = p->head.vm_next; vma != &p->head; vma = vma->vm_next)
-      if(va >= vma->vm_start && va < vma->vm_end) break;
-    if(vma==&p->head) 
-    {
-      p->killed = 1; 
-      exit(-1);
-    }
-    char *mem;
-    if((mem = kalloc()) == 0)
-    {
+    if (handle_mmap_page_fault(va) != 0) {
       p->killed = 1;
-      exit(-1);
-    }
-    memset(mem, 0, PGSIZE);
-    uint64 pa = (uint64)mem;
-
-    int perm = PTE_U;
-    if (vma->prot & PROT_READ) perm |= PTE_R;
-    if(vma->prot & PROT_WRITE) perm |= PTE_W;
-    if(vma->prot & PROT_EXEC) perm |= PTE_X;
-    if(mappages(p->pagetable, va, PGSIZE, pa, perm) != 0)
-    {
-      kfree(mem); 
-      exit(-1);
-    }
-    if(mappages(p->kpagetable, va, PGSIZE, pa, perm & ~PTE_U) != 0)
-    {
-      vmunmap(p->pagetable, va, 1, 0);
-      kfree(mem); 
-      exit(-1);
     }
   } else {
     printf("usertrap(): unexpected scause %p pid=%d\n", r_scause(), p->pid);
     printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
     p->killed = 1;
   }
-
-  if(p->killed)
-    exit(-1);
-
-  // give up the CPU if this is a timer interrupt.
-  if(which_dev == 2)
-    yield();
-
+  if(p->killed) exit(-1);
+  if(which_dev == 2) yield();
   usertrapret();
 }
 
@@ -143,40 +219,24 @@ usertrapret(void)
 {
   struct proc *p = myproc();
 
-  // we're about to switch the destination of traps from
-  // kerneltrap() to usertrap(), so turn off interrupts until
-  // we're back in user space, where usertrap() is correct.
   intr_off();
 
-  // send syscalls, interrupts, and exceptions to trampoline.S
   w_stvec(TRAMPOLINE + (uservec - trampoline));
 
-  // set up trapframe values that uservec will need when
-  // the process next re-enters the kernel.
-  p->trapframe->kernel_satp = r_satp();         // kernel page table
-  p->trapframe->kernel_sp = p->kstack + PGSIZE; // process's kernel stack
+  p->trapframe->kernel_satp = r_satp();         
+  p->trapframe->kernel_sp = p->kstack + PGSIZE;
   p->trapframe->kernel_trap = (uint64)usertrap;
-  p->trapframe->kernel_hartid = r_tp();         // hartid for cpuid()
+  p->trapframe->kernel_hartid = r_tp();
 
-  // set up the registers that trampoline.S's sret will use
-  // to get to user space.
-  
-  // set S Previous Privilege mode to User.
   unsigned long x = r_sstatus();
-  x &= ~SSTATUS_SPP; // clear SPP to 0 for user mode
-  x |= SSTATUS_SPIE; // enable interrupts in user mode
+  x &= ~SSTATUS_SPP;
+  x |= SSTATUS_SPIE;
   w_sstatus(x);
 
-  // set S Exception Program Counter to the saved user pc.
   w_sepc(p->trapframe->epc);
 
-  // tell trampoline.S the user page table to switch to.
-  // printf("[usertrapret]p->pagetable: %p\n", p->pagetable);
   uint64 satp = MAKE_SATP(p->pagetable);
 
-  // jump to trampoline.S at the top of memory, which 
-  // switches to the user page table, restores user registers,
-  // and switches to user mode with sret.
   uint64 fn = TRAMPOLINE + (userret - trampoline);
   ((void (*)(uint64,uint64))fn)(TRAPFRAME, satp);
 }
@@ -204,39 +264,25 @@ kerneltrap() {
     }
     panic("kerneltrap");
   }
-  // printf("which_dev: %d\n", which_dev);
   
-  // give up the CPU if this is a timer interrupt.
   if(which_dev == 2 && myproc() != 0 && myproc()->state == RUNNING) {
     yield();
   }
-  // the yield() may have caused some traps to occur,
-  // so restore trap registers for use by kernelvec.S's sepc instruction.
   w_sepc(sepc);
   w_sstatus(sstatus);
 }
 
-// Check if it's an external/software interrupt, 
-// and handle it. 
-// returns  2 if timer interrupt, 
-//          1 if other device, 
-//          0 if not recognized. 
 int devintr(void) {
 	uint64 scause = r_scause();
 
 	#ifdef QEMU 
-	// handle external interrupt 
 	if ((0x8000000000000000L & scause) && 9 == (scause & 0xff)) 
 	#else 
-	// on k210, supervisor software interrupt is used 
-	// in alternative to supervisor external interrupt, 
-	// which is not available on k210. 
 	if (0x8000000000000001L == scause && 9 == r_stval()) 
 	#endif 
 	{
 		int irq = plic_claim();
 		if (UART_IRQ == irq) {
-			// keyboard input 
 			int c = sbi_console_getchar();
 			if (-1 != c) {
 				consoleintr(c);
@@ -252,7 +298,7 @@ int devintr(void) {
 		if (irq) { plic_complete(irq);}
 
 		#ifndef QEMU 
-		w_sip(r_sip() & ~2);    // clear pending bit
+		w_sip(r_sip() & ~2);
 		sbi_set_mie();
 		#endif 
 

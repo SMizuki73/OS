@@ -11,6 +11,13 @@
 #include "include/string.h"
 #include "include/printf.h"
 
+#define PROT_NONE       0x0
+#define PROT_READ       0x1
+#define PROT_WRITE      0x2
+#define PROT_EXEC       0x4
+#define MAP_PRIVATE     0x1
+#define MAP_ANONYMOUS   0x2
+
 extern int exec(char *path, char **argv);
 
 uint64
@@ -152,5 +159,54 @@ sys_trace(void)
     return -1;
   }
   myproc()->tmask = mask;
+  return 0;
+}
+
+// 辅助函数：根据地址查找所属的VMA
+struct VMA*
+find_vma(struct proc *p, uint64 va) {
+  struct VMA *vma = p->head.vm_next;
+  while (vma != &p->head) {
+    if (va >= vma->vm_start && va < vma->vm_end)
+      return vma;
+    vma = vma->vm_next;
+  }
+  return 0;
+}
+
+// 辅助函数：在VMA中获取页面索引
+int
+get_page_index(struct VMA *vma, uint64 va) {
+  uint64 offset = va - vma->vm_start;
+  return offset / PGSIZE;
+}
+
+uint64
+sys_set_max_page_in_mem(void)
+{
+  int n;
+  if(argint(0, &n) < 0) return -1;
+  myproc()->max_page_in_mem = n;
+  return 0;
+}
+
+uint64
+sys_get_swap_count(void)
+{
+  return myproc()->swap_count;
+}
+
+uint64
+sys_lru_access_notify(void)
+{
+  uint64 va;
+  if(argaddr(0, &va) < 0) return -1;
+  struct proc *p = myproc();
+  struct VMA *vma = find_vma(p, va);
+  if(!vma) return -1;
+  int idx = get_page_index(vma, va);
+  if(idx < 0 || idx >= MAX_PAGES_PER_VMA) return -1;
+  // 更新该页面的访问时间（使用当前时钟滴答数）
+  vma->page_time[idx] = ticks;   // ticks 是全局时钟，需在trap.c中引入extern
   return 0;
 }

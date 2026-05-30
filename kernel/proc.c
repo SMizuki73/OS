@@ -299,7 +299,10 @@ found:
   memset(&p->context, 0, sizeof(p->context));
   p->context.ra = (uint64)forkret;
   p->context.sp = p->kstack + PGSIZE;
-
+  p->head.vm_next = &p->head;
+  p->head.vm_prev = &p->head;
+  p->max_page_in_mem = 0;
+  p->swap_count = 0;
   return p;
 }
 

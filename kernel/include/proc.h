@@ -10,6 +10,13 @@
 #include "trap.h"
 
 #define MAX_VMA 16  // 每个进程最多16个映射区域
+#define MAX_PAGES_PER_VMA 256
+
+enum page_status {
+  PAGE_UNUSED = 0,
+  PAGE_IN_MEM = 1,
+  PAGE_IN_SWAP = 2,
+};
 
 struct VMA {
   uint64 vm_start;
@@ -18,6 +25,9 @@ struct VMA {
   int flags;
   uint64 vm_off;
   struct VMA *vm_next, *vm_prev;
+  int page_status[MAX_PAGES_PER_VMA];   
+  uint64 page_time[MAX_PAGES_PER_VMA];  
+  int page_swap_slot[MAX_PAGES_PER_VMA]; 
 };
 
 // Saved registers for kernel context switches.
@@ -76,6 +86,8 @@ struct proc {
   char name[16];               // Process name (debugging)
   int tmask;                    // trace mask
   struct VMA head;
+  int max_page_in_mem;      // 最大允许的 mmap 物理页面数
+  int swap_count;           // 页面换出次数计数器
 };
 
 void            reg_info(void);
