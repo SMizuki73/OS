@@ -9,7 +9,7 @@ void            kinit(void);
 uint64          freemem_amount(void);
 uint64          get_pgcnt(void);
 void            incref(uint64 pa);
-void            decref(uint64 pa);
+int             decref(uint64 pa);
 int             getref(uint64 pa);
 
 #endif

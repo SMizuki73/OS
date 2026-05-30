@@ -378,21 +378,25 @@ uvmcopy(pagetable_t old, pagetable_t new, pagetable_t new_k, uint64 sz)
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
     
-    // 如果页面可写，则子进程共享时启用 COW
+    // 增加引用计数（所有页面都共享，包括只读页）
+    incref(pa);
+    
+    // 如果是可写页面，需要启用 COW
     if(flags & PTE_W) {
-      // 增加物理页引用计数（父进程仍持有，引用计数+1）
-      incref(pa);
-      // 子进程页表项：清除写权限，添加 COW 标志
+      // 清除父进程的写权限，添加 COW 标志
+      *pte = (pa | ((flags & ~PTE_W) | PTE_COW));
+      sfence_vma();
+      // 子进程页表项也使用相同的 flags（无写权限，有 COW）
       flags = (flags & ~PTE_W) | PTE_COW;
-      // 注意：父进程页表项保持不变（仍可写）
     }
+    // 对于只读页，flags 不变，直接共享（也不需要 COW 标志）
     
     // 映射子进程页表
     if(mappages(new, i, PGSIZE, pa, flags) != 0) {
-      // 若失败，需要回滚已增加的引用计数（这里简化）
+      // 若失败，需要回滚引用计数
+      decref(pa);
       panic("uvmcopy: mappages failed");
     }
-    // 内核页表映射忽略（假设不需要）
   }
   return 0;
 }

@@ -71,16 +71,17 @@ kfree(void *pa)
   if(((uint64)pa % PGSIZE) != 0 || (char*)pa < kernel_end || (uint64)pa >= PHYSTOP)
     panic("kfree");
 
-  // Fill with junk to catch dangling refs.
-  memset(pa, 1, PGSIZE);
-
-  r = (struct run*)pa;
-
-  acquire(&kmem.lock);
-  r->next = kmem.freelist;
-  kmem.freelist = r;
-  kmem.npage++;
-  release(&kmem.lock);
+  // 减少引用计数，如果仍大于0则返回
+  if(decref((uint64)pa) == 0) {
+    // 引用计数已降为0，真正释放物理页
+    memset(pa, 1, PGSIZE);
+    r = (struct run*)pa;
+    acquire(&kmem.lock);
+    r->next = kmem.freelist;
+    kmem.freelist = r;
+    kmem.npage++;
+    release(&kmem.lock);
+  }
 }
 
 // Allocate one 4096-byte page of physical memory.
@@ -148,21 +149,18 @@ incref(uint64 pa)
 }
 
 // 减少物理页的引用计数，若变为0则真正释放页面
-void
+int
 decref(uint64 pa)
 {
   int idx = pa / PGSIZE;
+  int newref = 0;
   acquire(&ref_lock);
   if (refcount[idx] > 0) {
     refcount[idx]--;
-    if (refcount[idx] == 0) {
-      // 引用计数为0，释放物理页
-      release(&ref_lock);
-      kfree((void*)pa);
-      return;
-    }
+    newref = refcount[idx];
   }
   release(&ref_lock);
+  return newref;   // 返回减少后的引用计数（可能是 0 或正数）
 }
 
 // 获取物理页的引用计数
