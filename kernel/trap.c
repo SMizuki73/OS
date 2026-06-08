@@ -15,6 +15,7 @@
 #include "include/kalloc.h"
 #include "include/vm.h"
 #include "include/string.h"
+#include "include/defs.h"
 
 extern char trampoline[], uservec[], userret[];
 
@@ -85,17 +86,23 @@ usertrap(void)
     // ok
   }
   else if (r_scause() == 13 || r_scause() == 15) {
-    // Page Fault (load or store)
     uint64 va = r_stval();
-    // 检查地址是否在进程的合法堆区域内（小于 sz）
-    if (PGROUNDDOWN(va) < p->sz) {
-      if (lazy_alloc_handler(va) != 0) {
-        // 分配失败，杀死进程
-        p->killed = 1;
-      }
-    } else {
-      // 非法地址访问
+    if (PGROUNDDOWN(va) >= p->sz) {
       p->killed = 1;
+    } else {
+      if (r_scause() == 15) {
+        pte_t *pte = walk(p->pagetable, va, 0);
+        if (pte && (*pte & PTE_V) && (*pte & PTE_COW)) {
+          if (cow_handler(p, va) != 0)
+            p->killed = 1;
+        } else {
+          if (lazy_alloc_handler(va) != 0)
+            p->killed = 1;
+        }
+      } else {
+        if (lazy_alloc_handler(va) != 0)
+          p->killed = 1;
+      }
     }
   }
   else {

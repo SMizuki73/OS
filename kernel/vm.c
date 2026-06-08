@@ -9,6 +9,9 @@
 #include "include/printf.h"
 #include "include/string.h"
 
+void  kaddref(void*);
+uint64 kgetref(void*);
+
 /*
  * the kernel's page table.
  */
@@ -369,7 +372,6 @@ uvmcopy(pagetable_t old, pagetable_t new, pagetable_t knew, uint64 sz)
   pte_t *pte;
   uint64 pa, i = 0, ki = 0;
   uint flags;
-  char *mem;
 
   while (i < sz){
     if((pte = walk(old, i, 0)) == NULL)
@@ -378,17 +380,21 @@ uvmcopy(pagetable_t old, pagetable_t new, pagetable_t knew, uint64 sz)
       panic("uvmcopy: page not present");
     pa = PTE2PA(*pte);
     flags = PTE_FLAGS(*pte);
-    if((mem = kalloc()) == NULL)
-      goto err;
-    memmove(mem, (char*)pa, PGSIZE);
-    if(mappages(new, i, PGSIZE, (uint64)mem, flags) != 0) {
-      kfree(mem);
-      goto err;
+
+    if (flags & PTE_W) {
+      flags = (flags & ~PTE_W) | PTE_COW;
+      *pte = PA2PTE(pa) | flags;
     }
+
+    if(mappages(new, i, PGSIZE, (uint64)pa, flags) != 0)
+      goto err;
+
+    if(mappages(knew, ki, PGSIZE, (uint64)pa, flags & ~PTE_U) != 0)
+      goto err;
+
+    kaddref((void *)pa);
+
     i += PGSIZE;
-    if(mappages(knew, ki, PGSIZE, (uint64)mem, flags & ~PTE_U) != 0){
-      goto err;
-    }
     ki += PGSIZE;
   }
   return 0;
@@ -642,4 +648,54 @@ void vmprint(pagetable_t pagetable)
     }
   }
   return;
+}
+
+int
+cow_handler(struct proc *p, uint64 va)
+{
+  va = PGROUNDDOWN(va);
+  if (va >= p->sz)
+    return -1;
+
+  pte_t *pte = walk(p->pagetable, va, 0);
+  if (pte == 0)
+    return -1;
+  if ((*pte & PTE_V) == 0)
+    return -1;
+  if ((*pte & PTE_U) == 0)
+    return -1;
+  if ((*pte & PTE_COW) == 0)
+    return -1;
+
+  uint64 pa = PTE2PA(*pte);
+  uint flags = PTE_FLAGS(*pte);
+
+  if (kgetref((void*)pa) == 1) {
+    flags = (flags & ~PTE_COW) | PTE_W;
+    *pte = PA2PTE(pa) | flags;
+
+    pte_t *kpte = walk(p->kpagetable, va, 0);
+    if (kpte)
+      *kpte = PA2PTE(pa) | (flags & ~PTE_U);
+    sfence_vma();
+    return 0;
+  }
+
+  char *mem = kalloc();
+  if (mem == 0)
+    return -1;
+
+  memmove(mem, (char*)pa, PGSIZE);
+
+  flags = (flags & ~PTE_COW) | PTE_W;
+  *pte = PA2PTE(mem) | flags;
+
+  pte_t *kpte = walk(p->kpagetable, va, 0);
+  if (kpte)
+    *kpte = PA2PTE(mem) | (flags & ~PTE_U);
+
+  kfree((void*)pa);
+  sfence_vma();
+
+  return 0;
 }
