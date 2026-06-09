@@ -4,6 +4,24 @@
 #include "types.h"
 #include "riscv.h"
 
+#define MAX_SWAP_SLOTS 10
+
+struct swap_slot {
+    int used;
+    int pid;
+    uint64 vaddr;
+    char data[PGSIZE];
+};
+
+extern struct {
+    struct spinlock lock;
+    struct swap_slot slot[MAX_SWAP_SLOTS];
+} mock_swap;
+
+struct proc;
+struct VMA;
+struct VMA_page;
+
 void            kvminit(void);
 void            kvminithart(void);
 uint64          kvmpa(uint64);
@@ -33,6 +51,11 @@ int             copyin2(char *dst, uint64 srcva, uint64 len);
 int             copyinstr2(char *dst, uint64 srcva, uint64 max);
 void            vmprint(pagetable_t pagetable);
 pte_t*          walk(pagetable_t pagetable, uint64 va, int alloc);
+int             swap_out(struct proc *p, struct VMA_page *page);
+int             swap_in(struct proc *p, struct VMA_page *page);
+struct VMA_page *select_victim_page(struct VMA *head);  
+int             alloc_global_swap_slot(int pid, uint64 vaddr);
+void            free_global_swap_slot(int idx);
 
 #define PROT_READ    0x1
 #define PROT_WRITE   0x2 

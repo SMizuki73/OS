@@ -17,7 +17,8 @@
 #include "include/vm.h"
 
 extern char trampoline[], uservec[], userret[];
-extern uint ticks; 
+extern uint ticks;
+extern struct spinlock tickslock;
 
 // in kernelvec.S, calls kerneltrap().
 extern void kernelvec();
@@ -30,147 +31,11 @@ trapinithart(void)
 {
   w_stvec((uint64)kernelvec);
   w_sstatus(r_sstatus() | SSTATUS_SIE);
-  // enable supervisor-mode timer interrupts.
   w_sie(r_sie() | SIE_SEIE | SIE_SSIE | SIE_STIE);
   set_next_timeout();
   #ifdef DEBUG
   printf("trapinithart\n");
   #endif
-}
-
-// 查找VMA
-static struct VMA*
-find_vma(struct proc *p, uint64 va) {
-  struct VMA *vma = p->head.vm_next;
-  while(vma != &p->head) {
-    if(va >= vma->vm_start && va < vma->vm_end)
-      return vma;
-    vma = vma->vm_next;
-  }
-  return 0;
-}
-
-// 获取当前 mmap 区域已分配的物理页数
-static int
-get_mmap_inmem_pages(struct proc *p) {
-  int cnt = 0;
-  struct VMA *vma = p->head.vm_next;
-  while(vma != &p->head) {
-    int npages = (vma->vm_end - vma->vm_start) / PGSIZE;
-    for(int i=0; i<npages && i<MAX_PAGES_PER_VMA; i++) {
-      if(vma->page_status[i] == PAGE_IN_MEM) cnt++;
-    }
-    vma = vma->vm_next;
-  }
-  return cnt;
-}
-
-// FIFO 选受害者
-static int
-select_victim_fifo(struct proc *p, struct VMA **out_vma, int *out_idx) {
-  uint64 oldest = ~0UL;
-  struct VMA *victim_vma = 0;
-  int victim_idx = -1;
-  struct VMA *vma = p->head.vm_next;
-  while(vma != &p->head) {
-    int npages = (vma->vm_end - vma->vm_start) / PGSIZE;
-    for(int i=0; i<npages && i<MAX_PAGES_PER_VMA; i++) {
-      if(vma->page_status[i] == PAGE_IN_MEM && vma->page_time[i] < oldest) {
-        oldest = vma->page_time[i];
-        victim_vma = vma;
-        victim_idx = i;
-      }
-    }
-    vma = vma->vm_next;
-  }
-  if(victim_vma) { *out_vma = victim_vma; *out_idx = victim_idx; return 0; }
-  return -1;
-}
-
-// LRU 选受害者（实际由 lru_access_notify 更新 page_time）
-#ifdef ALGO_LRU
-static int
-select_victim_lru(struct proc *p, struct VMA **out_vma, int *out_idx) {
-  // 与 FIFO 实现相同，因为 page_time 在 LRU 中记录的是访问时间
-  return select_victim_fifo(p, out_vma, out_idx);
-}
-#endif
-
-// 换出
-static void
-swap_out_page(struct proc *p, struct VMA *vma, int idx) {
-  uint64 va = vma->vm_start + idx * PGSIZE;
-  pte_t *pte = walk(p->pagetable, va, 0);
-  if(pte == 0 || (*pte & PTE_V) == 0) panic("swap_out_page");
-  uint64 pa = PTE2PA(*pte);
-  int slot = alloc_global_swap_slot(p->pid, va);
-  if(slot < 0) panic("swap_out_page: no swap slot");
-  swap_out(slot, (void*)pa);
-  kfree((void*)pa);
-  *pte = 0;
-  vma->page_status[idx] = PAGE_IN_SWAP;
-  vma->page_swap_slot[idx] = slot;      // 存储槽位
-  p->swap_count++;
-}
-
-// 换入
-static void
-swap_in_page(struct proc *p, struct VMA *vma, int idx) {
-  uint64 va = vma->vm_start + idx * PGSIZE;
-  int slot = vma->page_swap_slot[idx];
-  char *mem = kalloc();
-  if(!mem) panic("swap_in_page");
-  swap_in(slot, mem);
-  if(mappages(p->pagetable, va, PGSIZE, (uint64)mem, PTE_R|PTE_W|PTE_U) != 0)
-    panic("swap_in_page: mappages");
-  free_global_swap_slot(slot);
-  vma->page_status[idx] = PAGE_IN_MEM;
-  vma->page_time[idx] = ticks;           // 记录进入内存的时间（FIFO 用）
-}
-
-// 处理 mmap 缺页
-static int
-handle_mmap_page_fault(uint64 va) {
-  struct proc *p = myproc();
-  struct VMA *vma = find_vma(p, va);
-  if(!vma) return -1;
-  int idx = (va - vma->vm_start) / PGSIZE;
-  if(idx < 0 || idx >= MAX_PAGES_PER_VMA) return -1;
-
-  if(vma->page_status[idx] == PAGE_IN_MEM) return 0;
-  if(vma->page_status[idx] == PAGE_IN_SWAP) {
-    swap_in_page(p, vma, idx);
-    return 0;
-  }
-  if(vma->page_status[idx] == PAGE_UNUSED) {
-    if(p->max_page_in_mem > 0 && get_mmap_inmem_pages(p) >= p->max_page_in_mem) {
-      struct VMA *victim_vma;
-      int victim_idx;
-      int ret;
-#ifdef ALGO_FIFO
-      ret = select_victim_fifo(p, &victim_vma, &victim_idx);
-#elif defined(ALGO_LRU)
-      ret = select_victim_lru(p, &victim_vma, &victim_idx);
-#else
-      ret = select_victim_fifo(p, &victim_vma, &victim_idx);
-#endif
-      if(ret == 0)
-        swap_out_page(p, victim_vma, victim_idx);
-      else
-        panic("no victim page");
-    }
-    char *mem = kalloc();
-    if(!mem) return -1;
-    memset(mem, 0, PGSIZE);
-    if(mappages(p->pagetable, va & ~(PGSIZE-1), PGSIZE, (uint64)mem, PTE_R|PTE_W|PTE_U) != 0) {
-      kfree(mem);
-      return -1;
-    }
-    vma->page_status[idx] = PAGE_IN_MEM;
-    vma->page_time[idx] = ticks;   // 首次进入内存的时间
-    return 0;
-  }
-  return -1;
 }
 
 //
@@ -198,10 +63,78 @@ usertrap(void)
   } 
   else if (r_scause() == 13 || r_scause() == 15) {
     uint64 va = r_stval();
-    if (handle_mmap_page_fault(va) != 0) {
+    struct proc *p = myproc();
+    va = PGROUNDDOWN(va);
+
+    // 查找对应的 VMA
+    struct VMA *vma;
+    for (vma = p->head.vm_next; vma != &p->head; vma = vma->vm_next)
+      if (va >= vma->vm_start && va < vma->vm_end)
+        break;
+    if (vma == &p->head) {
       p->killed = 1;
+      exit(-1);
     }
-  } else {
+
+    struct VMA_page *page = addr2page(&p->head, va);
+    if (page == 0) {
+      p->killed = 1;
+      exit(-1);
+    }
+
+    // 检查是否超过最大页面数，需要换出
+    if (p->cur_page_in_mem >= p->max_page_in_mem) {
+      struct VMA_page *victim = select_victim_page(&p->head);
+      if (swap_out(p, victim) < 0) {
+        p->killed = 1;
+        exit(-1);
+      }
+    }
+
+    if (page->status == 2) {
+      // 在交换区，换入
+      if (swap_in(p, page) < 0) {
+        p->killed = 1;
+        exit(-1);
+      }
+    } else if (page->status == 0) {
+      // 首次访问，分配物理页
+      char *mem;
+      if ((mem = kalloc()) == 0) {
+        p->killed = 1;
+        exit(-1);
+      }
+      memset(mem, 0, PGSIZE);
+      uint64 pa = (uint64)mem;
+
+      int perm = PTE_U;
+      if (vma->prot & PROT_READ)  perm |= PTE_R;
+      if (vma->prot & PROT_WRITE) perm |= PTE_W;
+      if (vma->prot & PROT_EXEC)  perm |= PTE_X;
+
+      if (mappages(p->pagetable, va, PGSIZE, pa, perm) != 0) {
+        kfree(mem);
+        p->killed = 1;
+        exit(-1);
+      }
+      if (mappages(p->kpagetable, va, PGSIZE, pa, perm & ~PTE_U) != 0) {
+        vmunmap(p->pagetable, va, 1, 0);
+        kfree(mem);
+        p->killed = 1;
+        exit(-1);
+      }
+
+      p->cur_page_in_mem++;
+      page->status = 1;
+    }
+
+    // 更新 time 信息
+    acquire(&tickslock);
+    page->create_time = ticks;   // 进入内存时间，FIFO用
+    page->access_time = ticks;   // 最近访问时间，LRU用
+    release(&tickslock);
+  }
+   else {
     printf("usertrap(): unexpected scause %p pid=%d\n", r_scause(), p->pid);
     printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
     p->killed = 1;

@@ -10,12 +10,17 @@
 #include "trap.h"
 
 #define MAX_VMA 16  // 每个进程最多16个映射区域
-#define MAX_PAGES_PER_VMA 256
 
-enum page_status {
-  PAGE_UNUSED = 0,
-  PAGE_IN_MEM = 1,
-  PAGE_IN_SWAP = 2,
+#define PAGE_STATUS_FREE   0
+#define PAGE_STATUS_INMEM  1
+#define PAGE_STATUS_SWAP   2
+
+struct VMA_page {
+    int status;                // 0:free, 1:inmem, 2:swapped
+    uint64 vaddr;
+    int swap_slot_idx;
+    uint64 create_time;    // FIFO 用
+    uint64 access_time;    // LRU 用
 };
 
 struct VMA {
@@ -25,16 +30,13 @@ struct VMA {
   int flags;
   uint64 vm_off;
   struct VMA *vm_next, *vm_prev;
-  int page_status[MAX_PAGES_PER_VMA];   
-  uint64 page_time[MAX_PAGES_PER_VMA];  
-  int page_swap_slot[MAX_PAGES_PER_VMA]; 
+  struct VMA_page pages[10];
 };
 
 // Saved registers for kernel context switches.
 struct context {
   uint64 ra;
   uint64 sp;
-
   // callee-saved
   uint64 s0;
   uint64 s1;
@@ -86,8 +88,9 @@ struct proc {
   char name[16];               // Process name (debugging)
   int tmask;                    // trace mask
   struct VMA head;
-  int max_page_in_mem;      // 最大允许的 mmap 物理页面数
-  int swap_count;           // 页面换出次数计数器
+  int max_page_in_mem;        // 最大允许的 mmap 驻留页面数（用于触发替换）
+  int cur_page_in_mem;       // 当前 mmap 驻留页面数
+  int page_swap_count;        // mmap 区域换出次数
 };
 
 void            reg_info(void);
@@ -117,5 +120,8 @@ uint64          procnum(void);
 void            test_proc_init(int);
 struct VMA*     allocshare();
 void            freeshare(struct VMA *vma);
+void            swap_init(void);
+int             alloc_swap_slot(void);
+void            free_swap_slot(int);
 
 #endif

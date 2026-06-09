@@ -9,6 +9,12 @@
 #include "include/proc.h"
 #include "include/printf.h"
 #include "include/string.h"
+#include "include/spinlock.h"
+
+struct {
+    struct spinlock lock;
+    struct swap_slot slot[MAX_SWAP_SLOTS];
+} mock_swap;
 
 /*
  * the kernel's page table.
@@ -730,4 +736,90 @@ uint64 sys_munmap()
     freeshare(vma);
   }
   return 0;
+}
+
+int swap_out(struct proc *p, struct VMA_page *page)
+{
+  int idx = alloc_global_swap_slot(p->pid, page->vaddr);
+  if (idx < 0)
+    return -1;
+
+  pte_t *pte = walk(p->pagetable, page->vaddr, 0);
+  if (pte == 0 || (*pte & PTE_V) == 0)
+    return -1;
+
+  uint64 pa = PTE2PA(*pte);
+  memmove(mock_swap.slot[idx].data, (char *)pa, PGSIZE);
+
+  // 先解除内核页表映射（不释放物理页）
+  if (walk(p->kpagetable, page->vaddr, 0) != 0)
+    vmunmap(p->kpagetable, page->vaddr, 1, 0);
+  // 解除用户页表映射并释放物理页
+  vmunmap(p->pagetable, page->vaddr, 1, 1);
+
+  page->status = 2;          // swapped
+  page->swap_slot_idx = idx;
+
+  p->cur_page_in_mem--;
+  p->page_swap_count++;
+  return 0;
+}
+
+int swap_in(struct proc *p, struct VMA_page *page)
+{
+  if (page->swap_slot_idx < 0 || page->swap_slot_idx >= MAX_SWAP_SLOTS)
+    return -1;
+
+  char *mem = kalloc();
+  if (mem == 0)
+    return -1;
+
+  memmove(mem, mock_swap.slot[page->swap_slot_idx].data, PGSIZE);
+
+  if (mappages(p->pagetable, page->vaddr, PGSIZE, (uint64)mem, PTE_W | PTE_R | PTE_U) != 0) {
+    kfree(mem);
+    return -1;
+  }
+  if (mappages(p->kpagetable, page->vaddr, PGSIZE, (uint64)mem, PTE_W | PTE_R) != 0) {
+    vmunmap(p->pagetable, page->vaddr, 1, 1);
+    kfree(mem);
+    return -1;
+  }
+
+  int idx = page->swap_slot_idx;
+  free_global_swap_slot(idx);
+  page->status = 1;          // in memory
+  page->swap_slot_idx = -1;
+
+  p->cur_page_in_mem++;
+  return 0;
+}
+
+struct VMA_page *select_victim_page(struct VMA *head)
+{
+  struct VMA *v;
+  struct VMA_page *victim = 0;
+  uint64 oldest = ~0ULL;  // 最大无符号值
+
+  for (v = head->vm_next; v != head; v = v->vm_next) {
+    int npages = (v->vm_end - v->vm_start + PGSIZE - 1) / PGSIZE;
+    for (int i = 0; i < npages; i++) {
+      if (v->pages[i].status == 1) {
+        uint64 t;
+#ifdef FIFO
+        t = v->pages[i].create_time;
+#else   // LRU
+        t = v->pages[i].access_time;
+#endif
+        if (t < oldest) {
+          oldest = t;
+          victim = &v->pages[i];
+        }
+      }
+    }
+  }
+
+  if (victim == 0)
+    panic("select_victim_page: no victim");
+  return victim;
 }
