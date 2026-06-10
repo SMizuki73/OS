@@ -19,6 +19,8 @@
 #define MAP_ANONYMOUS   0x2
 
 extern int exec(char *path, char **argv);
+extern struct spinlock tickslock;
+extern uint ticks;
 
 uint64
 sys_exec(void)
@@ -193,20 +195,21 @@ sys_set_max_page_in_mem(void)
 uint64
 sys_get_swap_count(void)
 {
-  return myproc()->swap_count;
+  return myproc()->page_swap_count;
 }
 
 uint64
 sys_lru_access_notify(void)
 {
   uint64 va;
-  if(argaddr(0, &va) < 0) return -1;
+  if (argaddr(0, &va) < 0)
+    return -1;
   struct proc *p = myproc();
-  struct VMA *vma = find_vma(p, va);
-  if(!vma) return -1;
-  int idx = get_page_index(vma, va);
-  if(idx < 0 || idx >= MAX_PAGES_PER_VMA) return -1;
-  // 更新该页面的访问时间（使用当前时钟滴答数）
-  vma->page_time[idx] = ticks;   // ticks 是全局时钟，需在trap.c中引入extern
+  struct VMA_page *page = addr2page(&p->head, va);
+  if (page == 0)
+    return -1;
+  acquire(&tickslock);
+  page->access_time = ticks;
+  release(&tickslock);
   return 0;
 }

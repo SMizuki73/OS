@@ -45,53 +45,6 @@ swap_init(void)
   }
 }
 
-// 分配一个空闲槽位，返回索引，失败返回-1
-int
-alloc_global_swap_slot(int pid, uint64 va)
-{
-  acquire(&swap_lock);
-  for(int i=0; i<NSWAP; i++) {
-    if(!swap_region[i].used) {
-      swap_region[i].used = 1;
-      swap_region[i].pid = pid;
-      swap_region[i].va = va;
-      release(&swap_lock);
-      return i;
-    }
-  }
-  release(&swap_lock);
-  return -1;
-}
-
-// 释放指定槽位
-void
-free_global_swap_slot(int slot)
-{
-  if(slot<0 || slot>=NSWAP) return;
-  acquire(&swap_lock);
-  swap_region[slot].used = 0;
-  release(&swap_lock);
-}
-
-// 将物理页内容写入交换区槽位
-void
-swap_out(int slot, void* pa)
-{
-  if(slot<0 || slot>=NSWAP) panic("swap_out: bad slot");
-  acquire(&swap_lock);
-  memmove(swap_region[slot].data, pa, PGSIZE);
-  release(&swap_lock);
-}
-
-// 从交换区槽位读入物理页
-void
-swap_in(int slot, void* pa)
-{
-  if(slot<0 || slot>=NSWAP) panic("swap_in: bad slot");
-  acquire(&swap_lock);
-  memmove(pa, swap_region[slot].data, PGSIZE);
-  release(&swap_lock);
-}
 
 void
 kinit()

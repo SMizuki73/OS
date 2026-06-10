@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "riscv.h"
+#include "spinlock.h"        
+
 
 #define MAX_SWAP_SLOTS 10
 
@@ -13,10 +15,11 @@ struct swap_slot {
     char data[PGSIZE];
 };
 
-extern struct {
+struct swap_area {
     struct spinlock lock;
     struct swap_slot slot[MAX_SWAP_SLOTS];
-} mock_swap;
+};
+extern struct swap_area mock_swap;
 
 struct proc;
 struct VMA;

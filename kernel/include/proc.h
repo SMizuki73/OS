@@ -123,5 +123,6 @@ void            freeshare(struct VMA *vma);
 void            swap_init(void);
 int             alloc_swap_slot(void);
 void            free_swap_slot(int);
+struct VMA_page *addr2page(struct VMA *head, uint64 addr);
 
 #endif

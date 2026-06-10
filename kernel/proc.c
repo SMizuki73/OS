@@ -301,8 +301,9 @@ found:
   p->context.sp = p->kstack + PGSIZE;
   p->head.vm_next = &p->head;
   p->head.vm_prev = &p->head;
-  p->max_page_in_mem = 0;
-  p->swap_count = 0;
+  p->max_page_in_mem = MAX_VMA; 
+  p->cur_page_in_mem = 0;
+  p->page_swap_count = 0;
   return p;
 }
 
@@ -330,6 +331,9 @@ freeproc(struct proc *p)
   p->killed = 0;
   p->xstate = 0;
   p->state = UNUSED;
+  p->max_page_in_mem = 0;
+  p->cur_page_in_mem = 0;
+  p->page_swap_count = 0;
 }
 
 // Create a user page table for a given process,
@@ -468,7 +472,7 @@ growproc(int n)
   }
   p->sz = sz;
   return 0;
-}
+} 
 
 // Create a new process, copying the parent.
 // Sets up child kernel stack to return as if from fork() system call.
@@ -496,6 +500,9 @@ fork(void)
 
   // copy tracing mask from parent.
   np->tmask = p->tmask;
+  np->max_page_in_mem = p->max_page_in_mem;
+  np->cur_page_in_mem = 0;       // 子进程重置
+  np->page_swap_count = 0;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);

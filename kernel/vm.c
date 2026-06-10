@@ -11,10 +11,7 @@
 #include "include/string.h"
 #include "include/spinlock.h"
 
-struct {
-    struct spinlock lock;
-    struct swap_slot slot[MAX_SWAP_SLOTS];
-} mock_swap;
+struct swap_area mock_swap;
 
 /*
  * the kernel's page table.
@@ -676,7 +673,14 @@ uint64 mymmap(int fd, uint64 addr, uint64 len, int prot, int flags, uint64 offse
   vma->prot = prot;
   vma->flags = flags;
   vma->vm_off = offset;
-  
+  int npages = (len + PGSIZE - 1) / PGSIZE;
+  memset(vma->pages, 0, sizeof(vma->pages));   // 全部清零，消除脏数据
+  for (int i = 0; i < npages; i++) {
+    vma->pages[i].status = PAGE_STATUS_FREE;    // 0
+    vma->pages[i].vaddr = vma->vm_start + i * PGSIZE;
+    vma->pages[i].swap_slot_idx = -1;
+  }
+
   //link
   struct VMA *cnt;
   for(cnt = p->head.vm_next; cnt != &p->head; cnt = cnt->vm_next)
@@ -738,26 +742,28 @@ uint64 sys_munmap()
   return 0;
 }
 
-int swap_out(struct proc *p, struct VMA_page *page)
+int
+swap_out(struct proc *p, struct VMA_page *page)
 {
+
   int idx = alloc_global_swap_slot(p->pid, page->vaddr);
-  if (idx < 0)
-    return -1;
+  if (idx < 0) return -1;
 
   pte_t *pte = walk(p->pagetable, page->vaddr, 0);
-  if (pte == 0 || (*pte & PTE_V) == 0)
+  if (pte == 0 || (*pte & PTE_V) == 0) {
+    printf("swap_out: page %p not mapped in user pagetable\n", page->vaddr);
     return -1;
+  }
 
   uint64 pa = PTE2PA(*pte);
   memmove(mock_swap.slot[idx].data, (char *)pa, PGSIZE);
 
-  // 先解除内核页表映射（不释放物理页）
+  // 解除内核映射
   if (walk(p->kpagetable, page->vaddr, 0) != 0)
     vmunmap(p->kpagetable, page->vaddr, 1, 0);
-  // 解除用户页表映射并释放物理页
   vmunmap(p->pagetable, page->vaddr, 1, 1);
 
-  page->status = 2;          // swapped
+  page->status = PAGE_STATUS_SWAP;
   page->swap_slot_idx = idx;
 
   p->cur_page_in_mem--;
@@ -802,7 +808,7 @@ struct VMA_page *select_victim_page(struct VMA *head)
   uint64 oldest = ~0ULL;  // 最大无符号值
 
   for (v = head->vm_next; v != head; v = v->vm_next) {
-    int npages = (v->vm_end - v->vm_start + PGSIZE - 1) / PGSIZE;
+    int npages = (v->vm_end - v->vm_start) / PGSIZE;
     for (int i = 0; i < npages; i++) {
       if (v->pages[i].status == 1) {
         uint64 t;
@@ -822,4 +828,30 @@ struct VMA_page *select_victim_page(struct VMA *head)
   if (victim == 0)
     panic("select_victim_page: no victim");
   return victim;
+}
+
+int alloc_global_swap_slot(int pid, uint64 vaddr) {
+    acquire(&mock_swap.lock);
+    for (int i = 0; i < MAX_SWAP_SLOTS; i++) {
+        if (!mock_swap.slot[i].used) {
+            mock_swap.slot[i].used = 1;
+            mock_swap.slot[i].pid = pid;
+            mock_swap.slot[i].vaddr = vaddr;
+            release(&mock_swap.lock);
+            return i;
+        }
+    }
+    release(&mock_swap.lock);
+    return -1;
+}
+
+void free_global_swap_slot(int idx) {
+    acquire(&mock_swap.lock);
+    if (idx >= 0 && idx < MAX_SWAP_SLOTS) {
+        mock_swap.slot[idx].used = 0;
+        mock_swap.slot[idx].pid = -1;
+        mock_swap.slot[idx].vaddr = 0;
+        memset(mock_swap.slot[idx].data, 0, PGSIZE);
+    }
+    release(&mock_swap.lock);
 }

@@ -62,79 +62,54 @@ usertrap(void)
     // ok
   } 
   else if (r_scause() == 13 || r_scause() == 15) {
-    uint64 va = r_stval();
-    struct proc *p = myproc();
-    va = PGROUNDDOWN(va);
+      uint64 va = r_stval();
+      struct proc *p = myproc();
+      va = PGROUNDDOWN(va);
 
-    // 查找对应的 VMA
-    struct VMA *vma;
-    for (vma = p->head.vm_next; vma != &p->head; vma = vma->vm_next)
-      if (va >= vma->vm_start && va < vma->vm_end)
-        break;
-    if (vma == &p->head) {
-      p->killed = 1;
-      exit(-1);
-    }
+      struct VMA *vma;
+      for (vma = p->head.vm_next; vma != &p->head; vma = vma->vm_next)
+          if (va >= vma->vm_start && va < vma->vm_end) break;
+      if (vma == &p->head) { p->killed = 1; exit(-1); }
 
-    struct VMA_page *page = addr2page(&p->head, va);
-    if (page == 0) {
-      p->killed = 1;
-      exit(-1);
-    }
+      struct VMA_page *page = addr2page(&p->head, va);
+      if (page == 0) { p->killed = 1; exit(-1); }
 
-    // 检查是否超过最大页面数，需要换出
-    if (p->cur_page_in_mem >= p->max_page_in_mem) {
-      struct VMA_page *victim = select_victim_page(&p->head);
-      if (swap_out(p, victim) < 0) {
-        p->killed = 1;
-        exit(-1);
-      }
-    }
-
-    if (page->status == 2) {
-      // 在交换区，换入
-      if (swap_in(p, page) < 0) {
-        p->killed = 1;
-        exit(-1);
-      }
-    } else if (page->status == 0) {
-      // 首次访问，分配物理页
-      char *mem;
-      if ((mem = kalloc()) == 0) {
-        p->killed = 1;
-        exit(-1);
-      }
-      memset(mem, 0, PGSIZE);
-      uint64 pa = (uint64)mem;
-
-      int perm = PTE_U;
-      if (vma->prot & PROT_READ)  perm |= PTE_R;
-      if (vma->prot & PROT_WRITE) perm |= PTE_W;
-      if (vma->prot & PROT_EXEC)  perm |= PTE_X;
-
-      if (mappages(p->pagetable, va, PGSIZE, pa, perm) != 0) {
-        kfree(mem);
-        p->killed = 1;
-        exit(-1);
-      }
-      if (mappages(p->kpagetable, va, PGSIZE, pa, perm & ~PTE_U) != 0) {
-        vmunmap(p->pagetable, va, 1, 0);
-        kfree(mem);
-        p->killed = 1;
-        exit(-1);
+      if (p->cur_page_in_mem >= p->max_page_in_mem) {
+          struct VMA_page *victim = select_victim_page(&p->head);
+          //("usertrap: selected victim page idx=%d, vaddr=%p\n",victim - ((struct VMA*)0)->pages, victim->vaddr); 
+          if (swap_out(p, victim) < 0) { p->killed = 1; exit(-1); }
       }
 
-      p->cur_page_in_mem++;
-      page->status = 1;
-    }
+      if (page->status == PAGE_STATUS_SWAP) {
+          if (swap_in(p, page) < 0) { p->killed = 1; exit(-1); }
+      } else if (page->status == PAGE_STATUS_FREE) {
+          char *mem = kalloc();
+          if (mem == 0) { p->killed = 1; exit(-1); }
+          memset(mem, 0, PGSIZE);
+          uint64 pa = (uint64)mem;
 
-    // 更新 time 信息
-    acquire(&tickslock);
-    page->create_time = ticks;   // 进入内存时间，FIFO用
-    page->access_time = ticks;   // 最近访问时间，LRU用
-    release(&tickslock);
-  }
-   else {
+          int perm = PTE_U;
+          if (vma->prot & PROT_READ)  perm |= PTE_R;
+          if (vma->prot & PROT_WRITE) perm |= PTE_W;
+          if (vma->prot & PROT_EXEC)  perm |= PTE_X;
+
+          if (mappages(p->pagetable, va, PGSIZE, pa, perm) != 0) {
+              kfree(mem); p->killed = 1; exit(-1);
+          }
+          if (mappages(p->kpagetable, va, PGSIZE, pa, perm & ~PTE_U) != 0) {
+              vmunmap(p->pagetable, va, 1, 0);
+              kfree(mem); p->killed = 1; exit(-1);
+          }
+          p->cur_page_in_mem++;
+          page->status = PAGE_STATUS_INMEM;
+      }
+
+      // 更新访问时间
+      acquire(&tickslock);
+      page->create_time = ticks;
+      page->access_time = ticks;
+      release(&tickslock);
+  }   else {
     printf("usertrap(): unexpected scause %p pid=%d\n", r_scause(), p->pid);
     printf("            sepc=%p stval=%p\n", r_sepc(), r_stval());
     p->killed = 1;
