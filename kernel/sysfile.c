@@ -378,7 +378,7 @@ sys_readdir(void)
 
 struct linux_dirent64_k {
   uint64 d_ino;
-  long d_off;
+  long d_off;cd
   ushort d_reclen;
   uchar d_type;
   char d_name[256];
