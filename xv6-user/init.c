@@ -18,6 +18,16 @@ char* tests[] = {
   "brk",
   "mmap",
   "munmap",
+      "dup",
+    "dup2",
+    "pipe",
+    "getdents",
+    "mkdir_",
+    "chdir",
+    "unlink",
+    "mount",
+    "umount",
+    0
 };
 
 int counts = sizeof(tests) / sizeof((tests)[0]);

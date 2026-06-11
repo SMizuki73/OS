@@ -136,6 +136,12 @@ extern uint64 sys_mount(void);
 extern uint64 sys_umount2(void);
 extern uint64 sys_gettimeofday(void);
 extern uint64 sys_nanosleep(void);
+extern uint64 sys_dup3(void);
+extern uint64 sys_getdents(void);
+extern uint64 sys_mkdirat(void);
+extern uint64 sys_unlink(void);
+extern uint64 sys_mount(void);
+extern uint64 sys_umount(void);
 #ifdef SCHEDULER_RR
 extern uint64 sys_set_timeslice(void);
 #endif
@@ -191,6 +197,12 @@ static uint64 (*syscalls[])(void) = {
   [SYS_umount2]     sys_umount2,
   [SYS_gettimeofday] sys_gettimeofday,
   [SYS_nanosleep]   sys_nanosleep,
+  [SYS_dup3]     sys_dup3,
+  [SYS_getdents64] sys_getdents,
+  [SYS_mkdirat]  sys_mkdirat,
+  [SYS_unlinkat]    sys_unlink,
+  [SYS_mount]     sys_mount,
+  [SYS_umount2]    sys_umount,
 #ifdef SCHEDULER_RR
   [SYS_set_timeslice] sys_set_timeslice,
 #endif
