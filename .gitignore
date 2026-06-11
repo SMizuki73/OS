@@ -1,0 +1,20 @@
+# 编译产物
+*.o
+*.d
+*.s
+*.so
+*.a
+*.img
+*.bin
+# 工具链和二进制文件
+debug/
+rustsbi-qemu*
+bootloader/SBI/sbi-*
+# 图片和文档资源
+img/
+# 其他临时文件
+*.gif
+*.png
+*.swp
+.DS_Store
+fs.img
