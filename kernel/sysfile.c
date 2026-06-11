@@ -385,7 +385,7 @@ struct linux_dirent64_k {
 };
 
 uint64
-sys_getdents64(void)
+sys_getdents(void)
 {
   struct file *f;
   uint64 addr;
@@ -757,7 +757,7 @@ sys_mkdirat(void)
 }
 
 uint64
-sys_unlinkat(void)
+sys_unlink(void)
 {
   int dirfd, flags;
   char path[FAT32_MAX_PATH];
@@ -800,7 +800,7 @@ sys_mount(void)
 }
 
 uint64
-sys_umount2(void)
+sys_umount(void)
 {
   return 0;
 }
