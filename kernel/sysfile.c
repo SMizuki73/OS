@@ -107,14 +107,16 @@ sys_dup3(void)
 
   if(argfd(0, &oldfd, &f) < 0 || argint(1, &newfd) < 0)
     return -1;
-  if(newfd < 0 || newfd >= NOFILE || oldfd == newfd)
+  if(newfd < 0 || newfd >= NOFILE)
     return -1;
+  if(oldfd == newfd)
+    return newfd;
 
   if(p->ofile[newfd]) {
-    struct file *old = p->ofile[newfd];
+    fileclose(p->ofile[newfd]);
     p->ofile[newfd] = 0;
-    fileclose(old);
   }
+
   p->ofile[newfd] = f;
   filedup(f);
   return newfd;
@@ -709,6 +711,11 @@ sys_openat(void)
     } else {
         if ((ep = ename(path)) == 0)
             return -1;
+        if ((flags & O_DIRECTORY) && !(ep->attribute & ATTR_DIRECTORY)) {
+        eunlock(ep);
+        eput(ep);
+        return -1;
+    }
         elock(ep);
         if ((ep->attribute & ATTR_DIRECTORY) && (flags & (O_WRONLY | O_RDWR))) {
             eunlock(ep);
