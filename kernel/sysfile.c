@@ -438,20 +438,20 @@ sys_getdents(void)
   return used;
 }
 
-// get absolute cwd string
+// Get absolute current working directory string
 uint64
 sys_getcwd(void) {
   uint64 addr;
   int size;
   
-  // 1. 参数获取，失败返回 0 (即 NULL)
+  // 1. Get arguments; return 0 (NULL) on failure
   if (argaddr(0, &addr) < 0 || argint(1, &size) < 0)
     return 0;
 
   struct dirent* de = myproc()->cwd;
   char path[FAT32_MAX_PATH];
 
-  // 2. 从缓冲区末尾开始构造
+  // 2. Build the path string starting from the end of the buffer
   char* s = path + sizeof(path) - 1;
   *s = '\0';
 
@@ -465,28 +465,28 @@ sys_getcwd(void) {
       s -= len;
       if (s < path)
         return 0;
-      memmove(s, de->filename, len); // 拷贝当前目录名
+      memmove(s, de->filename, len); // copy current directory name
 
       s--;
       if (s < path)
         return 0;
-      *s = '/'; // 加上分隔符
+      *s = '/'; // add separator
 
       de = de->parent;
     }
   }
 
-  // 3. 核心改动：将路径平移到 path 数组的起始位置
-  // 原本 s 指向 path 后半部分的某个位置，现在统一挪到 path[0]
+  // 3. Move the constructed path to the beginning of the buffer
+  // The pointer 's' may point into the middle of 'path'; shift it to path[0]
   int actual_len = strlen(s) + 1;
-  memmove(path, s, actual_len); 
+  memmove(path, s, actual_len);
 
-  // 4. 检查用户缓冲区是否够大
+  // 4. Check user's buffer size
   if (actual_len > size) {
     return 0;
   }
 
-  // 5. 统一从 path 地址开始拷贝，不再纠结指针偏移
+  // 5. Copy the result to user space starting from path[0]
   if (copyout2(addr, path, actual_len) < 0)
     return 0;
 
@@ -628,7 +628,7 @@ uint64 sys_shutdown() {
     return 0;
 }
 
-// 递归获取一个 dirent 的绝对路径
+// Recursively build an absolute path for a dirent
 static int get_abspath(struct dirent *de, char *buf, int size) {
     if (de == 0 || de->parent == 0) {
         if (size < 2) return -1;
@@ -646,7 +646,7 @@ static int get_abspath(struct dirent *de, char *buf, int size) {
     return 0;
 }
 
-// 对外接口：将 path 转换成绝对路径，基于 dirfd
+// Public API: convert a path to an absolute path based on dirfd
 int get_path(char *path, int fd) {
     if (path == 0) return -1;
     if (path[0] == '/') return 0;
@@ -822,7 +822,7 @@ uint64 sys_mount(void) {
         fstype[0] = '\0'; 
     }
 
-    // 允许忽略后续参数 (如果缺失，则使用默认值)
+    // Allow optional arguments (use defaults if missing)
     flags = 0;
     data = 0;
     if (argint(3, &flags) < 0) {
@@ -848,7 +848,7 @@ uint64 sys_mount(void) {
       return -1;
     }
 
-    // 检查是否已经是挂载点
+    // Check whether the destination is already a mount point
     int mounted = is_mounted(dst_ep);
     int fmid = find_mount(dst);
     if (mounted || fmid >= 0) {
@@ -857,7 +857,7 @@ uint64 sys_mount(void) {
       return -1;
     }
 
-    // 如果指定了 src，则解析并获取 src 的 dirent
+    // If src is specified, resolve and obtain src's dirent
     if (src[0] != '\0') {
       if (get_path(src, AT_FDCWD) < 0) {
         printf("[sys_mount] get_path(src) failed src=\"%s\"\n", src);
@@ -909,7 +909,7 @@ uint64 sys_umount(void) {
     char path[FAT32_MAX_PATH];
     int flags;
 
-    // 路径必传
+    // path argument is required
     if (argstr(0, path, FAT32_MAX_PATH) < 0) {
       return -1;
     }
