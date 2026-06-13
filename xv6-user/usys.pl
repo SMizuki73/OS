@@ -49,4 +49,4 @@ entry("set_timeslice");
 entry("set_priority");
 entry("get_priority");
 entry("mount");
-entry("umount2");
+entry("umount");

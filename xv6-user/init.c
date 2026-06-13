@@ -8,7 +8,7 @@
 
 char *argv[] = { "sh", 0 };
 char* tests[] = {
-    "getcwd",
+        "getcwd",
     "write",
     "getpid",
     "times",

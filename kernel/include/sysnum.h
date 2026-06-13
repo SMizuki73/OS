@@ -8,7 +8,7 @@
 #define SYS_dup2        33
 #define SYS_mkdirat      34
 #define SYS_unlinkat     35
-#define SYS_umount2      39
+#define SYS_umount      39
 #define SYS_mount        40
 #define SYS_chdir        49
 #define SYS_openat       56

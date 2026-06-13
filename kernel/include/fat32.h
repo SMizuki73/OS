@@ -22,6 +22,7 @@
 #define FAT32_MAX_FILENAME  255
 #define FAT32_MAX_PATH      260
 #define ENTRY_CACHE_NUM     50
+#define NMOUNT 16
 
 struct dirent {
     char  filename[FAT32_MAX_FILENAME + 1];
@@ -58,6 +59,13 @@ struct linux_dirent64 {
     char d_name[0];
 };
 
+struct mount {
+    struct dirent* dst_de; // mount point directory (destination)
+    struct dirent* src_de; // source directory (what is mounted onto dst_de)
+    char path[FAT32_MAX_PATH]; // absolute path of the mount target (dst)
+    int used;
+};
+
 int             fat32_init(void);
 struct dirent*  dirlookup(struct dirent *entry, char *filename, uint *poff);
 char*           formatname(char *name);
@@ -77,5 +85,8 @@ struct dirent*  enameparent(char *path, char *name);
 int             eread(struct dirent *entry, int user_dst, uint64 dst, uint off, uint n);
 int             ewrite(struct dirent *entry, int user_src, uint64 src, uint off, uint n);
 struct dirent *create(char *path, short type, int mode);
+int is_mounted(const struct dirent* de);
+int find_mount(const char* path);
+int find_mount_by_de(const struct dirent* de);
 
 #endif

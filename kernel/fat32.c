@@ -10,6 +10,8 @@
 #include "include/string.h"
 #include "include/printf.h"
 
+
+extern struct mount mounts[NMOUNT];
 /* fields that start with "_" are something we don't use */
 
 typedef struct short_name_entry {
@@ -914,6 +916,17 @@ static struct dirent *lookup_path(char *path, int parent, char *name)
             eput(entry);
             return NULL;
         }
+
+        /* If this entry is a mount point destination, redirect to the
+         * mounted source directory (if present). We release the dirent
+         * returned by dirlookup and replace it with an edup of the
+         * mounted source. */
+        int midx = find_mount_by_de(next);
+        if (midx >= 0 && mounts[midx].src_de != NULL) {
+            eput(next);
+            next = edup(mounts[midx].src_de);
+        }
+
         eunlock(entry);
         eput(entry);
         entry = next;
@@ -934,4 +947,29 @@ struct dirent *ename(char *path)
 struct dirent *enameparent(char *path, char *name)
 {
     return lookup_path(path, 1, name);
+}
+
+
+int is_mounted(const struct dirent* de) {
+    for (int i = 0; i < NMOUNT; i++) {
+        if (mounts[i].used && mounts[i].dst_de == de)
+            return 1;
+    }
+    return 0;
+}
+
+int find_mount(const char* path) {
+    for (int i = 0; i < NMOUNT; i++) {
+        if (mounts[i].used && strncmp(mounts[i].path, path, FAT32_MAX_PATH) == 0)
+            return i;
+    }
+    return -1;
+}
+
+int find_mount_by_de(const struct dirent* de) {
+    for (int i = 0; i < NMOUNT; i++) {
+        if (mounts[i].used && mounts[i].dst_de == de)
+            return i;
+    }
+    return -1;
 }
