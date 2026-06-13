@@ -10,6 +10,7 @@
 #include "include/kalloc.h"
 #include "include/string.h"
 #include "include/printf.h"
+#include "include/semaphore.h"
 
 extern int exec(char *path, char **argv);
 
@@ -153,4 +154,25 @@ sys_trace(void)
   }
   myproc()->tmask = mask;
   return 0;
+}
+
+uint64 sys_sem_create(void) {
+  int init;
+  if (argint(0, &init) < 0) return -1;
+  return sem_create(init);
+}
+uint64 sys_sem_destroy(void) {
+  int id;
+  if (argint(0, &id) < 0) return -1;
+  return sem_destroy(id);
+}
+uint64 sys_sem_p(void) {
+  int id;
+  if (argint(0, &id) < 0) return -1;
+  return sem_p(id);
+}
+uint64 sys_sem_v(void) {
+  int id;
+  if (argint(0, &id) < 0) return -1;
+  return sem_v(id);
 }

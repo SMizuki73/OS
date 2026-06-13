@@ -53,3 +53,9 @@ void free(void*);
 int atoi(const char*);
 int memcmp(const void *, const void *, uint);
 void *memcpy(void *, const void *, uint);
+
+
+int sem_create(int);
+int sem_destroy(int);
+int sem_p(int);
+int sem_v(int);
