@@ -89,6 +89,9 @@ usertrap(void)
     // 15: Store/AMO page fault (写缺页)
     // 12: Instruction page fault (取指缺页)
     if (scause == 12 || scause == 13 || scause == 15) {
+  #ifdef DEBUG
+      printf("[DEBUG] Page Fault: pid=%d, scause=%d, stval=%p, sepc=%p\n", p->pid, scause, stval, r_sepc());
+  #endif
       struct vma* v = 0;
       // 遍历查找当前地址属于哪个 VMA
       for (int i = 0; i < NVMA; i++) {
@@ -145,12 +148,18 @@ usertrap(void)
             // 5. 同时映射到用户页表和内核页表
             // 映射到用户页表
             if (mappages(p->pagetable, va_page_start, PGSIZE, (uint64)mem, pte_flags) != 0) {
+#ifdef DEBUG
+              printf("[DEBUG] mappages to USER failed! va=%p\n", va_page_start);
+#endif
               kfree(mem);
               p->killed = 1;
             }
             // 映射到内核页表（注意去掉 PTE_U，因为内核不需要 U 位）
             else if (mappages(p->kpagetable, va_page_start, PGSIZE, (uint64)mem, pte_flags & ~PTE_U) != 0) {
               // 如果内核映射失败，得把刚映射的用户页表也拆了
+#ifdef DEBUG
+              printf("[DEBUG] mappages to USER failed! va=%p\n", va_page_start);
+#endif
               vmunmap(p->pagetable, va_page_start, 1, 1); 
               p->killed = 1;
             } else {
@@ -324,6 +333,7 @@ int devintr(void) {
 
 void trapframedump(struct trapframe *tf)
 {
+#ifdef DEBUG
   printf("a0: %p\t", tf->a0);
   printf("a1: %p\t", tf->a1);
   printf("a2: %p\t", tf->a2);
@@ -356,4 +366,5 @@ void trapframedump(struct trapframe *tf)
   printf("gp: %p\t", tf->gp);
   printf("tp: %p\t", tf->tp);
   printf("epc: %p\n", tf->epc);
+#endif
 }

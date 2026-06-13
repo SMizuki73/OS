@@ -811,8 +811,10 @@ uint64 sys_mount(void) {
     uint64 data;
   struct dirent *src_ep = NULL;
     if (argstr(1, dst, FAT32_MAX_PATH) < 0) {
-        printf("[sys_mount] argstr dst failed\n");
-        return -1;
+  #ifdef DEBUG
+      printf("[sys_mount] argstr dst failed\n");
+  #endif
+      return -1;
     }
 
     if (argstr(0, src, FAT32_MAX_PATH) < 0) {
@@ -860,7 +862,9 @@ uint64 sys_mount(void) {
     // If src is specified, resolve and obtain src's dirent
     if (src[0] != '\0') {
       if (get_path(src, AT_FDCWD) < 0) {
+#ifdef DEBUG
         printf("[sys_mount] get_path(src) failed src=\"%s\"\n", src);
+#endif
         eunlock(dst_ep);
         eput(dst_ep);
         return -1;
