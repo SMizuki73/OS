@@ -168,7 +168,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_munmap]      sys_munmap,
   [SYS_openat]      sys_openat,
   [SYS_mount]       sys_mount,
-  [SYS_umount2]     sys_umount,          
+  [SYS_umount]     sys_umount,          
   [SYS_gettimeofday] sys_gettimeofday,
   [SYS_nanosleep]   sys_nanosleep,
 #ifdef SCHEDULER_RR
@@ -220,7 +220,7 @@ static char *sysnames[] = {
   [SYS_munmap]      "munmap",
   [SYS_openat]      "openat",
   [SYS_mount]       "mount",
-  [SYS_umount2]     "umount",
+  [SYS_umount]     "umount",
   [SYS_gettimeofday] "gettimeofday",
   [SYS_nanosleep]   "nanosleep",
   [SYS_set_timeslice] "set_timeslice",
@@ -237,6 +237,9 @@ syscall(void)
   num = p->trapframe->a7;
   if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {
     p->trapframe->a0 = syscalls[num]();
+    if (num == SYS_exec) {
+      // exec completed; trapframe set for new image
+    }
     if (num < 32 && (p->tmask & (1 << num)) != 0) {
       printf("pid %d: %s -> %d\n", p->pid, sysnames[num], p->trapframe->a0);
     }

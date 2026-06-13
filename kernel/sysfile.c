@@ -23,6 +23,9 @@
 #include "include/sbi.h"
 
 #define LINUX_O_CREAT 64
+
+struct mount mounts[NMOUNT];
+
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
 static int
@@ -711,12 +714,12 @@ sys_openat(void)
     } else {
         if ((ep = ename(path)) == 0)
             return -1;
-        if ((flags & O_DIRECTORY) && !(ep->attribute & ATTR_DIRECTORY)) {
-        eunlock(ep);
-        eput(ep);
-        return -1;
-    }
         elock(ep);
+        if ((flags & O_DIRECTORY) && !(ep->attribute & ATTR_DIRECTORY)) {
+          eunlock(ep);
+          eput(ep);
+          return -1;
+        }
         if ((ep->attribute & ATTR_DIRECTORY) && (flags & (O_WRONLY | O_RDWR))) {
             eunlock(ep);
             eput(ep);
@@ -800,14 +803,136 @@ sys_unlink(void)
   return 0;
 }
 
-uint64
-sys_mount(void)
-{
-  return 0;
+uint64 sys_mount(void) {
+    char src[FAT32_MAX_PATH];
+    char dst[FAT32_MAX_PATH];
+    char fstype[32];
+    int flags;
+    uint64 data;
+  struct dirent *src_ep = NULL;
+    if (argstr(1, dst, FAT32_MAX_PATH) < 0) {
+        printf("[sys_mount] argstr dst failed\n");
+        return -1;
+    }
+
+    if (argstr(0, src, FAT32_MAX_PATH) < 0) {
+        src[0] = '\0';
+    }
+    if (argstr(2, fstype, sizeof(fstype)) < 0) {
+        fstype[0] = '\0'; 
+    }
+
+    // 允许忽略后续参数 (如果缺失，则使用默认值)
+    flags = 0;
+    data = 0;
+    if (argint(3, &flags) < 0) {
+      flags = 0;
+    }
+    if (argaddr(4, &data) < 0) {
+      data = 0;
+    }
+
+    if (get_path(dst, AT_FDCWD) < 0) {
+      return -1;
+    }
+
+    struct dirent* dst_ep = ename(dst);
+    if (dst_ep == NULL) {
+      return -1;
+    }
+
+    elock(dst_ep);
+    if (!(dst_ep->attribute & ATTR_DIRECTORY)) {
+      eunlock(dst_ep);
+      eput(dst_ep);
+      return -1;
+    }
+
+    // 检查是否已经是挂载点
+    int mounted = is_mounted(dst_ep);
+    int fmid = find_mount(dst);
+    if (mounted || fmid >= 0) {
+      eunlock(dst_ep);
+      eput(dst_ep);
+      return -1;
+    }
+
+    // 如果指定了 src，则解析并获取 src 的 dirent
+    if (src[0] != '\0') {
+      if (get_path(src, AT_FDCWD) < 0) {
+        printf("[sys_mount] get_path(src) failed src=\"%s\"\n", src);
+        eunlock(dst_ep);
+        eput(dst_ep);
+        return -1;
+      }
+      src_ep = ename(src);
+      if (src_ep == NULL) {
+        // Allow device mounts like "/dev/vda2" even if no dirent exists in FAT
+        if (strncmp(src, "/dev/", 5) == 0) {
+          src_ep = NULL;
+        } else {
+          eunlock(dst_ep);
+          eput(dst_ep);
+          return -1;
+        }
+      }
+    }
+
+    int idx = -1;
+    for (int i = 0; i < NMOUNT; i++) {
+      if (!mounts[i].used) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx == -1) {
+      if (src_ep) eput(src_ep);
+      eunlock(dst_ep);
+      eput(dst_ep);
+      return -1;
+    }
+
+    mounts[idx].dst_de = edup(dst_ep);
+    mounts[idx].src_de = src_ep ? edup(src_ep) : NULL;
+    mounts[idx].used = 1;
+    safestrcpy(mounts[idx].path, dst, FAT32_MAX_PATH);
+
+    if (src_ep)
+      eput(src_ep);
+
+    eunlock(dst_ep);
+    eput(dst_ep);
+    return 0;
 }
 
-uint64
-sys_umount(void)
-{
-  return 0;
+uint64 sys_umount(void) {
+    char path[FAT32_MAX_PATH];
+    int flags;
+
+    // 路径必传
+    if (argstr(0, path, FAT32_MAX_PATH) < 0) {
+      return -1;
+    }
+    
+    argint(1, &flags); 
+
+    if (get_path(path, AT_FDCWD) < 0)
+      return -1;
+
+    int idx = find_mount(path);
+    if (idx < 0)
+      return -1;
+    if (mounts[idx].dst_de) {
+      eput(mounts[idx].dst_de);
+      mounts[idx].dst_de = NULL;
+    }
+    if (mounts[idx].src_de) {
+      eput(mounts[idx].src_de);
+      mounts[idx].src_de = NULL;
+    }
+
+    safestrcpy(mounts[idx].path, "", FAT32_MAX_PATH);
+    mounts[idx].used = 0;
+
+    return 0;
 }

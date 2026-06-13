@@ -130,13 +130,20 @@ int exec(char *path, char **argv)
   }
   ustack[argc] = 0;
 
-  // push the array of argv[] pointers.
-  sp -= (argc+1) * sizeof(uint64);
-  sp -= sp % 16;
-  if(sp < stackbase)
-    goto bad;
-  if(copyout(pagetable, sp, (char *)ustack, (argc+1)*sizeof(uint64)) < 0)
-    goto bad;
+    // push the array of argv[] pointers, preceded by argc at the top of stack.
+    uint64 pointers_size = (argc+1) * sizeof(uint64);
+    // allocate space for argc (8 bytes) + pointers
+    sp -= pointers_size + sizeof(uint64);
+    sp -= sp % 16;
+    if(sp < stackbase)
+      goto bad;
+    // copy pointers to sp + 8 so that argc sits at sp, argv pointers start at sp+8
+    if(copyout(pagetable, sp + sizeof(uint64), (char *)ustack, pointers_size) < 0)
+      goto bad;
+    // write argc at sp (64-bit)
+    uint64 argc64 = argc;
+    if(copyout(pagetable, sp, (char *)&argc64, sizeof(argc64)) < 0)
+      goto bad;
 
   // arguments to user main(argc, argv)
   // argc is returned via the system call return
